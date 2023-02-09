@@ -1,0 +1,73 @@
+there is a system but old fashion evertyinhg has to be faster and automized
+
+we have to see all the statistics
+
+app has to be easy to maintain
+
+web app and desktop app
+
+on web  should have employees page and the edit etc.
+schedule as well
+
+one manager will not do 3 shifts
+store manager gonna assign the shifts no one else.
+employees cannot change or do anything they will only be in the system.
+
+DATABASE
+employee 
+stock
+warehouse
+
+change button for the shifts
+trade shift button
+there should be a reason
+
+morning and evenşng manager 2 shifts for the managers
+only 1 HR manager
+HR can assign the shifts as well
+HR is gonna manage all the departments managers and employees
+HR department for the new employees
+store manager only going to deal with the employees
+sales manager stocks
+warehouse manager warehouse stocks
+
+web page for employee adminstrative and the details
+
+details and shift timings
+
+timing should be changable
+
+if you wanna change the shift time there should be a reason
+
+shop is in the one location
+
+all the departments should be seperate
+
+items and products should be seperated
+
+8 hour shift in some cases 4 hours
+
+morning shifts starts 6 am until 10 pm
+afternoon shifts 
+
+part time and full time job gonna be available (given access authorized)
+
+
+employees got different departmens 
+
+some of employees in the store should be able to report to sales manager that some of products are misssing
+there will be a sales manager
+
+store managers department  (employees and)
+another managers in the store they will be looking into
+
+warehouse manager 
+storage department
+employee department
+sales manager stock manager 
+
+
+
+
+
+STOCKS GONNA BE İNCLUDED İN THE PROJECT PLAN
