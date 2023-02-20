@@ -1,0 +1,20 @@
+develop instead of organize on the scope
+What should we agree on 
+HR must be able to add new employees to the system(on requirements)
+Ask about the time shifts morning afternoon and night
+Ask about what is the time frame during weekend, 
+or if the stor/warehousre are open on the weekends
+Ask about color scheme
+Add UC for Warehouse, departments 
+
+Forms (CRUD functions)
+- Employees - Bruno
+- Store Managment - Tygo
+- Departments - Serdar
+- Shift Scheduling - Dan
+- Wareshouse Stock - Tygo
+- Login - Bryan
+
+Morning - 6Am to 14PM
+Afternoon - 12AM to 20PM
+Evening -  14PM to 22PM
