@@ -1,4 +1,4 @@
-﻿namespace Class_Library.LogicLayer
+﻿namespace Class_Library.BusinessLayer
 {
     public class Class1
     {
