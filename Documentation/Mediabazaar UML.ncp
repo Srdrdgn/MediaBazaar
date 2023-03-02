@@ -7,7 +7,7 @@
       <Entity type="Class">
         <Name>Employee</Name>
         <Access>Public</Access>
-        <Location left="374" top="446" />
+        <Location left="723" top="493" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -15,7 +15,7 @@
       <Entity type="Class">
         <Name>ShiftSchedule</Name>
         <Access>Public</Access>
-        <Location left="1116" top="446" />
+        <Location left="1799" top="493" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -23,7 +23,7 @@
       <Entity type="Class">
         <Name>Store</Name>
         <Access>Public</Access>
-        <Location left="738" top="446" />
+        <Location left="1281" top="493" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -31,7 +31,7 @@
       <Entity type="Class">
         <Name>Warehouse</Name>
         <Access>Public</Access>
-        <Location left="1381" top="446" />
+        <Location left="2322" top="493" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -47,7 +47,7 @@
       <Entity type="Class">
         <Name>LoginManager</Name>
         <Access>Public</Access>
-        <Location left="168" top="869" />
+        <Location left="125" top="791" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -55,14 +55,116 @@
       <Entity type="Class">
         <Name>WebLogin</Name>
         <Access>Public</Access>
-        <Location left="352" top="10" />
+        <Location left="405" top="10" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>EmployeeManager</Name>
+        <Access>Public</Access>
+        <Location left="723" top="814" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>EmployeeRepository</Name>
+        <Access>Public</Access>
+        <Location left="696" top="1246" />
+        <Size width="218" height="216" />
+        <Collapsed>False</Collapsed>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>DataBaseConnection</Name>
+        <Access>Public</Access>
+        <Location left="1288" top="1564" />
+        <Size width="227" height="139" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public static SqlConnection CreateConnection()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>StoreManager</Name>
+        <Access>Public</Access>
+        <Location left="1290" top="839" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>ShiftScheduleManager</Name>
+        <Access>Public</Access>
+        <Location left="1799" top="824" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>WarehouseManager</Name>
+        <Access>Public</Access>
+        <Location left="2322" top="824" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>UserRepository</Name>
+        <Access>Public</Access>
+        <Location left="149" top="1260" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>NewClass</Name>
+        <Access>Public</Access>
+        <Location left="1445" top="1258" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
       </Entity>
     </Entities>
     <Containers />
-    <Relationships />
+    <Relationships>
+      <Relationship type="Association" first="8" second="9">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>812</X>
+          <Y>1501</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>1396</X>
+          <Y>1534</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="5" second="4">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="5" second="6">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="False">
+          <X>361</X>
+          <Y>425</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+    </Relationships>
   </ProjectItem>
   <ProjectItem type="NClass.DiagramEditor.ClassDiagram.ClassDiagram" assembly="NClass.DiagramEditor, Version=2.8.0.2, Culture=neutral, PublicKeyToken=null">
     <Name>AssigningShifts</Name>
