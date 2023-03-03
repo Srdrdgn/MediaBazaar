@@ -24,6 +24,7 @@ namespace MediaBazaarApp
             if (username != string.Empty)
             {
                 tbUsername.Text = username;
+                tbPassword.Select();
                 cbRememberMe.Checked = true;
             }
         }
