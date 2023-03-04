@@ -8,14 +8,29 @@
         <Name>Employee</Name>
         <Access>Public</Access>
         <Location left="723" top="493" />
-        <Size width="162" height="216" />
+        <Size width="304" height="332" />
         <Collapsed>False</Collapsed>
+        <Member type="Property">public int EmployeeId { get; set; }</Member>
+        <Member type="Property">public string EmployeeName { get; set; }</Member>
+        <Member type="Property">public DateTime? HireDate { get; set; }</Member>
+        <Member type="Property">public long EmployeeBSN { get; set; }</Member>
+        <Member type="Property">public long EmployeePhone { get; set; }</Member>
+        <Member type="Property">public int EmployeeSalary { get; set; }</Member>
+        <Member type="Property">public string EmployeeStatus { get; set; }</Member>
+        <Member type="Property">public string EmployeeEmail { get; set; }</Member>
+        <Member type="Property">public string EmployeePassword { get; set; }</Member>
+        <Member type="Property">public string EmployeeIBAN { get; set; }</Member>
+        <Member type="Property">public EnumTypeOfUser EnumUserType { get; set; }</Member>
+        <Member type="Property">public string EmpDepartment { get; set; }</Member>
+        <Member type="Property">public int WorkLoad { get; set; }</Member>
+        <Member type="Method">public override string ToString()</Member>
+        <Member type="Method">public EnumTypeOfUser SetType(string type)</Member>
         <Modifier>None</Modifier>
       </Entity>
       <Entity type="Class">
         <Name>ShiftSchedule</Name>
         <Access>Public</Access>
-        <Location left="1799" top="493" />
+        <Location left="2087" top="516" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -23,7 +38,7 @@
       <Entity type="Class">
         <Name>Store</Name>
         <Access>Public</Access>
-        <Location left="1281" top="493" />
+        <Location left="1480" top="493" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -31,7 +46,7 @@
       <Entity type="Class">
         <Name>Warehouse</Name>
         <Access>Public</Access>
-        <Location left="2322" top="493" />
+        <Location left="2701" top="529" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -47,7 +62,7 @@
       <Entity type="Class">
         <Name>LoginManager</Name>
         <Access>Public</Access>
-        <Location left="125" top="791" />
+        <Location left="120" top="1007" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -63,15 +78,15 @@
       <Entity type="Class">
         <Name>EmployeeManager</Name>
         <Access>Public</Access>
-        <Location left="723" top="814" />
-        <Size width="162" height="216" />
+        <Location left="736" top="1051" />
+        <Size width="313" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
       </Entity>
       <Entity type="Class">
         <Name>EmployeeRepository</Name>
         <Access>Public</Access>
-        <Location left="696" top="1246" />
+        <Location left="704" top="1533" />
         <Size width="218" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -79,7 +94,7 @@
       <Entity type="Class">
         <Name>DataBaseConnection</Name>
         <Access>Public</Access>
-        <Location left="1288" top="1564" />
+        <Location left="1318" top="1952" />
         <Size width="227" height="139" />
         <Collapsed>False</Collapsed>
         <Member type="Method">public static SqlConnection CreateConnection()</Member>
@@ -88,7 +103,7 @@
       <Entity type="Class">
         <Name>StoreManager</Name>
         <Access>Public</Access>
-        <Location left="1290" top="839" />
+        <Location left="1460" top="1051" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -96,7 +111,7 @@
       <Entity type="Class">
         <Name>ShiftScheduleManager</Name>
         <Access>Public</Access>
-        <Location left="1799" top="824" />
+        <Location left="2069" top="1051" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -104,7 +119,7 @@
       <Entity type="Class">
         <Name>WarehouseManager</Name>
         <Access>Public</Access>
-        <Location left="2322" top="824" />
+        <Location left="2680" top="1022" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -112,17 +127,43 @@
       <Entity type="Class">
         <Name>UserRepository</Name>
         <Access>Public</Access>
-        <Location left="149" top="1260" />
+        <Location left="147" top="1555" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
       </Entity>
       <Entity type="Class">
-        <Name>NewClass</Name>
+        <Name>StoreRepository</Name>
         <Access>Public</Access>
-        <Location left="1445" top="1258" />
+        <Location left="1290" top="1533" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>ShiftSheduleRepository</Name>
+        <Access>Public</Access>
+        <Location left="1761" top="1544" />
+        <Size width="225" height="216" />
+        <Collapsed>False</Collapsed>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>WarehouseRepository</Name>
+        <Access>Public</Access>
+        <Location left="2307" top="1563" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Address</Name>
+        <Access>Public</Access>
+        <Location left="1155" top="788" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Property">public string StreetName { get; set; }</Member>
+        <Member type="Property">public int Stree { get; set; }</Member>
         <Modifier>None</Modifier>
       </Entity>
     </Entities>
@@ -134,12 +175,12 @@
         <StartOrientation>Vertical</StartOrientation>
         <EndOrientation>Vertical</EndOrientation>
         <BendPoint relativeToStartShape="True">
-          <X>812</X>
-          <Y>1501</Y>
+          <X>820</X>
+          <Y>1788</Y>
         </BendPoint>
         <BendPoint relativeToStartShape="False">
-          <X>1396</X>
-          <Y>1534</Y>
+          <X>1426</X>
+          <Y>1922</Y>
         </BendPoint>
         <Direction>Unidirectional</Direction>
         <AssociationType>Association</AssociationType>
@@ -161,6 +202,31 @@
           <X>361</X>
           <Y>425</Y>
         </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="0" second="17">
+        <Label>has</Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+        <EndRole>Address</EndRole>
+        <EndMultiplicity>1</EndMultiplicity>
+      </Relationship>
+      <Relationship type="Association" first="7" second="0">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="7" second="8">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
         <Direction>Unidirectional</Direction>
         <AssociationType>Association</AssociationType>
       </Relationship>
