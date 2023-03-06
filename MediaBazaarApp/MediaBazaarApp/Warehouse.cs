@@ -1,0 +1,53 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace MediaBazaarApp
+{
+    public partial class Warehouse : Form
+    {
+
+        
+        public Warehouse()
+        {
+            InitializeComponent();
+            UC_Stock uc = new UC_Stock();
+            addUserControl(uc);
+        }
+
+
+        private void addUserControl(UserControl userControl)
+        {
+            userControl.Dock = DockStyle.Fill;
+            panelDesktop.Controls.Clear();
+            panelDesktop.Controls.Add(userControl);
+            userControl.BringToFront();
+        }
+        private void btnStock_Click(object sender, EventArgs e)
+        {
+            UC_Stock uc = new UC_Stock();
+            addUserControl(uc);
+        }
+
+        private void btnDelivery_Click(object sender, EventArgs e)
+        {
+            UC_Delivery uc = new UC_Delivery();
+            addUserControl(uc);
+        }
+
+        private void btnWHbackToForm_Click(object sender, EventArgs e)
+        {
+            AdminForm adminformForm = new AdminForm();
+            adminformForm.Show();
+            this.Hide();
+        }
+    }
+
+
+}

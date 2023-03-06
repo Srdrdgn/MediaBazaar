@@ -6,5 +6,20 @@ namespace MediaBazaarApp
         {
             InitializeComponent();
         }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            Warehouse warehouseForm = new Warehouse();
+            warehouseForm.Show();
+            this.Hide();
+
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            StoreManagement storeManagementForm = new StoreManagement();
+            storeManagementForm.Show();
+            this.Hide();
+        }
     }
 }
