@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
+            this.btnWHbackToForm = new System.Windows.Forms.Button();
             this.btnOPT3 = new System.Windows.Forms.Button();
             this.btnOPT2 = new System.Windows.Forms.Button();
             this.btnOPT1 = new System.Windows.Forms.Button();
@@ -37,7 +38,6 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.panelDesktop = new System.Windows.Forms.Panel();
-            this.btnWHbackToForm = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
@@ -56,6 +56,21 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(197, 592);
             this.panel1.TabIndex = 0;
+            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
+            // 
+            // btnWHbackToForm
+            // 
+            this.btnWHbackToForm.FlatAppearance.BorderSize = 0;
+            this.btnWHbackToForm.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnWHbackToForm.Font = new System.Drawing.Font("Franklin Gothic Demi", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnWHbackToForm.ForeColor = System.Drawing.Color.White;
+            this.btnWHbackToForm.Location = new System.Drawing.Point(12, 546);
+            this.btnWHbackToForm.Name = "btnWHbackToForm";
+            this.btnWHbackToForm.Size = new System.Drawing.Size(112, 34);
+            this.btnWHbackToForm.TabIndex = 1;
+            this.btnWHbackToForm.Text = "Back";
+            this.btnWHbackToForm.UseVisualStyleBackColor = true;
+            this.btnWHbackToForm.Click += new System.EventHandler(this.btnWHbackToForm_Click);
             // 
             // btnOPT3
             // 
@@ -70,6 +85,7 @@
             this.btnOPT3.TabIndex = 5;
             this.btnOPT3.Text = "(optional)";
             this.btnOPT3.UseVisualStyleBackColor = true;
+            this.btnOPT3.Click += new System.EventHandler(this.btnOPT3_Click);
             // 
             // btnOPT2
             // 
@@ -84,6 +100,7 @@
             this.btnOPT2.TabIndex = 4;
             this.btnOPT2.Text = "(optional)";
             this.btnOPT2.UseVisualStyleBackColor = true;
+            this.btnOPT2.Click += new System.EventHandler(this.btnOPT2_Click);
             // 
             // btnOPT1
             // 
@@ -98,6 +115,7 @@
             this.btnOPT1.TabIndex = 3;
             this.btnOPT1.Text = "(optional)";
             this.btnOPT1.UseVisualStyleBackColor = true;
+            this.btnOPT1.Click += new System.EventHandler(this.btnOPT1_Click);
             // 
             // btnDelivery
             // 
@@ -138,6 +156,7 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(775, 52);
             this.panel2.TabIndex = 1;
+            this.panel2.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
             // 
             // label1
             // 
@@ -149,6 +168,7 @@
             this.label1.Size = new System.Drawing.Size(173, 37);
             this.label1.TabIndex = 0;
             this.label1.Text = "Warehouse";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // panelDesktop
             // 
@@ -157,20 +177,7 @@
             this.panelDesktop.Name = "panelDesktop";
             this.panelDesktop.Size = new System.Drawing.Size(775, 540);
             this.panelDesktop.TabIndex = 2;
-            // 
-            // btnWHbackToForm
-            // 
-            this.btnWHbackToForm.FlatAppearance.BorderSize = 0;
-            this.btnWHbackToForm.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnWHbackToForm.Font = new System.Drawing.Font("Franklin Gothic Demi", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnWHbackToForm.ForeColor = System.Drawing.Color.White;
-            this.btnWHbackToForm.Location = new System.Drawing.Point(12, 546);
-            this.btnWHbackToForm.Name = "btnWHbackToForm";
-            this.btnWHbackToForm.Size = new System.Drawing.Size(112, 34);
-            this.btnWHbackToForm.TabIndex = 1;
-            this.btnWHbackToForm.Text = "Back";
-            this.btnWHbackToForm.UseVisualStyleBackColor = true;
-            this.btnWHbackToForm.Click += new System.EventHandler(this.btnWHbackToForm_Click);
+            this.panelDesktop.Paint += new System.Windows.Forms.PaintEventHandler(this.panelDesktop_Paint);
             // 
             // Warehouse
             // 

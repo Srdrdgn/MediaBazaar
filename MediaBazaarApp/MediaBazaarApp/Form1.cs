@@ -21,5 +21,24 @@ namespace MediaBazaarApp
             storeManagementForm.Show();
             this.Hide();
         }
+
+        private void AdminForm_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Employee_Scheduling employee_schedulingForm = new Employee_Scheduling();
+            employee_schedulingForm.Show();
+            this.Hide();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            ShiftScheduling shiftschedulingForm = new ShiftScheduling();
+            shiftschedulingForm.Show();
+            this.Hide();
+        }
     }
 }

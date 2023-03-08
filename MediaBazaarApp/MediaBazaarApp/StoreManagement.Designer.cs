@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
+            this.btnSMbackToForm = new System.Windows.Forms.Button();
             this.btnOPT3 = new System.Windows.Forms.Button();
             this.btnOPT2 = new System.Windows.Forms.Button();
             this.btnOPT1 = new System.Windows.Forms.Button();
@@ -38,7 +39,6 @@
             this.label1 = new System.Windows.Forms.Label();
             this.panelDesktop = new System.Windows.Forms.Panel();
             this.panelDesktopSM = new System.Windows.Forms.Panel();
-            this.btnSMbackToForm = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panelDesktop.SuspendLayout();
@@ -58,6 +58,20 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(197, 540);
             this.panel1.TabIndex = 3;
+            // 
+            // btnSMbackToForm
+            // 
+            this.btnSMbackToForm.FlatAppearance.BorderSize = 0;
+            this.btnSMbackToForm.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSMbackToForm.Font = new System.Drawing.Font("Franklin Gothic Demi", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnSMbackToForm.ForeColor = System.Drawing.Color.White;
+            this.btnSMbackToForm.Location = new System.Drawing.Point(12, 494);
+            this.btnSMbackToForm.Name = "btnSMbackToForm";
+            this.btnSMbackToForm.Size = new System.Drawing.Size(112, 34);
+            this.btnSMbackToForm.TabIndex = 0;
+            this.btnSMbackToForm.Text = "Back";
+            this.btnSMbackToForm.UseVisualStyleBackColor = true;
+            this.btnSMbackToForm.Click += new System.EventHandler(this.btnSMbackToForm_Click);
             // 
             // btnOPT3
             // 
@@ -168,20 +182,6 @@
             this.panelDesktopSM.Name = "panelDesktopSM";
             this.panelDesktopSM.Size = new System.Drawing.Size(778, 537);
             this.panelDesktopSM.TabIndex = 0;
-            // 
-            // btnSMbackToForm
-            // 
-            this.btnSMbackToForm.FlatAppearance.BorderSize = 0;
-            this.btnSMbackToForm.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSMbackToForm.Font = new System.Drawing.Font("Franklin Gothic Demi", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnSMbackToForm.ForeColor = System.Drawing.Color.White;
-            this.btnSMbackToForm.Location = new System.Drawing.Point(12, 494);
-            this.btnSMbackToForm.Name = "btnSMbackToForm";
-            this.btnSMbackToForm.Size = new System.Drawing.Size(112, 34);
-            this.btnSMbackToForm.TabIndex = 0;
-            this.btnSMbackToForm.Text = "Back";
-            this.btnSMbackToForm.UseVisualStyleBackColor = true;
-            this.btnSMbackToForm.Click += new System.EventHandler(this.btnSMbackToForm_Click);
             // 
             // StoreManagement
             // 
