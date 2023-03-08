@@ -9,9 +9,9 @@ namespace Class_Library.Data_Access_Layer
 {
     public class DataBaseConnection
     {
-        public static SqlConnection CreateConnection()
-        {
-            return new SqlConnection("Server=mssqlstud.fhict.local;Database=dbi500105_mediabazar;User Id=dbi500105_mediabazar;Password=OurChosenPassword;");
-        }
+        //public static MySqlConnection CreateConnection()
+        //{
+        //    return new MySqlConnection("Server=mssqlstud.fhict.local;Database=dbi500105_mediabazar;User Id=dbi500105_mediabazar;Password=OurChosenPassword;");
+        //}
     }
 }
