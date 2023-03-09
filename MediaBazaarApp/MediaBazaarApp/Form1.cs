@@ -29,7 +29,7 @@ namespace MediaBazaarApp
 
         private void button1_Click(object sender, EventArgs e)
         {
-            Employee_Scheduling employee_schedulingForm = new Employee_Scheduling();
+            Employee_Administration employee_schedulingForm = new Employee_Administration();
             employee_schedulingForm.Show();
             this.Hide();
         }

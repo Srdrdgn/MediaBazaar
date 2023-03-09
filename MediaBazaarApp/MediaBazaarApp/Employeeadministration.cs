@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace MediaBazaarApp
 {
-    public partial class Employee_Scheduling : Form
+    public partial class Employee_Administration : Form
     {
-        public Employee_Scheduling()
+        public Employee_Administration()
         {
             InitializeComponent();
             UC_Schedule uc = new UC_Schedule();
