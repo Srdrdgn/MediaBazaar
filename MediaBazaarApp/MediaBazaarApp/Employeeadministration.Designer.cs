@@ -28,176 +28,173 @@
         /// </summary>
         private void InitializeComponent()
         {
-            panel1 = new Panel();
-            btnESbackToForm = new Button();
-            btnOPT3 = new Button();
-            btnOPT2 = new Button();
-            btnOPT1 = new Button();
-            btnEmployee = new Button();
-            btnSchedule = new Button();
-            panel2 = new Panel();
-            label1 = new Label();
-            panelDesktopES = new Panel();
-            panel1.SuspendLayout();
-            panel2.SuspendLayout();
-            SuspendLayout();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.btnESbackToForm = new System.Windows.Forms.Button();
+            this.btnOPT3 = new System.Windows.Forms.Button();
+            this.btnOPT2 = new System.Windows.Forms.Button();
+            this.btnOPT1 = new System.Windows.Forms.Button();
+            this.btnEmployee = new System.Windows.Forms.Button();
+            this.btnSchedule = new System.Windows.Forms.Button();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.panelDesktopES = new System.Windows.Forms.Panel();
+            this.panel1.SuspendLayout();
+            this.panel2.SuspendLayout();
+            this.SuspendLayout();
             // 
             // panel1
             // 
-            panel1.BackColor = SystemColors.Highlight;
-            panel1.Controls.Add(btnESbackToForm);
-            panel1.Controls.Add(btnOPT3);
-            panel1.Controls.Add(btnOPT2);
-            panel1.Controls.Add(btnOPT1);
-            panel1.Controls.Add(btnEmployee);
-            panel1.Controls.Add(btnSchedule);
-            panel1.Dock = DockStyle.Left;
-            panel1.Location = new Point(0, 0);
-            panel1.Margin = new Padding(2, 2, 2, 2);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(158, 474);
-            panel1.TabIndex = 0;
+            this.panel1.BackColor = System.Drawing.SystemColors.Highlight;
+            this.panel1.Controls.Add(this.btnESbackToForm);
+            this.panel1.Controls.Add(this.btnOPT3);
+            this.panel1.Controls.Add(this.btnOPT2);
+            this.panel1.Controls.Add(this.btnOPT1);
+            this.panel1.Controls.Add(this.btnEmployee);
+            this.panel1.Controls.Add(this.btnSchedule);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(138, 356);
+            this.panel1.TabIndex = 0;
             // 
             // btnESbackToForm
             // 
-            btnESbackToForm.FlatAppearance.BorderSize = 0;
-            btnESbackToForm.FlatStyle = FlatStyle.Flat;
-            btnESbackToForm.Font = new Font("Franklin Gothic Demi", 12F, FontStyle.Regular, GraphicsUnit.Point);
-            btnESbackToForm.ForeColor = Color.White;
-            btnESbackToForm.Location = new Point(10, 437);
-            btnESbackToForm.Margin = new Padding(2, 2, 2, 2);
-            btnESbackToForm.Name = "btnESbackToForm";
-            btnESbackToForm.Size = new Size(90, 27);
-            btnESbackToForm.TabIndex = 2;
-            btnESbackToForm.Text = "Back";
-            btnESbackToForm.UseVisualStyleBackColor = true;
-            btnESbackToForm.Click += btnESbackToForm_Click;
+            this.btnESbackToForm.FlatAppearance.BorderSize = 0;
+            this.btnESbackToForm.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnESbackToForm.Font = new System.Drawing.Font("Franklin Gothic Demi", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnESbackToForm.ForeColor = System.Drawing.Color.White;
+            this.btnESbackToForm.Location = new System.Drawing.Point(9, 328);
+            this.btnESbackToForm.Margin = new System.Windows.Forms.Padding(2);
+            this.btnESbackToForm.Name = "btnESbackToForm";
+            this.btnESbackToForm.Size = new System.Drawing.Size(79, 20);
+            this.btnESbackToForm.TabIndex = 2;
+            this.btnESbackToForm.Text = "Back";
+            this.btnESbackToForm.UseVisualStyleBackColor = true;
             // 
             // btnOPT3
             // 
-            btnOPT3.Cursor = Cursors.Hand;
-            btnOPT3.FlatAppearance.BorderSize = 0;
-            btnOPT3.FlatStyle = FlatStyle.Flat;
-            btnOPT3.Font = new Font("Franklin Gothic Demi", 13F, FontStyle.Regular, GraphicsUnit.Point);
-            btnOPT3.ForeColor = Color.White;
-            btnOPT3.Location = new Point(2, 314);
-            btnOPT3.Margin = new Padding(2, 2, 2, 2);
-            btnOPT3.Name = "btnOPT3";
-            btnOPT3.Size = new Size(153, 62);
-            btnOPT3.TabIndex = 6;
-            btnOPT3.Text = "(optional)3";
-            btnOPT3.UseVisualStyleBackColor = true;
+            this.btnOPT3.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnOPT3.FlatAppearance.BorderSize = 0;
+            this.btnOPT3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnOPT3.Font = new System.Drawing.Font("Franklin Gothic Demi", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnOPT3.ForeColor = System.Drawing.Color.White;
+            this.btnOPT3.Location = new System.Drawing.Point(2, 236);
+            this.btnOPT3.Margin = new System.Windows.Forms.Padding(2);
+            this.btnOPT3.Name = "btnOPT3";
+            this.btnOPT3.Size = new System.Drawing.Size(134, 46);
+            this.btnOPT3.TabIndex = 6;
+            this.btnOPT3.Text = "(optional)3";
+            this.btnOPT3.UseVisualStyleBackColor = true;
             // 
             // btnOPT2
             // 
-            btnOPT2.Cursor = Cursors.Hand;
-            btnOPT2.FlatAppearance.BorderSize = 0;
-            btnOPT2.FlatStyle = FlatStyle.Flat;
-            btnOPT2.Font = new Font("Franklin Gothic Demi", 13F, FontStyle.Regular, GraphicsUnit.Point);
-            btnOPT2.ForeColor = Color.White;
-            btnOPT2.Location = new Point(2, 246);
-            btnOPT2.Margin = new Padding(2, 2, 2, 2);
-            btnOPT2.Name = "btnOPT2";
-            btnOPT2.Size = new Size(153, 62);
-            btnOPT2.TabIndex = 5;
-            btnOPT2.Text = "(optional)2";
-            btnOPT2.UseVisualStyleBackColor = true;
+            this.btnOPT2.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnOPT2.FlatAppearance.BorderSize = 0;
+            this.btnOPT2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnOPT2.Font = new System.Drawing.Font("Franklin Gothic Demi", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnOPT2.ForeColor = System.Drawing.Color.White;
+            this.btnOPT2.Location = new System.Drawing.Point(2, 184);
+            this.btnOPT2.Margin = new System.Windows.Forms.Padding(2);
+            this.btnOPT2.Name = "btnOPT2";
+            this.btnOPT2.Size = new System.Drawing.Size(134, 46);
+            this.btnOPT2.TabIndex = 5;
+            this.btnOPT2.Text = "(optional)2";
+            this.btnOPT2.UseVisualStyleBackColor = true;
             // 
             // btnOPT1
             // 
-            btnOPT1.Cursor = Cursors.Hand;
-            btnOPT1.FlatAppearance.BorderSize = 0;
-            btnOPT1.FlatStyle = FlatStyle.Flat;
-            btnOPT1.Font = new Font("Franklin Gothic Demi", 13F, FontStyle.Regular, GraphicsUnit.Point);
-            btnOPT1.ForeColor = Color.White;
-            btnOPT1.Location = new Point(2, 179);
-            btnOPT1.Margin = new Padding(2, 2, 2, 2);
-            btnOPT1.Name = "btnOPT1";
-            btnOPT1.Size = new Size(153, 62);
-            btnOPT1.TabIndex = 4;
-            btnOPT1.Text = "(optional)1";
-            btnOPT1.UseVisualStyleBackColor = true;
+            this.btnOPT1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnOPT1.FlatAppearance.BorderSize = 0;
+            this.btnOPT1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnOPT1.Font = new System.Drawing.Font("Franklin Gothic Demi", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnOPT1.ForeColor = System.Drawing.Color.White;
+            this.btnOPT1.Location = new System.Drawing.Point(2, 134);
+            this.btnOPT1.Margin = new System.Windows.Forms.Padding(2);
+            this.btnOPT1.Name = "btnOPT1";
+            this.btnOPT1.Size = new System.Drawing.Size(134, 46);
+            this.btnOPT1.TabIndex = 4;
+            this.btnOPT1.Text = "(optional)1";
+            this.btnOPT1.UseVisualStyleBackColor = true;
             // 
             // btnEmployee
             // 
-            btnEmployee.Cursor = Cursors.Hand;
-            btnEmployee.FlatAppearance.BorderSize = 0;
-            btnEmployee.FlatStyle = FlatStyle.Flat;
-            btnEmployee.Font = new Font("Franklin Gothic Demi", 13F, FontStyle.Regular, GraphicsUnit.Point);
-            btnEmployee.ForeColor = Color.White;
-            btnEmployee.Location = new Point(2, 112);
-            btnEmployee.Margin = new Padding(2, 2, 2, 2);
-            btnEmployee.Name = "btnEmployee";
-            btnEmployee.Size = new Size(153, 62);
-            btnEmployee.TabIndex = 3;
-            btnEmployee.Text = "All Employees";
-            btnEmployee.UseVisualStyleBackColor = true;
-            btnEmployee.Click += btnEmployee_Click;
+            this.btnEmployee.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnEmployee.FlatAppearance.BorderSize = 0;
+            this.btnEmployee.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEmployee.Font = new System.Drawing.Font("Franklin Gothic Demi", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnEmployee.ForeColor = System.Drawing.Color.White;
+            this.btnEmployee.Location = new System.Drawing.Point(2, 84);
+            this.btnEmployee.Margin = new System.Windows.Forms.Padding(2);
+            this.btnEmployee.Name = "btnEmployee";
+            this.btnEmployee.Size = new System.Drawing.Size(134, 46);
+            this.btnEmployee.TabIndex = 3;
+            this.btnEmployee.Text = "All Employees";
+            this.btnEmployee.UseVisualStyleBackColor = true;
             // 
             // btnSchedule
             // 
-            btnSchedule.Cursor = Cursors.Hand;
-            btnSchedule.FlatAppearance.BorderSize = 0;
-            btnSchedule.FlatStyle = FlatStyle.Flat;
-            btnSchedule.Font = new Font("Franklin Gothic Demi", 13F, FontStyle.Regular, GraphicsUnit.Point);
-            btnSchedule.ForeColor = Color.White;
-            btnSchedule.Location = new Point(2, 45);
-            btnSchedule.Margin = new Padding(2, 2, 2, 2);
-            btnSchedule.Name = "btnSchedule";
-            btnSchedule.Size = new Size(153, 62);
-            btnSchedule.TabIndex = 2;
-            btnSchedule.Text = "Schedule";
-            btnSchedule.UseVisualStyleBackColor = true;
-            btnSchedule.Click += btnSchedule_Click;
+            this.btnSchedule.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSchedule.FlatAppearance.BorderSize = 0;
+            this.btnSchedule.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSchedule.Font = new System.Drawing.Font("Franklin Gothic Demi", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnSchedule.ForeColor = System.Drawing.Color.White;
+            this.btnSchedule.Location = new System.Drawing.Point(2, 34);
+            this.btnSchedule.Margin = new System.Windows.Forms.Padding(2);
+            this.btnSchedule.Name = "btnSchedule";
+            this.btnSchedule.Size = new System.Drawing.Size(134, 46);
+            this.btnSchedule.TabIndex = 2;
+            this.btnSchedule.Text = "Schedule";
+            this.btnSchedule.UseVisualStyleBackColor = true;
             // 
             // panel2
             // 
-            panel2.BackColor = SystemColors.Highlight;
-            panel2.Controls.Add(label1);
-            panel2.Dock = DockStyle.Top;
-            panel2.Location = new Point(158, 0);
-            panel2.Margin = new Padding(2, 2, 2, 2);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(620, 42);
-            panel2.TabIndex = 1;
+            this.panel2.BackColor = System.Drawing.SystemColors.Highlight;
+            this.panel2.Controls.Add(this.label1);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel2.Location = new System.Drawing.Point(138, 0);
+            this.panel2.Margin = new System.Windows.Forms.Padding(2);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(543, 32);
+            this.panel2.TabIndex = 1;
             // 
             // label1
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Franklin Gothic Demi", 16F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.ForeColor = Color.White;
-            label1.Location = new Point(197, 7);
-            label1.Margin = new Padding(2, 0, 2, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(268, 34);
-            label1.TabIndex = 2;
-            label1.Text = "Employee Scheduling";
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Franklin Gothic Demi", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(172, 5);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(256, 28);
+            this.label1.TabIndex = 2;
+            this.label1.Text = "Employee Administration";
             // 
             // panelDesktopES
             // 
-            panelDesktopES.Dock = DockStyle.Fill;
-            panelDesktopES.Location = new Point(158, 42);
-            panelDesktopES.Margin = new Padding(2, 2, 2, 2);
-            panelDesktopES.Name = "panelDesktopES";
-            panelDesktopES.Size = new Size(620, 432);
-            panelDesktopES.TabIndex = 2;
+            this.panelDesktopES.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelDesktopES.Location = new System.Drawing.Point(138, 32);
+            this.panelDesktopES.Margin = new System.Windows.Forms.Padding(2);
+            this.panelDesktopES.Name = "panelDesktopES";
+            this.panelDesktopES.Size = new System.Drawing.Size(543, 324);
+            this.panelDesktopES.TabIndex = 2;
             // 
             // Employee_Scheduling
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(778, 474);
-            Controls.Add(panelDesktopES);
-            Controls.Add(panel2);
-            Controls.Add(panel1);
-            Margin = new Padding(2, 2, 2, 2);
-            Name = "Employee_Scheduling";
-            Text = "Employee_Scheduling";
-            Load += Employee_Scheduling_Load;
-            panel1.ResumeLayout(false);
-            panel2.ResumeLayout(false);
-            panel2.PerformLayout();
-            ResumeLayout(false);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(681, 356);
+            this.Controls.Add(this.panelDesktopES);
+            this.Controls.Add(this.panel2);
+            this.Controls.Add(this.panel1);
+            this.Margin = new System.Windows.Forms.Padding(2);
+            this.Name = "Employee_Scheduling";
+            this.Text = "Employee_Scheduling";
+            this.panel1.ResumeLayout(false);
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
+            this.ResumeLayout(false);
+
         }
 
         #endregion
