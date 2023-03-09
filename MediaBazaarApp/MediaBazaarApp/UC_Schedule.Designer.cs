@@ -28,32 +28,19 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.label1 = new System.Windows.Forms.Label();
-            this.SuspendLayout();
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(26, 100);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(41, 25);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "test";
+            SuspendLayout();
             // 
             // UC_Schedule
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.label1);
-            this.Name = "UC_Schedule";
-            this.Size = new System.Drawing.Size(775, 540);
-            this.ResumeLayout(false);
-            this.PerformLayout();
-
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(202, 240, 248);
+            Margin = new Padding(2);
+            Name = "UC_Schedule";
+            Size = new Size(620, 432);
+            ResumeLayout(false);
         }
 
         #endregion
-
-        private Label label1;
     }
 }

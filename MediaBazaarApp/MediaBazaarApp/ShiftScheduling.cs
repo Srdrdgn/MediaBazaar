@@ -19,7 +19,7 @@ namespace MediaBazaarApp
             addUserControl(uc);
         }
 
-        
+
         private void addUserControl(UserControl userControl)
         {
             userControl.Dock = DockStyle.Fill;
@@ -27,8 +27,8 @@ namespace MediaBazaarApp
             panelDesktopSS.Controls.Add(userControl);
             userControl.BringToFront();
         }
-        
-        
+
+
         private void btnAssign_Click(object sender, EventArgs e)
         {
             UC_AssignEmployee uc = new UC_AssignEmployee();
@@ -40,6 +40,12 @@ namespace MediaBazaarApp
             AdminForm adminformForm = new AdminForm();
             adminformForm.Show();
             this.Hide();
+        }
+
+        private void btnAssignedEmployees_Click(object sender, EventArgs e)
+        {
+            UC_SeeAssignedEmployees uc = new UC_SeeAssignedEmployees();
+            addUserControl(uc);
         }
     }
 }

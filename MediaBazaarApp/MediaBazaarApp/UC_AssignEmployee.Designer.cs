@@ -28,31 +28,106 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.button1 = new System.Windows.Forms.Button();
-            this.SuspendLayout();
+            cKEvening = new CheckBox();
+            cKAfternoon = new CheckBox();
+            cKMorning = new CheckBox();
+            btnCreate = new Button();
+            lBListOfEmployees = new ListBox();
+            label1 = new Label();
+            dateTimePicker1 = new DateTimePicker();
+            SuspendLayout();
             // 
-            // button1
+            // cKEvening
             // 
-            this.button1.Location = new System.Drawing.Point(472, 263);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(112, 34);
-            this.button1.TabIndex = 0;
-            this.button1.Text = "test";
-            this.button1.UseVisualStyleBackColor = true;
+            cKEvening.AutoSize = true;
+            cKEvening.Location = new Point(3, 396);
+            cKEvening.Name = "cKEvening";
+            cKEvening.Size = new Size(83, 24);
+            cKEvening.TabIndex = 16;
+            cKEvening.Text = "Evening";
+            cKEvening.UseVisualStyleBackColor = true;
+            // 
+            // cKAfternoon
+            // 
+            cKAfternoon.AutoSize = true;
+            cKAfternoon.Location = new Point(3, 366);
+            cKAfternoon.Name = "cKAfternoon";
+            cKAfternoon.Size = new Size(98, 24);
+            cKAfternoon.TabIndex = 15;
+            cKAfternoon.Text = "Afternoon";
+            cKAfternoon.UseVisualStyleBackColor = true;
+            // 
+            // cKMorning
+            // 
+            cKMorning.AutoSize = true;
+            cKMorning.Location = new Point(3, 336);
+            cKMorning.Name = "cKMorning";
+            cKMorning.Size = new Size(87, 24);
+            cKMorning.TabIndex = 14;
+            cKMorning.Text = "Morning";
+            cKMorning.UseVisualStyleBackColor = true;
+            // 
+            // btnCreate
+            // 
+            btnCreate.Location = new Point(254, 286);
+            btnCreate.Name = "btnCreate";
+            btnCreate.Size = new Size(94, 29);
+            btnCreate.TabIndex = 11;
+            btnCreate.Text = "Create";
+            btnCreate.UseVisualStyleBackColor = true;
+            // 
+            // lBListOfEmployees
+            // 
+            lBListOfEmployees.FormattingEnabled = true;
+            lBListOfEmployees.ItemHeight = 20;
+            lBListOfEmployees.Location = new Point(3, 74);
+            lBListOfEmployees.Name = "lBListOfEmployees";
+            lBListOfEmployees.Size = new Size(613, 164);
+            lBListOfEmployees.TabIndex = 10;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(3, 37);
+            label1.Name = "label1";
+            label1.Size = new Size(128, 20);
+            label1.TabIndex = 9;
+            label1.Text = "List of Employees:";
+            // 
+            // dateTimePicker1
+            // 
+            dateTimePicker1.Location = new Point(366, 349);
+            dateTimePicker1.Name = "dateTimePicker1";
+            dateTimePicker1.Size = new Size(250, 27);
+            dateTimePicker1.TabIndex = 17;
             // 
             // UC_AssignEmployee
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.button1);
-            this.Name = "UC_AssignEmployee";
-            this.Size = new System.Drawing.Size(775, 540);
-            this.ResumeLayout(false);
-
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(202, 240, 248);
+            Controls.Add(dateTimePicker1);
+            Controls.Add(cKEvening);
+            Controls.Add(cKAfternoon);
+            Controls.Add(cKMorning);
+            Controls.Add(btnCreate);
+            Controls.Add(lBListOfEmployees);
+            Controls.Add(label1);
+            Margin = new Padding(2);
+            Name = "UC_AssignEmployee";
+            Size = new Size(620, 432);
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
-        private Button button1;
+        private CheckBox cKEvening;
+        private CheckBox cKAfternoon;
+        private CheckBox cKMorning;
+        private Button btnCreate;
+        private ListBox lBListOfEmployees;
+        private Label label1;
+        private DateTimePicker dateTimePicker1;
     }
 }

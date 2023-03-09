@@ -42,9 +42,14 @@ namespace MediaBazaarApp
             adminformForm.Show();
             this.Hide();
         }
+
+        private void btnEmployee_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 
-   
+
 
 
 }

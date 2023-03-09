@@ -28,66 +28,74 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.btnEditEmployee = new System.Windows.Forms.Button();
-            this.cBMorning = new System.Windows.Forms.CheckBox();
-            this.cBAfternoon = new System.Windows.Forms.CheckBox();
-            this.cBEvening = new System.Windows.Forms.CheckBox();
-            this.SuspendLayout();
+            btnEditEmployee = new Button();
+            cBMorning = new CheckBox();
+            cBAfternoon = new CheckBox();
+            cBEvening = new CheckBox();
+            dateTimePicker1 = new DateTimePicker();
+            SuspendLayout();
             // 
             // btnEditEmployee
             // 
-            this.btnEditEmployee.Location = new System.Drawing.Point(24, 185);
-            this.btnEditEmployee.Name = "btnEditEmployee";
-            this.btnEditEmployee.Size = new System.Drawing.Size(94, 29);
-            this.btnEditEmployee.TabIndex = 0;
-            this.btnEditEmployee.Text = "Edit";
-            this.btnEditEmployee.UseVisualStyleBackColor = true;
+            btnEditEmployee.Location = new Point(23, 244);
+            btnEditEmployee.Name = "btnEditEmployee";
+            btnEditEmployee.Size = new Size(94, 29);
+            btnEditEmployee.TabIndex = 0;
+            btnEditEmployee.Text = "Edit";
+            btnEditEmployee.UseVisualStyleBackColor = true;
             // 
             // cBMorning
             // 
-            this.cBMorning.AutoSize = true;
-            this.cBMorning.Location = new System.Drawing.Point(24, 77);
-            this.cBMorning.Name = "cBMorning";
-            this.cBMorning.Size = new System.Drawing.Size(87, 24);
-            this.cBMorning.TabIndex = 1;
-            this.cBMorning.Text = "Morning";
-            this.cBMorning.UseVisualStyleBackColor = true;
+            cBMorning.AutoSize = true;
+            cBMorning.Location = new Point(23, 136);
+            cBMorning.Name = "cBMorning";
+            cBMorning.Size = new Size(87, 24);
+            cBMorning.TabIndex = 1;
+            cBMorning.Text = "Morning";
+            cBMorning.UseVisualStyleBackColor = true;
             // 
             // cBAfternoon
             // 
-            this.cBAfternoon.AutoSize = true;
-            this.cBAfternoon.Location = new System.Drawing.Point(24, 107);
-            this.cBAfternoon.Name = "cBAfternoon";
-            this.cBAfternoon.Size = new System.Drawing.Size(98, 24);
-            this.cBAfternoon.TabIndex = 2;
-            this.cBAfternoon.Text = "Afternoon";
-            this.cBAfternoon.UseVisualStyleBackColor = true;
+            cBAfternoon.AutoSize = true;
+            cBAfternoon.Location = new Point(23, 166);
+            cBAfternoon.Name = "cBAfternoon";
+            cBAfternoon.Size = new Size(98, 24);
+            cBAfternoon.TabIndex = 2;
+            cBAfternoon.Text = "Afternoon";
+            cBAfternoon.UseVisualStyleBackColor = true;
             // 
             // cBEvening
             // 
-            this.cBEvening.AutoSize = true;
-            this.cBEvening.Location = new System.Drawing.Point(24, 137);
-            this.cBEvening.Name = "cBEvening";
-            this.cBEvening.Size = new System.Drawing.Size(83, 24);
-            this.cBEvening.TabIndex = 3;
-            this.cBEvening.Text = "Evening";
-            this.cBEvening.UseVisualStyleBackColor = true;
+            cBEvening.AutoSize = true;
+            cBEvening.Location = new Point(23, 196);
+            cBEvening.Name = "cBEvening";
+            cBEvening.Size = new Size(83, 24);
+            cBEvening.TabIndex = 3;
+            cBEvening.Text = "Evening";
+            cBEvening.UseVisualStyleBackColor = true;
+            // 
+            // dateTimePicker1
+            // 
+            dateTimePicker1.Location = new Point(23, 88);
+            dateTimePicker1.Name = "dateTimePicker1";
+            dateTimePicker1.Size = new Size(250, 27);
+            dateTimePicker1.TabIndex = 4;
             // 
             // EditAssignedEmployee
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.ClientSize = new System.Drawing.Size(161, 269);
-            this.Controls.Add(this.cBEvening);
-            this.Controls.Add(this.cBAfternoon);
-            this.Controls.Add(this.cBMorning);
-            this.Controls.Add(this.btnEditEmployee);
-            this.Name = "EditAssignedEmployee";
-            this.Text = "EditAssignedEmployee";
-            this.ResumeLayout(false);
-            this.PerformLayout();
-
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(128, 255, 255);
+            ClientSize = new Size(294, 295);
+            Controls.Add(dateTimePicker1);
+            Controls.Add(cBEvening);
+            Controls.Add(cBAfternoon);
+            Controls.Add(cBMorning);
+            Controls.Add(btnEditEmployee);
+            Name = "EditAssignedEmployee";
+            Text = "EditAssignedEmployee";
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -96,5 +104,6 @@
         private CheckBox cBMorning;
         private CheckBox cBAfternoon;
         private CheckBox cBEvening;
+        private DateTimePicker dateTimePicker1;
     }
 }
