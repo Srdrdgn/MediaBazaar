@@ -1,0 +1,17 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace LogicLayer
+{
+    public interface IEmployeeDAL
+    {
+        public List<Employee> GetAllEmployees();
+        public void CreateEmployee(string email, string password, string empName, string type, long phone, int salary, long bsn, long emerCont, string iban, string adress, string country, string state, string city, string zipcode, DateTime? HireDate, string status, string department, int workLoad);
+        public void UpdateEmployee(Employee emp);
+        public void UpdateEmpStatus(Employee employee);
+        public void DeleteEmployee(Employee employee);
+    }
+}

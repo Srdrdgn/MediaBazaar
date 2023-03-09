@@ -31,10 +31,7 @@ namespace MediaBazaarApp
             addUserControl(uc);
         }
 
-        private void Employee_Scheduling_Load(object sender, EventArgs e)
-        {
-
-        }
+        
 
         private void btnESbackToForm_Click(object sender, EventArgs e)
         {
