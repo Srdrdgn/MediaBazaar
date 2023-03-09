@@ -1,0 +1,9 @@
+color and design is okay
+
+shift scheduling is okay
+
+login and the main forms are okay
+
+employees gonna be displayed in grid not a list
+
+
