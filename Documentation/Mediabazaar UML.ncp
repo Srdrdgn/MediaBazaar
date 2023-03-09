@@ -30,7 +30,7 @@
       <Entity type="Class">
         <Name>ShiftSchedule</Name>
         <Access>Public</Access>
-        <Location left="2087" top="516" />
+        <Location left="1649" top="611" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -38,7 +38,7 @@
       <Entity type="Class">
         <Name>Store</Name>
         <Access>Public</Access>
-        <Location left="1480" top="493" />
+        <Location left="2098" top="529" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -49,6 +49,8 @@
         <Location left="2701" top="529" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
+        <Member type="Property">public int stockAmount { get; set; }</Member>
+        <Member type="Property">public string category { get; set; }</Member>
         <Modifier>None</Modifier>
       </Entity>
       <Entity type="Class">
@@ -103,7 +105,7 @@
       <Entity type="Class">
         <Name>StoreManager</Name>
         <Access>Public</Access>
-        <Location left="1460" top="1051" />
+        <Location left="2046" top="961" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -111,7 +113,7 @@
       <Entity type="Class">
         <Name>ShiftScheduleManager</Name>
         <Access>Public</Access>
-        <Location left="2069" top="1051" />
+        <Location left="1663" top="1006" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -135,7 +137,7 @@
       <Entity type="Class">
         <Name>StoreRepository</Name>
         <Access>Public</Access>
-        <Location left="1290" top="1533" />
+        <Location left="2046" top="1513" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -143,7 +145,7 @@
       <Entity type="Class">
         <Name>ShiftSheduleRepository</Name>
         <Access>Public</Access>
-        <Location left="1761" top="1544" />
+        <Location left="1634" top="1563" />
         <Size width="225" height="216" />
         <Collapsed>False</Collapsed>
         <Modifier>None</Modifier>
@@ -165,6 +167,58 @@
         <Member type="Property">public string StreetName { get; set; }</Member>
         <Member type="Property">public int Stree { get; set; }</Member>
         <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Product</Name>
+        <Access>Public</Access>
+        <Location left="2373" top="837" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Property">public string productName { get; set; }</Member>
+        <Member type="Property">public int productID { get; set; }</Member>
+        <Member type="Property">public int quantity { get; set; }</Member>
+        <Member type="Property">public int price { get; set; }</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Interface">
+        <Name>IWareHouseDAL</Name>
+        <Access>Public</Access>
+        <Location left="2580" top="1338" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">void createProduct(string productName, int productID, int quantity, int price)</Member>
+        <Member type="Method">void editProduct(string productName, int productID, int quantity, int price)</Member>
+        <Member type="Method">List&lt;Product&gt; GetProducts()</Member>
+        <Member type="Method">void removeProduct(int productID)</Member>
+        <Member type="Method">List&lt;Product&gt; GetAllProducts()</Member>
+      </Entity>
+      <Entity type="Interface">
+        <Name>ILoginDAL</Name>
+        <Access>Public</Access>
+        <Location left="120" top="1273" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+      </Entity>
+      <Entity type="Interface">
+        <Name>IEmployeeDAL</Name>
+        <Access>Public</Access>
+        <Location left="847" top="1291" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+      </Entity>
+      <Entity type="Interface">
+        <Name>IShiftScheduleDAL</Name>
+        <Access>Public</Access>
+        <Location left="1685" top="1277" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+      </Entity>
+      <Entity type="Interface">
+        <Name>IStoreDAL</Name>
+        <Access>Public</Access>
+        <Location left="2046" top="1223" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
       </Entity>
     </Entities>
     <Containers />
@@ -215,6 +269,30 @@
         <AssociationType>Association</AssociationType>
       </Relationship>
       <Relationship type="Association" first="7" second="8">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Dependency" first="16" second="19">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+      </Relationship>
+      <Relationship type="Realization" first="12" second="19">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+      </Relationship>
+      <Relationship type="Association" first="3" second="18">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>2451</X>
+          <Y>640</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="12" second="3">
         <StartOrientation>Vertical</StartOrientation>
         <EndOrientation>Vertical</EndOrientation>
         <Direction>Unidirectional</Direction>
