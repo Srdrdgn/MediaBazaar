@@ -16,5 +16,11 @@ namespace MediaBazaarApp
         {
             InitializeComponent();
         }
+
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            EditAssignedEmployee editAssignedEmployee = new();
+            editAssignedEmployee.Show();
+        }
     }
 }
