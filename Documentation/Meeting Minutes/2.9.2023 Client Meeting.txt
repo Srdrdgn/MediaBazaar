@@ -46,3 +46,12 @@ employees just to be there just seeing the information, for website edit details
 
 HR depatment
 change the shift , trade.
+
+With assigned shifts, to be able to see shift times of employee
+
+Preferred colors: not any for now, but anything bright goes a long a way, background a light color close to white. 
+Mostly blue
+
+More detailed shift schedule than just morning, afternoon and evening, because some are full time and some are parttime. 
+
+Make sure to have a working model first, then go more into detail but having the basic is important. 
