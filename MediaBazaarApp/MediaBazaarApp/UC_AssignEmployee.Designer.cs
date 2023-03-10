@@ -34,7 +34,7 @@
             btnCreate = new Button();
             lBListOfEmployees = new ListBox();
             label1 = new Label();
-            dateTimePicker1 = new DateTimePicker();
+            dTAssignSchedule = new DateTimePicker();
             SuspendLayout();
             // 
             // cKEvening
@@ -75,6 +75,7 @@
             btnCreate.TabIndex = 11;
             btnCreate.Text = "Create";
             btnCreate.UseVisualStyleBackColor = true;
+            btnCreate.Click += btnCreate_Click;
             // 
             // lBListOfEmployees
             // 
@@ -94,19 +95,19 @@
             label1.TabIndex = 9;
             label1.Text = "List of Employees:";
             // 
-            // dateTimePicker1
+            // dTAssignSchedule
             // 
-            dateTimePicker1.Location = new Point(366, 349);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(250, 27);
-            dateTimePicker1.TabIndex = 17;
+            dTAssignSchedule.Location = new Point(366, 349);
+            dTAssignSchedule.Name = "dTAssignSchedule";
+            dTAssignSchedule.Size = new Size(250, 27);
+            dTAssignSchedule.TabIndex = 17;
             // 
             // UC_AssignEmployee
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(202, 240, 248);
-            Controls.Add(dateTimePicker1);
+            Controls.Add(dTAssignSchedule);
             Controls.Add(cKEvening);
             Controls.Add(cKAfternoon);
             Controls.Add(cKMorning);
@@ -128,6 +129,6 @@
         private Button btnCreate;
         private ListBox lBListOfEmployees;
         private Label label1;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dTAssignSchedule;
     }
 }

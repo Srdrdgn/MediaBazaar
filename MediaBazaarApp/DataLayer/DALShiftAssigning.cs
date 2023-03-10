@@ -41,11 +41,36 @@ namespace DataLayer
         public void DeleteShift(Schedule schedule)
         {
             throw new NotImplementedException();
-        }
+        } 
 
         public List<Schedule> AssignedEmployees()
         {
-            throw new NotImplementedException();
+            List<Schedule> listSchedule = new List<Schedule>();
+            using (SqlConnection sqlConn = new(connectionString))
+            {
+                string sql = "select s.id, s.employeeid, e.employeeName, CONVERT(VARCHAR(10), s.date, 101) as DateOnly, s.morning, s.afternoon, s.evening from Schedule as s inner join Employee as e on s.employeeid = e.id order by s.id ASC";
+
+                SqlCommand cmd = new SqlCommand(sql, sqlConn);
+
+                sqlConn.Open();
+
+                SqlDataReader sqlDataReader = cmd.ExecuteReader();
+                while (sqlDataReader.Read())
+                {
+                    int id = sqlDataReader.GetInt32(0);
+                    int employeeid = sqlDataReader.GetInt32(1);
+                    string employeename = sqlDataReader.GetString(2);
+                    string date = sqlDataReader["DateOnly"].ToString();
+                    bool morning = Convert.ToBoolean(sqlDataReader.GetByte(4));
+                    bool afternoon = Convert.ToBoolean(sqlDataReader.GetByte(5));
+                    bool evening = Convert.ToBoolean(sqlDataReader.GetByte(6));
+
+                    Employee employee = new(employeeid, employeename, null);
+                    Schedule schedule = new(id, employee, date, morning, afternoon, evening);
+                    listSchedule.Add(schedule);
+                }
+            }
+            return listSchedule;
         }
     }
 }

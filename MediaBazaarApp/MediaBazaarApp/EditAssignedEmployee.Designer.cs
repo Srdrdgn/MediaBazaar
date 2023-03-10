@@ -32,7 +32,7 @@
             cBMorning = new CheckBox();
             cBAfternoon = new CheckBox();
             cBEvening = new CheckBox();
-            dateTimePicker1 = new DateTimePicker();
+            dTEditShift = new DateTimePicker();
             SuspendLayout();
             // 
             // btnEditEmployee
@@ -43,6 +43,7 @@
             btnEditEmployee.TabIndex = 0;
             btnEditEmployee.Text = "Edit";
             btnEditEmployee.UseVisualStyleBackColor = true;
+            btnEditEmployee.Click += btnEditEmployee_Click;
             // 
             // cBMorning
             // 
@@ -74,12 +75,12 @@
             cBEvening.Text = "Evening";
             cBEvening.UseVisualStyleBackColor = true;
             // 
-            // dateTimePicker1
+            // dTEditShift
             // 
-            dateTimePicker1.Location = new Point(23, 88);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(250, 27);
-            dateTimePicker1.TabIndex = 4;
+            dTEditShift.Location = new Point(23, 88);
+            dTEditShift.Name = "dTEditShift";
+            dTEditShift.Size = new Size(250, 27);
+            dTEditShift.TabIndex = 4;
             // 
             // EditAssignedEmployee
             // 
@@ -87,7 +88,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(128, 255, 255);
             ClientSize = new Size(294, 295);
-            Controls.Add(dateTimePicker1);
+            Controls.Add(dTEditShift);
             Controls.Add(cBEvening);
             Controls.Add(cBAfternoon);
             Controls.Add(cBMorning);
@@ -104,6 +105,6 @@
         private CheckBox cBMorning;
         private CheckBox cBAfternoon;
         private CheckBox cBEvening;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dTEditShift;
     }
 }

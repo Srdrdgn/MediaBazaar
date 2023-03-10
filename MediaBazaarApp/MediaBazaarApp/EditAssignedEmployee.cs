@@ -1,8 +1,10 @@
-﻿using System;
+﻿using LogicLayer.Management;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,9 +14,30 @@ namespace MediaBazaarApp
 {
     public partial class EditAssignedEmployee : Form
     {
-        public EditAssignedEmployee()
+        ManagementShift managementShift;
+        int id;
+
+        public EditAssignedEmployee(ManagementShift _managementShift, int _id)
         {
             InitializeComponent();
+            managementShift = _managementShift;
+            id = _id;
+
+            foreach (var item in managementShift.ListAssignedEmployees())
+            {
+                if (id == item.Id)
+                {
+                    dTEditShift.Value = DateTime.ParseExact(item.Date, "MM/dd/yyyy", CultureInfo.InvariantCulture);
+                    cBMorning.Checked = item.Morning;
+                    cBAfternoon.Checked = item.Afternoon;
+                    cBEvening.Checked = item.Evening;
+                }
+            }
+        }
+
+        private void btnEditEmployee_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
