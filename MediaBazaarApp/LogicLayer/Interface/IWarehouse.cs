@@ -9,8 +9,8 @@ namespace LogicLayer.Interface
 {
     public interface IWarehouse
     {
-        public bool createProduct(int productID,string productName,int quantity, int price, string category);
-        public bool editProduct(int productID, string productName, int quantity, int price, string category);
+        public bool createProduct(Product product);
+        public bool editProduct(string productName, int quantity, Decimal price, string category);
         public Product getProduct(int productID);
         public bool removeProduct(int productID);
         public List<Product> GetAllProducts();

@@ -11,10 +11,10 @@ namespace LogicLayer.Container
         int productID;
         string productName;
         int quantity;
-        int price;
+        Decimal price;
         string category;
 
-        public Product(int productID, string productName, int quantity, int price, string category)
+        public Product(int productID, string productName, int quantity, Decimal price, string category)
         {
             this.ProductID = productID;
             this.ProductName = productName;
@@ -26,7 +26,7 @@ namespace LogicLayer.Container
         public int ProductID { get => productID; set => productID = value; }
         public string ProductName { get => productName; set => productName = value; }
         public int Quantity { get => quantity; set => quantity = value; }
-        public int Price { get => price; set => price = value; }
+        public Decimal Price { get => price; set => price = value; }
         public string Category { get => category; set => category = value; }
     }
 }

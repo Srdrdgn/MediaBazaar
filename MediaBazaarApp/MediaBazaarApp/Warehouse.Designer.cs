@@ -38,8 +38,12 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.panelDesktop = new System.Windows.Forms.Panel();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.textBox1 = new System.Windows.Forms.TextBox();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
+            this.panelDesktop.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -53,7 +57,7 @@
             this.panel1.Controls.Add(this.btnStock);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(256, 758);
             this.panel1.TabIndex = 0;
@@ -66,7 +70,7 @@
             this.btnWHbackToForm.Font = new System.Drawing.Font("Franklin Gothic Demi", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnWHbackToForm.ForeColor = System.Drawing.Color.White;
             this.btnWHbackToForm.Location = new System.Drawing.Point(16, 699);
-            this.btnWHbackToForm.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnWHbackToForm.Margin = new System.Windows.Forms.Padding(4);
             this.btnWHbackToForm.Name = "btnWHbackToForm";
             this.btnWHbackToForm.Size = new System.Drawing.Size(146, 44);
             this.btnWHbackToForm.TabIndex = 1;
@@ -82,7 +86,7 @@
             this.btnOPT3.Font = new System.Drawing.Font("Franklin Gothic Demi", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnOPT3.ForeColor = System.Drawing.Color.White;
             this.btnOPT3.Location = new System.Drawing.Point(4, 515);
-            this.btnOPT3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnOPT3.Margin = new System.Windows.Forms.Padding(4);
             this.btnOPT3.Name = "btnOPT3";
             this.btnOPT3.Size = new System.Drawing.Size(248, 100);
             this.btnOPT3.TabIndex = 5;
@@ -98,7 +102,7 @@
             this.btnOPT2.Font = new System.Drawing.Font("Franklin Gothic Demi", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnOPT2.ForeColor = System.Drawing.Color.White;
             this.btnOPT2.Location = new System.Drawing.Point(4, 407);
-            this.btnOPT2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnOPT2.Margin = new System.Windows.Forms.Padding(4);
             this.btnOPT2.Name = "btnOPT2";
             this.btnOPT2.Size = new System.Drawing.Size(248, 100);
             this.btnOPT2.TabIndex = 4;
@@ -114,7 +118,7 @@
             this.btnOPT1.Font = new System.Drawing.Font("Franklin Gothic Demi", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnOPT1.ForeColor = System.Drawing.Color.White;
             this.btnOPT1.Location = new System.Drawing.Point(4, 300);
-            this.btnOPT1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnOPT1.Margin = new System.Windows.Forms.Padding(4);
             this.btnOPT1.Name = "btnOPT1";
             this.btnOPT1.Size = new System.Drawing.Size(248, 100);
             this.btnOPT1.TabIndex = 3;
@@ -130,7 +134,7 @@
             this.btnDelivery.Font = new System.Drawing.Font("Franklin Gothic Demi", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnDelivery.ForeColor = System.Drawing.Color.White;
             this.btnDelivery.Location = new System.Drawing.Point(4, 192);
-            this.btnDelivery.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnDelivery.Margin = new System.Windows.Forms.Padding(4);
             this.btnDelivery.Name = "btnDelivery";
             this.btnDelivery.Size = new System.Drawing.Size(248, 100);
             this.btnDelivery.TabIndex = 2;
@@ -146,7 +150,7 @@
             this.btnStock.Font = new System.Drawing.Font("Franklin Gothic Demi", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnStock.ForeColor = System.Drawing.Color.White;
             this.btnStock.Location = new System.Drawing.Point(4, 84);
-            this.btnStock.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnStock.Margin = new System.Windows.Forms.Padding(4);
             this.btnStock.Name = "btnStock";
             this.btnStock.Size = new System.Drawing.Size(248, 100);
             this.btnStock.TabIndex = 1;
@@ -160,7 +164,7 @@
             this.panel2.Controls.Add(this.label1);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel2.Location = new System.Drawing.Point(256, 0);
-            this.panel2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel2.Margin = new System.Windows.Forms.Padding(4);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(1008, 67);
             this.panel2.TabIndex = 1;
@@ -181,13 +185,39 @@
             // 
             // panelDesktop
             // 
+            this.panelDesktop.Controls.Add(this.panel3);
+            this.panelDesktop.Controls.Add(this.textBox2);
+            this.panelDesktop.Controls.Add(this.textBox1);
             this.panelDesktop.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelDesktop.Location = new System.Drawing.Point(256, 67);
-            this.panelDesktop.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelDesktop.Margin = new System.Windows.Forms.Padding(4);
             this.panelDesktop.Name = "panelDesktop";
             this.panelDesktop.Size = new System.Drawing.Size(1008, 691);
             this.panelDesktop.TabIndex = 2;
             this.panelDesktop.Paint += new System.Windows.Forms.PaintEventHandler(this.panelDesktop_Paint);
+            // 
+            // panel3
+            // 
+            this.panel3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel3.Location = new System.Drawing.Point(0, 0);
+            this.panel3.Margin = new System.Windows.Forms.Padding(4);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(1008, 691);
+            this.panel3.TabIndex = 3;
+            // 
+            // textBox2
+            // 
+            this.textBox2.Location = new System.Drawing.Point(228, 281);
+            this.textBox2.Name = "textBox2";
+            this.textBox2.Size = new System.Drawing.Size(263, 39);
+            this.textBox2.TabIndex = 1;
+            // 
+            // textBox1
+            // 
+            this.textBox1.Location = new System.Drawing.Point(228, 148);
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(263, 39);
+            this.textBox1.TabIndex = 0;
             // 
             // Warehouse
             // 
@@ -197,12 +227,14 @@
             this.Controls.Add(this.panelDesktop);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Warehouse";
             this.Text = "Form2";
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            this.panelDesktop.ResumeLayout(false);
+            this.panelDesktop.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -219,5 +251,8 @@
         private Label label1;
         private Panel panelDesktop;
         private Button btnWHbackToForm;
+        private Panel panel3;
+        private TextBox textBox2;
+        private TextBox textBox1;
     }
 }
