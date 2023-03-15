@@ -1,4 +1,5 @@
-﻿using LogicLayer.Interface;
+﻿using LogicLayer.Container;
+using LogicLayer.Interface;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -8,9 +9,22 @@ using System.Threading.Tasks;
 
 namespace LogicLayer.Management
 {
-    public class ManagementWarehouse // :  IWarehouse
+    public class ManagementWarehouse 
     {
-        private readonly IWarehouse _warehouseManagerInterface;
+        private IWarehouse _warehouseManagerInterface;
+
+        public ManagementWarehouse(IWarehouse? productManagerInterface = null)
+        {
+            DataBaseConnection manager = new();
+            _warehouseManagerInterface = productManagerInterface ?? new (manager.Conn);
+        }
+
+        public Product createProduct(Product product)
+        {
+            return _warehouseManagerInterface.createProduct(product);
+        }
+
+
 
     }
 }

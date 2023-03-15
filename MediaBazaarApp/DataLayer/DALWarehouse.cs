@@ -18,19 +18,21 @@ namespace DataLayer
             this.connection = connection;
         }
 
-        public bool CreateProduct(Product product)
+        public Product CreateProduct(string productName, int quantity, int price, string category)
         {
             try
             {
                 connection.Open();
                 string sql = "INSERT INTO() VALUES ()";
                 SqlCommand cmd = new SqlCommand(sql, connection);
-                cmd.Parameters.AddWithValue("productName", product.ProductName);
-                cmd.Parameters.AddWithValue("", product.Quantity);
-                cmd.Parameters.AddWithValue("", product.Price);
-                cmd.Parameters.AddWithValue("",product.Category);
+                cmd.Parameters.AddWithValue("productName", productName);
+                cmd.Parameters.AddWithValue("quantity", quantity);
+                cmd.Parameters.AddWithValue("price", price);
+                cmd.Parameters.AddWithValue("category",category);
                 cmd.ExecuteNonQuery();
-                return true;
+                    
+                   
+                
             }
             catch(Exception ex)
             {
