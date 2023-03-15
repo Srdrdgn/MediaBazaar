@@ -136,6 +136,12 @@
             // cbxEditEmpDepartment
             // 
             this.cbxEditEmpDepartment.FormattingEnabled = true;
+            this.cbxEditEmpDepartment.Items.AddRange(new object[] {
+            "Employee",
+            "Human Resourses ",
+            "Store Manager",
+            "Warehouse Manager",
+            "Admin"});
             this.cbxEditEmpDepartment.Location = new System.Drawing.Point(960, 433);
             this.cbxEditEmpDepartment.Name = "cbxEditEmpDepartment";
             this.cbxEditEmpDepartment.Size = new System.Drawing.Size(168, 23);
