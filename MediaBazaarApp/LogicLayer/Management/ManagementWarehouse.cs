@@ -13,17 +13,44 @@ namespace LogicLayer.Management
     {
         private IWarehouse _warehouseManagerInterface;
 
-        public ManagementWarehouse(IWarehouse? productManagerInterface = null)
+
+        public bool createProduct(string productName, int quantity, Decimal price, string category)
         {
-            DataBaseConnection manager = new();
-            _warehouseManagerInterface = productManagerInterface ?? new (manager.Conn);
+            if(_warehouseManagerInterface.createProduct(productName, quantity, price, category));
+            {
+                return false;
+            }
+            return true;
+             
         }
 
-        public Product createProduct(Product product)
+        public bool editProduct(string productName, int quantity, Decimal price, string category)
         {
-            return _warehouseManagerInterface.createProduct(product);
+            if( _warehouseManagerInterface.editProduct(productName, quantity, price, category))
+            {
+                return false;
+            }
+            return true;
         }
 
+        public Product getProduct(int productID)
+        {
+            Product product = _warehouseManagerInterface.getProduct(productID);
+            return product;
+        }
+        public bool removeProduct(int productID)
+        {
+            if(_warehouseManagerInterface.removeProduct(productID) != null)
+            {
+                return false;
+            }
+            return true;
+        }
+        public List<Product> GetAllProduct()
+        {
+            List<Product> product = _warehouseManagerInterface.GetAllProducts();
+            return product;
+        }
 
 
     }

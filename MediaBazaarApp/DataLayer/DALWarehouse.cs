@@ -1,4 +1,5 @@
 ﻿using LogicLayer.Container;
+using LogicLayer.Interface;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -6,10 +7,11 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace DataLayer
 {
-    public class DALWarehouse
+    public class DALWarehouse : IWarehouse
     {
         SqlConnection connection;
 
@@ -18,21 +20,19 @@ namespace DataLayer
             this.connection = connection;
         }
 
-        public Product CreateProduct(string productName, int quantity, int price, string category)
+        public bool createProduct(string productName, int quantity, Decimal price, string category)
         {
             try
             {
                 connection.Open();
-                string sql = "INSERT INTO() VALUES ()";
+                string sql = "INSERT INTO Product(productName,quantity, price, category) VALUES (@productName, @quantity, @price, @category)";
                 SqlCommand cmd = new SqlCommand(sql, connection);
                 cmd.Parameters.AddWithValue("productName", productName);
                 cmd.Parameters.AddWithValue("quantity", quantity);
                 cmd.Parameters.AddWithValue("price", price);
                 cmd.Parameters.AddWithValue("category",category);
                 cmd.ExecuteNonQuery();
-                    
-                   
-                
+                return true;
             }
             catch(Exception ex)
             {
@@ -43,7 +43,7 @@ namespace DataLayer
                 connection.Close();
             }
         }
-        public bool EditProduct(string productName, int quantity, Decimal price, string category)
+        public bool editProduct(string productName, int quantity, Decimal price, string category)
         {
             try
             {
@@ -69,7 +69,7 @@ namespace DataLayer
                 connection.Close();
             }
         }
-        public Product GetProduct(int productID)
+        public Product getProduct(int productID)
         {
             try
             {
@@ -96,7 +96,7 @@ namespace DataLayer
                 connection.Close();
             }
         }
-        public bool RemoveProduct(int productID)
+        public bool removeProduct(int productID)
         {
             try
             {
