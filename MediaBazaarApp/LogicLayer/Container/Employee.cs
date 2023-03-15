@@ -1,10 +1,59 @@
-﻿namespace LogicLayer.Container
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace LogicLayer
 {
     public class Employee
     {
+       
         private int id;
-        private string name;
+        private string nameS;
         private string email;
+        [DisplayName("Identification number")]
+        public int employeeId { get; set; }
+        [DisplayName("Name")]
+        public string name { get; set; }
+        [DisplayName("Email address")]
+        public string employeeEmail { get; set; }
+        [Browsable(false)]
+        public string employeePassword { get; set; }
+        [DisplayName("Home address")]
+        public string? Address { get; set; }
+        [DisplayName("City name")]
+        public string? City { get; set; }
+        [DisplayName("State name")]
+        public string? State { get; set; }
+        [DisplayName("Country name")]
+        public string? Country { get; set; }
+        [DisplayName("Zip code")]
+        public string? Zipcode { get; set; }
+
+        [DisplayName("Date of hiring")]
+        public DateTime? HireDate { get; set; }
+
+        [DisplayName("Citizen service number")]
+        public long BSN { get; set; }
+        [DisplayName("Phone number")]
+        public long Phone { get; set; }
+        [DisplayName("Salary")]
+        public int Salary { get; set; }
+        [DisplayName("Status of employment")]
+        public string EmployeeStatus { get; set; }
+
+        [DisplayName("IBAN number")]
+        public string EmployeeIBAN { get; set; }
+        [DisplayName("Emergency contact phone number")]
+        public long emergencyCont { get; set; }
+        [DisplayName("Type of user")]
+        public EnumTypeOfUser EnumUserType { get; set; }
+        [DisplayName("Department")]
+        public string EmpDepartment { get; set; }
+        [DisplayName("Maximum allowed work hours per week")]
+        public int WorkLoad { get; set; }
 
         public Employee(int _id, string _name, string _email)
         {
@@ -13,10 +62,10 @@
             email = _email;
         }
 
-        public int Id 
-        { 
+        public int Id
+        {
             get { return id; }
-            set { id = value; } 
+            set { id = value; }
         }
 
         public string Name
@@ -24,10 +73,39 @@
             get { return name; }
             set { name = value; }
         }
+        public Employee()
+        {
 
+        }
         public override string ToString()
         {
-            return $"Id: {id}, Name: {name}, Email: {email}";
+            return $"{employeeId}, {name}, {email}, {EmpDepartment}, {AddressAssembler.constructAddress(Address, City, State, Country, Zipcode)}, {employeeEmail}, Salary: {Salary}, {EmployeeStatus} WorkLoad in hours: {WorkLoad}";
+        }
+
+
+        public EnumTypeOfUser SetType(string type)
+        {
+            EnumTypeOfUser setType = EnumTypeOfUser.EMPLOYEE;
+
+            switch (type)
+            {
+                case "EMPLOYEE":
+                    setType = EnumTypeOfUser.EMPLOYEE;
+                    break;
+                case "HR":
+                    setType = EnumTypeOfUser.HR;
+                    break;
+                case "STOREMANAGER":
+                    setType = EnumTypeOfUser.STOREMANAGER;
+                    break;
+                case "WAREHOUSEMANAGER":
+                    setType= EnumTypeOfUser.WAREHOUSEMANAGER;
+                    break;
+                case "ADMIN":
+                    setType = EnumTypeOfUser.ADMIN;
+                    break;
+            }
+            return setType;
         }
     }
 }

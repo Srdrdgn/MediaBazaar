@@ -30,10 +30,8 @@
         {
             this.panel1 = new System.Windows.Forms.Panel();
             this.btnESbackToForm = new System.Windows.Forms.Button();
-            this.btnOPT3 = new System.Windows.Forms.Button();
-            this.btnOPT2 = new System.Windows.Forms.Button();
             this.btnEditEmployee = new System.Windows.Forms.Button();
-            this.btnEmployee = new System.Windows.Forms.Button();
+            this.btnViewEmployee = new System.Windows.Forms.Button();
             this.btnAddEmployee = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
@@ -46,14 +44,12 @@
             // 
             this.panel1.BackColor = System.Drawing.SystemColors.Highlight;
             this.panel1.Controls.Add(this.btnESbackToForm);
-            this.panel1.Controls.Add(this.btnOPT3);
-            this.panel1.Controls.Add(this.btnOPT2);
             this.panel1.Controls.Add(this.btnEditEmployee);
-            this.panel1.Controls.Add(this.btnEmployee);
+            this.panel1.Controls.Add(this.btnViewEmployee);
             this.panel1.Controls.Add(this.btnAddEmployee);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(138, 356);
             this.panel1.TabIndex = 0;
@@ -65,41 +61,13 @@
             this.btnESbackToForm.Font = new System.Drawing.Font("Franklin Gothic Demi", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnESbackToForm.ForeColor = System.Drawing.Color.White;
             this.btnESbackToForm.Location = new System.Drawing.Point(9, 328);
-            this.btnESbackToForm.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnESbackToForm.Margin = new System.Windows.Forms.Padding(2);
             this.btnESbackToForm.Name = "btnESbackToForm";
             this.btnESbackToForm.Size = new System.Drawing.Size(79, 20);
             this.btnESbackToForm.TabIndex = 2;
             this.btnESbackToForm.Text = "Back";
             this.btnESbackToForm.UseVisualStyleBackColor = true;
-            // 
-            // btnOPT3
-            // 
-            this.btnOPT3.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnOPT3.FlatAppearance.BorderSize = 0;
-            this.btnOPT3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnOPT3.Font = new System.Drawing.Font("Franklin Gothic Demi", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnOPT3.ForeColor = System.Drawing.Color.White;
-            this.btnOPT3.Location = new System.Drawing.Point(2, 236);
-            this.btnOPT3.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.btnOPT3.Name = "btnOPT3";
-            this.btnOPT3.Size = new System.Drawing.Size(134, 46);
-            this.btnOPT3.TabIndex = 6;
-            this.btnOPT3.UseVisualStyleBackColor = true;
-            // 
-            // btnOPT2
-            // 
-            this.btnOPT2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnOPT2.FlatAppearance.BorderSize = 0;
-            this.btnOPT2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnOPT2.Font = new System.Drawing.Font("Franklin Gothic Demi", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnOPT2.ForeColor = System.Drawing.Color.White;
-            this.btnOPT2.Location = new System.Drawing.Point(2, 184);
-            this.btnOPT2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.btnOPT2.Name = "btnOPT2";
-            this.btnOPT2.Size = new System.Drawing.Size(142, 46);
-            this.btnOPT2.TabIndex = 5;
-            this.btnOPT2.Text = "Delete";
-            this.btnOPT2.UseVisualStyleBackColor = true;
+            this.btnESbackToForm.Click += new System.EventHandler(this.btnESbackToForm_Click_1);
             // 
             // btnEditEmployee
             // 
@@ -108,28 +76,30 @@
             this.btnEditEmployee.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnEditEmployee.Font = new System.Drawing.Font("Franklin Gothic Demi", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnEditEmployee.ForeColor = System.Drawing.Color.White;
-            this.btnEditEmployee.Location = new System.Drawing.Point(2, 134);
-            this.btnEditEmployee.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnEditEmployee.Location = new System.Drawing.Point(2, 204);
+            this.btnEditEmployee.Margin = new System.Windows.Forms.Padding(2);
             this.btnEditEmployee.Name = "btnEditEmployee";
             this.btnEditEmployee.Size = new System.Drawing.Size(134, 46);
             this.btnEditEmployee.TabIndex = 4;
             this.btnEditEmployee.Text = "Edit/Update";
             this.btnEditEmployee.UseVisualStyleBackColor = true;
+            this.btnEditEmployee.Click += new System.EventHandler(this.btnEditEmployee_Click);
             // 
-            // btnEmployee
+            // btnViewEmployee
             // 
-            this.btnEmployee.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnEmployee.FlatAppearance.BorderSize = 0;
-            this.btnEmployee.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnEmployee.Font = new System.Drawing.Font("Franklin Gothic Demi", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnEmployee.ForeColor = System.Drawing.Color.White;
-            this.btnEmployee.Location = new System.Drawing.Point(2, 84);
-            this.btnEmployee.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.btnEmployee.Name = "btnEmployee";
-            this.btnEmployee.Size = new System.Drawing.Size(142, 46);
-            this.btnEmployee.TabIndex = 3;
-            this.btnEmployee.Text = "View";
-            this.btnEmployee.UseVisualStyleBackColor = true;
+            this.btnViewEmployee.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnViewEmployee.FlatAppearance.BorderSize = 0;
+            this.btnViewEmployee.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnViewEmployee.Font = new System.Drawing.Font("Franklin Gothic Demi", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnViewEmployee.ForeColor = System.Drawing.Color.White;
+            this.btnViewEmployee.Location = new System.Drawing.Point(-4, 146);
+            this.btnViewEmployee.Margin = new System.Windows.Forms.Padding(2);
+            this.btnViewEmployee.Name = "btnViewEmployee";
+            this.btnViewEmployee.Size = new System.Drawing.Size(142, 46);
+            this.btnViewEmployee.TabIndex = 3;
+            this.btnViewEmployee.Text = "View";
+            this.btnViewEmployee.UseVisualStyleBackColor = true;
+            this.btnViewEmployee.Click += new System.EventHandler(this.btnViewEmployee_Click);
             // 
             // btnAddEmployee
             // 
@@ -138,13 +108,14 @@
             this.btnAddEmployee.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddEmployee.Font = new System.Drawing.Font("Franklin Gothic Demi", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnAddEmployee.ForeColor = System.Drawing.Color.White;
-            this.btnAddEmployee.Location = new System.Drawing.Point(2, 34);
-            this.btnAddEmployee.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnAddEmployee.Location = new System.Drawing.Point(4, 95);
+            this.btnAddEmployee.Margin = new System.Windows.Forms.Padding(2);
             this.btnAddEmployee.Name = "btnAddEmployee";
             this.btnAddEmployee.Size = new System.Drawing.Size(134, 46);
             this.btnAddEmployee.TabIndex = 2;
             this.btnAddEmployee.Text = "Add";
             this.btnAddEmployee.UseVisualStyleBackColor = true;
+            this.btnAddEmployee.Click += new System.EventHandler(this.btnAddEmployee_Click);
             // 
             // panel2
             // 
@@ -152,7 +123,7 @@
             this.panel2.Controls.Add(this.label1);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel2.Location = new System.Drawing.Point(138, 0);
-            this.panel2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel2.Margin = new System.Windows.Forms.Padding(2);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(543, 32);
             this.panel2.TabIndex = 1;
@@ -173,7 +144,7 @@
             // 
             this.panelDesktopES.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelDesktopES.Location = new System.Drawing.Point(138, 32);
-            this.panelDesktopES.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panelDesktopES.Margin = new System.Windows.Forms.Padding(2);
             this.panelDesktopES.Name = "panelDesktopES";
             this.panelDesktopES.Size = new System.Drawing.Size(543, 324);
             this.panelDesktopES.TabIndex = 2;
@@ -186,7 +157,7 @@
             this.Controls.Add(this.panelDesktopES);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "Employee_Administration";
             this.Text = "Employee_Administration";
             this.panel1.ResumeLayout(false);
@@ -201,10 +172,8 @@
         private Panel panel1;
         private Panel panel2;
         private Label label1;
-        private Button btnOPT3;
-        private Button btnOPT2;
         private Button btnEditEmployee;
-        private Button btnEmployee;
+        private Button btnViewEmployee;
         private Button btnAddEmployee;
         private Button btnESbackToForm;
         private Panel panelDesktopES;
