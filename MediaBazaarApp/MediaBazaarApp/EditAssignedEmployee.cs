@@ -16,13 +16,15 @@ namespace MediaBazaarApp
     public partial class EditAssignedEmployee : Form
     {
         ManagementShift managementShift;
-        int id;
+        int? id;
 
-        public EditAssignedEmployee(ManagementShift _managementShift, int _id)
+        public EditAssignedEmployee(ManagementShift _managementShift, int? _id)
         {
             InitializeComponent();
             managementShift = _managementShift;
             id = _id;
+
+            btnEditEmployee.DialogResult = DialogResult.OK;
 
             foreach (var item in managementShift.AssignedEmployees())
             {
@@ -51,9 +53,6 @@ namespace MediaBazaarApp
                     this.Close();
                 }
             }
-
-
-
         }
     }
 }

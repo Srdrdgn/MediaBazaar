@@ -13,16 +13,16 @@ namespace LogicLayer.Management
     {
         private IWarehouse _warehouseManagerInterface;
 
-        public ManagementWarehouse(IWarehouse? productManagerInterface = null)
-        {
-            DataBaseConnection manager = new();
-            _warehouseManagerInterface = productManagerInterface ?? new (manager.Conn);
-        }
+        //public ManagementWarehouse(IWarehouse? productManagerInterface = null)
+        //{
+        //    DataBaseConnection manager = new();
+        //    _warehouseManagerInterface = productManagerInterface ?? new (manager.Conn);
+        //}
 
-        public Product createProduct(Product product)
-        {
-            return _warehouseManagerInterface.createProduct(product);
-        }
+        //public Product createProduct(Product product)
+        //{
+        //    return _warehouseManagerInterface.createProduct(product);
+        //}
 
 
 

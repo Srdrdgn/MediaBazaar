@@ -30,8 +30,8 @@ namespace DataLayer
                 cmd.Parameters.AddWithValue("price", price);
                 cmd.Parameters.AddWithValue("category",category);
                 cmd.ExecuteNonQuery();
-                    
-                   
+
+                return new Product(0, null, 0, 0, null);
                 
             }
             catch(Exception ex)

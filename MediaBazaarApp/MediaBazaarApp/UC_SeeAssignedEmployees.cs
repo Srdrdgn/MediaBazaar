@@ -32,25 +32,33 @@ namespace MediaBazaarApp
             lBAssignedEmployees.DisplayMember = ToString();
         }
 
-        private void btnEdit_Click(object sender, EventArgs e)
-        {
-            if (lBAssignedEmployees.SelectedIndex < 0) return;
-            int id = lBAssignedEmployees.SelectedIndex + 1;
-            EditAssignedEmployee editAssignedEmployee = new(managementShift, id);
-            editAssignedEmployee.Show();
-        }
-
         private void btnRemove_Click(object sender, EventArgs e)
         {
-            int id = lBAssignedEmployees.SelectedIndex + 1;
-            foreach (var item in managementShift.AssignedEmployees())
-            {
+            Schedule scheduleselected = lBAssignedEmployees.SelectedItem as Schedule;
+            if (scheduleselected.Id <= 0) return;
+            int? id = scheduleselected.Id;
 
-            };
             Schedule schedule = new(id, null, null, false, false, false);
 
             managementShift.DeleteShift(schedule);
             RefreshListBox();
+        }
+
+        private void btnEdit_Click_1(object sender, EventArgs e)
+        {
+            Schedule scheduleselected = lBAssignedEmployees.SelectedItem as Schedule;
+            if (scheduleselected.Id <= 0) return;
+            int? id = scheduleselected.Id;
+            using (EditAssignedEmployee editAssignedEmployee = new(managementShift, id))
+            {
+
+                var result = editAssignedEmployee.ShowDialog();
+              
+                if (result == DialogResult.OK)
+                {
+                    RefreshListBox();
+                }
+            }
         }
     }
 }
