@@ -1,4 +1,6 @@
-﻿using LogicLayer.Container;
+﻿using Class_Library.Data_Access_Layer;
+using LogicLayer.Container;
+using LogicLayer.Interface;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -6,141 +8,182 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace DataLayer
 {
-    public class DALWarehouse
+    public class DALWarehouse : IWarehouse
     {
-        SqlConnection connection;
+        private string connectionString = "Server=mssqlstud.fhict.local;Database=dbi500105_mediabazar;User Id=dbi500105_mediabazar;Password=OurChosenPassword;";
 
-        public DALWarehouse(SqlConnection connection)
-        {
-            this.connection = connection;
-        }
 
-        public Product CreateProduct(string productName, int quantity, int price, string category)
+        public bool createProduct(string productName, int stocks, Decimal price, string category)
         {
             try
             {
-                connection.Open();
-                string sql = "INSERT INTO() VALUES ()";
-                SqlCommand cmd = new SqlCommand(sql, connection);
-                cmd.Parameters.AddWithValue("productName", productName);
-                cmd.Parameters.AddWithValue("quantity", quantity);
-                cmd.Parameters.AddWithValue("price", price);
-                cmd.Parameters.AddWithValue("category",category);
-                cmd.ExecuteNonQuery();
-
-                return new Product(0, null, 0, 0, null);
-                
-            }
-            catch(Exception ex)
-            {
-                throw ex;
-            }
-            finally
-            {
-                connection.Close();
-            }
-        }
-        public bool EditProduct(string productName, int quantity, Decimal price, string category)
-        {
-            try
-            {
-                connection.Open();
-                string sql = "UPDATE Product SET productName=@productName, quantity=@quantity, price=@price, category=@category";
-                SqlCommand cmd = new SqlCommand(sql, connection);
-
-                cmd.Parameters.AddWithValue("productName", productName);
-                cmd.Parameters.AddWithValue("quantity", quantity);
-                cmd.Parameters.AddWithValue("price", price);
-                cmd.Parameters.AddWithValue("category", category);
-
-                cmd.ExecuteNonQuery();
-                return true;
-
-            }
-            catch(Exception ex)
-            {
-                throw ex;
-            }
-            finally
-            {
-                connection.Close();
-            }
-        }
-        public Product GetProduct(int productID)
-        {
-            try
-            {
-                connection.Open();
-                string sql = "SELECT * FROM Product WHERE productID=@productID";
-                SqlCommand cmd = new SqlCommand(sql, connection);
-
-                cmd.Parameters.AddWithValue("productID", productID);
-
-                SqlDataReader rd = cmd.ExecuteReader();
-                if(rd.Read())
+                using (SqlConnection conn = DataBaseConnection.CreateConnection())
                 {
-                    Product product = new Product(productID: rd.GetInt32("productID"), productName: rd.GetString("productName"), quantity: rd.GetInt32("quantity"), price: rd.GetDecimal("price"), category: rd.GetString("category"));
-                    return product;
+                    string sql = "INSERT INTO Product1(productName,stocks, price, category) VALUES (@productName, @stocks, @price, @category)";
+                    SqlCommand cmd = new SqlCommand(sql, conn);
+                    cmd.Parameters.AddWithValue("productName", productName);
+                    cmd.Parameters.AddWithValue("stocks", stocks);
+                    cmd.Parameters.AddWithValue("price", price);
+                    cmd.Parameters.AddWithValue("category", category);
+                    cmd.ExecuteNonQuery();
+                    return true;
                 }
-                return null;
+                    
             }
             catch(Exception ex)
             {
                 throw ex;
             }
-            finally
-            {
-                connection.Close();
-            }
         }
-        public bool RemoveProduct(int productID)
+        public bool editProduct(string productName, int stocks, Decimal price, string category)
         {
             try
             {
-                connection.Open();
-                SqlCommand cmd = new SqlCommand("DELETE FROM Product WHERE productID=@productID");
+                using (SqlConnection conn = DataBaseConnection.CreateConnection())
+                {
+                    conn.Open();
+                    string sql = "UPDATE Product1 SET productName=@productName, stocks=@stocks, price=@price, category=@category WHERE productID=@productID";
+                    SqlCommand cmd = new SqlCommand(sql, conn);
 
-                cmd.Parameters.AddWithValue("productID", productID);
-                cmd.ExecuteNonQuery();
-                return true;
+                    cmd.Parameters.AddWithValue("productName", productName);
+                    cmd.Parameters.AddWithValue("stocks", stocks);
+                    cmd.Parameters.AddWithValue("price", price);
+                    cmd.Parameters.AddWithValue("category", category);
+
+                    cmd.ExecuteNonQuery();
+                    return true;
+                }
+
+            }
+            catch(Exception ex)
+            {
+                throw ex;
+            }
+        }
+        public Product getProduct(int productID)
+        {
+            try
+            {
+                using (SqlConnection conn = DataBaseConnection.CreateConnection())
+                {
+                    conn.Open();
+                    string sql = "SELECT * FROM Product1 WHERE productID=@productID";
+                    SqlCommand cmd = new SqlCommand(sql, conn);
+
+                    cmd.Parameters.AddWithValue("productID", productID);
+
+                    SqlDataReader rd = cmd.ExecuteReader();
+                    if (rd.Read())
+                    {
+                        Product product = new Product(productID: rd.GetInt32("productID"), productName: rd.GetString("productName"), stocks: rd.GetInt32("stocks"), price: rd.GetDecimal("price"), category: rd.GetString("category"));
+                        return product;
+                    }
+                    return null;
+                }
+                    
+            }
+            catch(Exception ex)
+            {
+                throw ex;
+            }
+
+        }
+        public bool removeProduct(int productID)
+        {
+            try
+            {
+                using (SqlConnection conn = DataBaseConnection.CreateConnection())
+                {
+                    conn.Open();
+                    SqlCommand cmd = new SqlCommand("DELETE FROM Product1 WHERE productID=@productID");
+
+                    cmd.Parameters.AddWithValue("productID", productID);
+                    cmd.ExecuteNonQuery();
+                    return true;
+                }
+                    
             }
             catch(Exception e)
             {
                 throw e;
-            }
-            finally
-            {
-                connection.Close();
             }
         }
         public List<Product> GetAllProducts()
         {
             try
             {
-                connection.Open();
-                List<Product> products = new List<Product>();
-                string sql = "SELECT * FROM Product";
-                SqlCommand cmd = new SqlCommand(sql, connection);
-
-                SqlDataReader dr = cmd.ExecuteReader();
-                while(dr.Read())
+                using (SqlConnection conn = DataBaseConnection.CreateConnection())
                 {
-                    Product product = new Product(productID: dr.GetInt32("productID"), productName: dr.GetString("productName"), quantity: dr.GetInt32("quantity"), price: dr.GetDecimal("price"), category: dr.GetString("category"));
-                    products.Add(product);
+                    string sql = "SELECT * FROM Product1 ORDER BY productID";
+                    SqlCommand cmd = new SqlCommand(sql, conn);
+
+                    conn.Open();
+                    SqlDataReader dr = cmd.ExecuteReader();
+                    List<Product> products = new List<Product>();
+                    
+                    while (dr.Read())
+                    {
+                        Product product = new Product(productID: dr.GetInt32("productID"), productName: dr.GetString("productName"), stocks: dr.GetInt32("stocks"), price: dr.GetDecimal("price"), category: dr.GetString("category"));
+                        products.Add(product);
+                    }
+                    return products;
                 }
-                return products;
+                    
             }
             catch(Exception ex)
             {
                 throw ex;
             }
-            finally
-            {
-                connection.Close();
-            }
+
         }
+
+        //public bool displayDeliveryProduct(string productName, int stocks)
+        //{
+        //    try
+        //    {
+        //        connection.Open();
+        //        string sql = "SELECT productName, stocks FROM Product1 WHERE productID=@productID";
+        //        SqlCommand cmd = new SqlCommand(sql, connection);
+        //        cmd.Parameters.AddWithValue("productName", productName);
+        //        cmd.Parameters.AddWithValue("stocks", stocks);
+        //        cmd.ExecuteNonQuery();
+        //        return true;
+        //    }
+        //    catch(Exception ex)
+        //    {
+        //        throw ex;
+        //    }
+        //    finally
+        //    {
+        //        connection.Close();
+        //    }
+        //}
+
+        //public bool delivery(string productName, int stocks)
+        //{
+        //    try
+        //    {
+        //        connection.Open();
+        //        string sql = "UPDATE Products1 SET productName=@productName, stocks=@stocks WHERE productID=@productID";
+        //        SqlCommand cmd = new SqlCommand(sql, connection);
+        //        cmd.Parameters.AddWithValue("productName", productName);
+        //        cmd.Parameters.AddWithValue("stocks", stocks);
+        //        cmd.ExecuteNonQuery();
+        //        return true;
+
+        //    }
+        //    catch(Exception ex)
+        //    {
+        //        throw ex;
+        //    }
+        //    finally
+        //    {
+        //        connection.Close();
+        //    }
+        //}
     }
 }

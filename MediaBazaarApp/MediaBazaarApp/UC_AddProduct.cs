@@ -1,4 +1,8 @@
-﻿using System;
+﻿using DataLayer;
+using LogicLayer.Container;
+using LogicLayer.Interface;
+using LogicLayer.Management;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +16,25 @@ namespace MediaBazaarApp
 {
     public partial class UC_AddProduct : UserControl
     {
+        IWarehouse _iWarehouse = new DALWarehouse();
+        ManagementWarehouse manager;
+
         public UC_AddProduct()
         {
             InitializeComponent();
+            manager = new ManagementWarehouse(_iWarehouse);
+        }
+         
+        private void btnSubmitProduct_Click(object sender, EventArgs e)
+        {
+            string productName = txtProductName.Text;
+            int stocks = Convert.ToInt32(txtStocks.Text);
+            Decimal price = Convert.ToDecimal(txtPrice.Text);
+            string category = txtCategory.Text;
+
+            manager.createProduct(productName, stocks, price, category);
+
+            MessageBox.Show("The product has added to the system !");
         }
     }
 }

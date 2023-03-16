@@ -10,9 +10,8 @@ Add UC for Warehouse, departments
 Forms (CRUD functions)
 - Employees - Bruno
 - Store Managment - Tygo
-- Departments - Serdar
 - Shift Scheduling - Dan
-- Wareshouse Stock - Tygo
+- Wareshouse Stock - Serdar
 - Login - Bryan
 
 Morning - 6Am to 14PM

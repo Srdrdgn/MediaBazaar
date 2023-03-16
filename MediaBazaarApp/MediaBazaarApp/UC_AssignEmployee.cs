@@ -17,7 +17,7 @@ namespace MediaBazaarApp
 {
     public partial class UC_AssignEmployee : UserControl
     {
-        IEmployee _iEmployee = new DALEmployees();
+        IEmployee _iEmployee  = new DALEmployees();
         IShiftAssigning _iShiftAssigning = new DALShiftAssigning();
 
         public UC_AssignEmployee()
