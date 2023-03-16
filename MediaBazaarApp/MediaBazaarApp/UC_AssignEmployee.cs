@@ -38,7 +38,8 @@ namespace MediaBazaarApp
             Schedule schedule = new Schedule(null, employee, dateselected, morning, afternoon, evening);
 
             ManagementShift managementShift = new(_iShiftAssigning);
-            managementShift.AddShift(schedule);
+            managementShift.AddToShift(schedule);
+            MessageBox.Show($"Successfully added to shift {employee.Name}");
         }
     }
 }

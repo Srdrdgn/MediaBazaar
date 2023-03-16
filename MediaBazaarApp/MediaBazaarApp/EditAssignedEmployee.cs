@@ -1,4 +1,5 @@
-﻿using LogicLayer.Management;
+﻿using LogicLayer.Container;
+using LogicLayer.Management;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -23,7 +24,7 @@ namespace MediaBazaarApp
             managementShift = _managementShift;
             id = _id;
 
-            foreach (var item in managementShift.ListAssignedEmployees())
+            foreach (var item in managementShift.AssignedEmployees())
             {
                 if (id == item.Id)
                 {
@@ -37,6 +38,21 @@ namespace MediaBazaarApp
 
         private void btnEditEmployee_Click(object sender, EventArgs e)
         {
+            foreach (var item in managementShift.AssignedEmployees())
+            {
+                if (id == item.Id)
+                {
+                    string dateselected = dTEditShift.Value.ToString("yyyy-MM-dd");
+                    bool morning = cBMorning.Checked;
+                    bool afternoon = cBAfternoon.Checked;
+                    bool evening = cBEvening.Checked;
+                    Schedule schedule = new(item.Id, item.Employee, dateselected, morning, afternoon, evening);
+                    managementShift.EditShift(schedule);
+                    this.Close();
+                }
+            }
+
+
 
         }
     }

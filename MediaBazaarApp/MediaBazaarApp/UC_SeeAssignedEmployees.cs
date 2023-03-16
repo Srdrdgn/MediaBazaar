@@ -1,4 +1,5 @@
 ﻿using DataLayer;
+using LogicLayer.Container;
 using LogicLayer.Interface;
 using LogicLayer.Management;
 using System;
@@ -22,16 +23,34 @@ namespace MediaBazaarApp
         {
             InitializeComponent();
             managementShift = new(shiftAssigning);
-            lBAssignedEmployees.DataSource = managementShift.ListAssignedEmployees();
-            lBAssignedEmployees.DisplayMember = ToString();
+            RefreshListBox();
         }
 
+        public void RefreshListBox()
+        {
+            lBAssignedEmployees.DataSource = managementShift.AssignedEmployees();
+            lBAssignedEmployees.DisplayMember = ToString();
+        }
+        
         private void btnEdit_Click(object sender, EventArgs e)
         {
             if (lBAssignedEmployees.SelectedIndex < 0) return;
             int id = lBAssignedEmployees.SelectedIndex + 1;
             EditAssignedEmployee editAssignedEmployee = new(managementShift, id);
             editAssignedEmployee.Show();
+        }
+
+        private void btnRemove_Click(object sender, EventArgs e)
+        {
+            int id = lBAssignedEmployees.SelectedIndex + 1;
+            foreach (var item in managementShift.AssignedEmployees())
+            { 
+                   
+            };
+            Schedule schedule = new(id, null, null, false, false, false);
+
+            managementShift.DeleteShift(schedule);
+            RefreshListBox();
         }
     }
 }

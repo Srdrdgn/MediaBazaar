@@ -43,6 +43,7 @@
             btnRemove.TabIndex = 11;
             btnRemove.Text = "Remove";
             btnRemove.UseVisualStyleBackColor = true;
+            btnRemove.Click += btnRemove_Click;
             // 
             // btnEdit
             // 
