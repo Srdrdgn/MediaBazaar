@@ -8,6 +8,7 @@ using System.Data.SqlClient;
 using LogicLayer.Container;
 using Class_Library.Data_Access_Layer;
 using System.Runtime.InteropServices;
+using LogicLayer;
 
 namespace DataLayer
 {
@@ -35,12 +36,33 @@ namespace DataLayer
 
         public void EditShift(Schedule schedule)
         {
-            throw new NotImplementedException();
+            using (SqlConnection conn = new SqlConnection(this.connectionString))
+            {
+                string sql = "update schedule set employeeid=@employeeid, date=@date, morning=@morning, afternoon=@afternoon, evening=@evening where id=@id;";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@id", schedule.Id);
+                cmd.Parameters.AddWithValue("@employeeid", schedule.Employee.Id);
+                cmd.Parameters.AddWithValue("@date", schedule.Date);
+                cmd.Parameters.AddWithValue("@morning", schedule.Morning);
+                cmd.Parameters.AddWithValue("@afternoon", schedule.Afternoon);
+                cmd.Parameters.AddWithValue("@evening", schedule.Evening);
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
         }
 
         public void DeleteShift(Schedule schedule)
         {
-            throw new NotImplementedException();
+            using (SqlConnection conn = new SqlConnection(this.connectionString))
+            {
+                string sql = "DELETE FROM schedule WHERE id=@id;";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@id", schedule.Id);
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
         } 
 
         public List<Schedule> AssignedEmployees()

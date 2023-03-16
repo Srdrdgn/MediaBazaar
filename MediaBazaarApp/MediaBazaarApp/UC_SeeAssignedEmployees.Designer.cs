@@ -28,76 +28,71 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.label1 = new System.Windows.Forms.Label();
-            this.lBAssignedEmployees = new System.Windows.Forms.ListBox();
-            this.btnEdit = new System.Windows.Forms.Button();
-            this.btnRemove = new System.Windows.Forms.Button();
-            this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
-            this.SuspendLayout();
+            label1 = new Label();
+            lBAssignedEmployees = new ListBox();
+            btnEdit = new Button();
+            btnRemove = new Button();
+            dtFilterCalendar = new DateTimePicker();
+            SuspendLayout();
             // 
             // label1
             // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(3, 44);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(115, 15);
-            this.label1.TabIndex = 8;
-            this.label1.Text = "AssignedEmployees:";
+            label1.Location = new Point(3, 85);
+            label1.Name = "label1";
+            label1.Size = new Size(155, 31);
+            label1.TabIndex = 13;
+            label1.Text = "Assigned Employees:";
             // 
             // lBAssignedEmployees
             // 
-            this.lBAssignedEmployees.FormattingEnabled = true;
-            this.lBAssignedEmployees.ItemHeight = 15;
-            this.lBAssignedEmployees.Location = new System.Drawing.Point(3, 89);
-            this.lBAssignedEmployees.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.lBAssignedEmployees.Name = "lBAssignedEmployees";
-            this.lBAssignedEmployees.Size = new System.Drawing.Size(538, 154);
-            this.lBAssignedEmployees.TabIndex = 9;
+            lBAssignedEmployees.FormattingEnabled = true;
+            lBAssignedEmployees.ItemHeight = 20;
+            lBAssignedEmployees.Location = new Point(3, 119);
+            lBAssignedEmployees.Name = "lBAssignedEmployees";
+            lBAssignedEmployees.Size = new Size(614, 204);
+            lBAssignedEmployees.TabIndex = 9;
             // 
             // btnEdit
             // 
-            this.btnEdit.Location = new System.Drawing.Point(3, 259);
-            this.btnEdit.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnEdit.Name = "btnEdit";
-            this.btnEdit.Size = new System.Drawing.Size(82, 22);
-            this.btnEdit.TabIndex = 10;
-            this.btnEdit.Text = "Edit";
-            this.btnEdit.UseVisualStyleBackColor = true;
+            btnEdit.Location = new Point(3, 345);
+            btnEdit.Name = "btnEdit";
+            btnEdit.Size = new Size(94, 29);
+            btnEdit.TabIndex = 10;
+            btnEdit.Text = "Edit";
+            btnEdit.UseVisualStyleBackColor = true;
+            btnEdit.Click += btnEdit_Click_1;
             // 
             // btnRemove
             // 
-            this.btnRemove.Location = new System.Drawing.Point(458, 259);
-            this.btnRemove.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnRemove.Name = "btnRemove";
-            this.btnRemove.Size = new System.Drawing.Size(82, 22);
-            this.btnRemove.TabIndex = 11;
-            this.btnRemove.Text = "Remove";
-            this.btnRemove.UseVisualStyleBackColor = true;
+            btnRemove.Location = new Point(523, 345);
+            btnRemove.Name = "btnRemove";
+            btnRemove.Size = new Size(94, 29);
+            btnRemove.TabIndex = 11;
+            btnRemove.Text = "Remove";
+            btnRemove.UseVisualStyleBackColor = true;
+            btnRemove.Click += btnRemove_Click;
             // 
-            // dateTimePicker1
+            // dtFilterCalendar
             // 
-            this.dateTimePicker1.Location = new System.Drawing.Point(321, 44);
-            this.dateTimePicker1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.dateTimePicker1.Name = "dateTimePicker1";
-            this.dateTimePicker1.Size = new System.Drawing.Size(219, 23);
-            this.dateTimePicker1.TabIndex = 12;
+            dtFilterCalendar.Location = new Point(367, 59);
+            dtFilterCalendar.Name = "dtFilterCalendar";
+            dtFilterCalendar.Size = new Size(250, 27);
+            dtFilterCalendar.TabIndex = 12;
+            dtFilterCalendar.ValueChanged += dtFilterCalendar_ValueChanged;
             // 
             // UC_SeeAssignedEmployees
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
-            this.Controls.Add(this.dateTimePicker1);
-            this.Controls.Add(this.btnRemove);
-            this.Controls.Add(this.btnEdit);
-            this.Controls.Add(this.lBAssignedEmployees);
-            this.Controls.Add(this.label1);
-            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.Name = "UC_SeeAssignedEmployees";
-            this.Size = new System.Drawing.Size(542, 324);
-            this.ResumeLayout(false);
-            this.PerformLayout();
-
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(202, 240, 248);
+            Controls.Add(dtFilterCalendar);
+            Controls.Add(btnRemove);
+            Controls.Add(btnEdit);
+            Controls.Add(lBAssignedEmployees);
+            Controls.Add(label1);
+            Name = "UC_SeeAssignedEmployees";
+            Size = new Size(619, 432);
+            ResumeLayout(false);
         }
 
         #endregion
@@ -106,6 +101,6 @@
         private ListBox lBAssignedEmployees;
         private Button btnEdit;
         private Button btnRemove;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dtFilterCalendar;
     }
 }

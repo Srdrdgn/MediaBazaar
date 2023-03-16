@@ -44,6 +44,36 @@ namespace MediaBazaarApp
         {
 
         }
+
+        private void btnAddEmployee_Click(object sender, EventArgs e)
+        {
+            UC_AddEmployee uc = new UC_AddEmployee();
+            addUserControl(uc);
+        }
+
+        private void btnOPT2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnViewEmployee_Click(object sender, EventArgs e)
+        {
+            UC_ViewEmployee uc = new UC_ViewEmployee();
+            addUserControl(uc);
+        }
+
+        private void btnEditEmployee_Click(object sender, EventArgs e)
+        {
+            UC_EditEmployee uc = new UC_EditEmployee();
+            addUserControl((uc));
+        }
+
+        private void btnESbackToForm_Click_1(object sender, EventArgs e)
+        {
+            AdminForm adminformForm = new AdminForm();
+            adminformForm.Show();
+            this.Hide();
+        }
     }
 
 

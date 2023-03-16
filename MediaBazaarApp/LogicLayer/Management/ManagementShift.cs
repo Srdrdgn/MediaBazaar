@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace LogicLayer.Management
 {
-    public class ManagementShift
+    public class ManagementShift : IShiftAssigning
     {
         private IShiftAssigning shiftAssigning;
 
@@ -17,7 +17,7 @@ namespace LogicLayer.Management
             shiftAssigning = _shiftAssigning;
         }
 
-        public void AddShift(Schedule schedule)
+        public void AddToShift(Schedule schedule)
         {
             try
             {
@@ -29,7 +29,31 @@ namespace LogicLayer.Management
             }
         }
 
-        public List<Schedule> ListAssignedEmployees()
+        public void DeleteShift(Schedule schedule)
+        {
+            try
+            {
+                shiftAssigning.DeleteShift(schedule);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        public void EditShift(Schedule schedule)
+        {
+            try
+            {
+                shiftAssigning.EditShift(schedule);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        public List<Schedule> AssignedEmployees()
         {
             try
             {
