@@ -14,7 +14,7 @@ namespace DataLayer
     {
         private string connectionString = "Server=mssqlstud.fhict.local;Database=dbi500105_mediabazar;User Id=dbi500105_mediabazar;Password=OurChosenPassword;";
 
-        public List<LogicLayer.Employee> seeAllEmployees()
+        public List<Employee> seeAllEmployees()
         {
             List<Employee> listEmployees = new List<Employee>();
             using (SqlConnection sqlConn = new(connectionString))

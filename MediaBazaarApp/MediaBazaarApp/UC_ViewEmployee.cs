@@ -32,6 +32,10 @@ namespace MediaBazaarApp
             dgvEmployees.DataSource = employeeManager.GetAllEmployees();
             
         }
-        
+
+        private void dgvEmployees_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }

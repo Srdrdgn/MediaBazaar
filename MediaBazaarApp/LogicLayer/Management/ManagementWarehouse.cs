@@ -14,9 +14,9 @@ namespace LogicLayer.Management
         private IWarehouse _warehouseManagerInterface;
 
 
-        public bool createProduct(string productName, int quantity, Decimal price, string category)
+        public bool createProduct(string productName, int stocks, Decimal price, string category)
         {
-            if(_warehouseManagerInterface.createProduct(productName, quantity, price, category));
+            if(_warehouseManagerInterface.createProduct(productName, stocks, price, category))
             {
                 return false;
             }
@@ -24,9 +24,9 @@ namespace LogicLayer.Management
              
         }
 
-        public bool editProduct(string productName, int quantity, Decimal price, string category)
+        public bool editProduct(string productName, int stocks, Decimal price, string category)
         {
-            if( _warehouseManagerInterface.editProduct(productName, quantity, price, category))
+            if( _warehouseManagerInterface.editProduct(productName, stocks, price, category))
             {
                 return false;
             }
@@ -52,6 +52,22 @@ namespace LogicLayer.Management
             return product;
         }
 
-
+        //public bool displayDeliveryProduct(string productName, int stocks)
+        //{
+        //    if(_warehouseManagerInterface.displayDeliveryProduct(productName, stocks))
+        //    {
+        //        return false;
+        //    }
+        //    return true;
+        //}
+        
+        //public bool delivery(string productName, int stocks)
+        //{
+        //    if(_warehouseManagerInterface.delivery(productName, stocks))
+        //    {
+        //        return false;
+        //    }
+        //    return true;
+        //}
     }
 }

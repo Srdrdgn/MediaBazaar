@@ -20,15 +20,15 @@ namespace DataLayer
             this.connection = connection;
         }
 
-        public bool createProduct(string productName, int quantity, Decimal price, string category)
+        public bool createProduct(string productName, int stocks, Decimal price, string category)
         {
             try
             {
                 connection.Open();
-                string sql = "INSERT INTO Product(productName,quantity, price, category) VALUES (@productName, @quantity, @price, @category)";
+                string sql = "INSERT INTO Product1(productName,stocks, price, category) VALUES (@productName, @stocks, @price, @category)";
                 SqlCommand cmd = new SqlCommand(sql, connection);
                 cmd.Parameters.AddWithValue("productName", productName);
-                cmd.Parameters.AddWithValue("quantity", quantity);
+                cmd.Parameters.AddWithValue("stocks", stocks);
                 cmd.Parameters.AddWithValue("price", price);
                 cmd.Parameters.AddWithValue("category",category);
                 cmd.ExecuteNonQuery();
@@ -43,16 +43,16 @@ namespace DataLayer
                 connection.Close();
             }
         }
-        public bool editProduct(string productName, int quantity, Decimal price, string category)
+        public bool editProduct(string productName, int stocks, Decimal price, string category)
         {
             try
             {
                 connection.Open();
-                string sql = "UPDATE Product SET productName=@productName, quantity=@quantity, price=@price, category=@category";
+                string sql = "UPDATE Product1 SET productName=@productName, stocks=@stocks, price=@price, category=@category WHERE productID=@productID";
                 SqlCommand cmd = new SqlCommand(sql, connection);
 
                 cmd.Parameters.AddWithValue("productName", productName);
-                cmd.Parameters.AddWithValue("quantity", quantity);
+                cmd.Parameters.AddWithValue("stocks", stocks);
                 cmd.Parameters.AddWithValue("price", price);
                 cmd.Parameters.AddWithValue("category", category);
 
@@ -74,7 +74,7 @@ namespace DataLayer
             try
             {
                 connection.Open();
-                string sql = "SELECT * FROM Product WHERE productID=@productID";
+                string sql = "SELECT * FROM Product1 WHERE productID=@productID";
                 SqlCommand cmd = new SqlCommand(sql, connection);
 
                 cmd.Parameters.AddWithValue("productID", productID);
@@ -82,7 +82,7 @@ namespace DataLayer
                 SqlDataReader rd = cmd.ExecuteReader();
                 if(rd.Read())
                 {
-                    Product product = new Product(productID: rd.GetInt32("productID"), productName: rd.GetString("productName"), quantity: rd.GetInt32("quantity"), price: rd.GetDecimal("price"), category: rd.GetString("category"));
+                    Product product = new Product(productID: rd.GetInt32("productID"), productName: rd.GetString("productName"), stocks: rd.GetInt32("stocks"), price: rd.GetDecimal("price"), category: rd.GetString("category"));
                     return product;
                 }
                 return null;
@@ -101,7 +101,7 @@ namespace DataLayer
             try
             {
                 connection.Open();
-                SqlCommand cmd = new SqlCommand("DELETE FROM Product WHERE productID=@productID");
+                SqlCommand cmd = new SqlCommand("DELETE FROM Product1 WHERE productID=@productID");
 
                 cmd.Parameters.AddWithValue("productID", productID);
                 cmd.ExecuteNonQuery();
@@ -122,13 +122,13 @@ namespace DataLayer
             {
                 connection.Open();
                 List<Product> products = new List<Product>();
-                string sql = "SELECT * FROM Product";
+                string sql = "SELECT * FROM Product1 WHERE productID=@productID";
                 SqlCommand cmd = new SqlCommand(sql, connection);
 
                 SqlDataReader dr = cmd.ExecuteReader();
                 while(dr.Read())
                 {
-                    Product product = new Product(productID: dr.GetInt32("productID"), productName: dr.GetString("productName"), quantity: dr.GetInt32("quantity"), price: dr.GetDecimal("price"), category: dr.GetString("category"));
+                    Product product = new Product(productID: dr.GetInt32("productID"), productName: dr.GetString("productName"), stocks: dr.GetInt32("stocks"), price: dr.GetDecimal("price"), category: dr.GetString("category"));
                     products.Add(product);
                 }
                 return products;
@@ -142,5 +142,50 @@ namespace DataLayer
                 connection.Close();
             }
         }
+
+        //public bool displayDeliveryProduct(string productName, int stocks)
+        //{
+        //    try
+        //    {
+        //        connection.Open();
+        //        string sql = "SELECT productName, stocks FROM Product1 WHERE productID=@productID";
+        //        SqlCommand cmd = new SqlCommand(sql, connection);
+        //        cmd.Parameters.AddWithValue("productName", productName);
+        //        cmd.Parameters.AddWithValue("stocks", stocks);
+        //        cmd.ExecuteNonQuery();
+        //        return true;
+        //    }
+        //    catch(Exception ex)
+        //    {
+        //        throw ex;
+        //    }
+        //    finally
+        //    {
+        //        connection.Close();
+        //    }
+        //}
+
+        //public bool delivery(string productName, int stocks)
+        //{
+        //    try
+        //    {
+        //        connection.Open();
+        //        string sql = "UPDATE Products1 SET productName=@productName, stocks=@stocks WHERE productID=@productID";
+        //        SqlCommand cmd = new SqlCommand(sql, connection);
+        //        cmd.Parameters.AddWithValue("productName", productName);
+        //        cmd.Parameters.AddWithValue("stocks", stocks);
+        //        cmd.ExecuteNonQuery();
+        //        return true;
+
+        //    }
+        //    catch(Exception ex)
+        //    {
+        //        throw ex;
+        //    }
+        //    finally
+        //    {
+        //        connection.Close();
+        //    }
+        //}
     }
 }
