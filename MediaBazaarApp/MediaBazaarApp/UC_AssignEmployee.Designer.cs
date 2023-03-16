@@ -35,12 +35,14 @@
             lBListOfEmployees = new ListBox();
             label1 = new Label();
             dTAssignSchedule = new DateTimePicker();
+            cKCalendar = new CheckBox();
+            monthCalendar = new MonthCalendar();
             SuspendLayout();
             // 
             // cKEvening
             // 
             cKEvening.AutoSize = true;
-            cKEvening.Location = new Point(3, 396);
+            cKEvening.Location = new Point(7, 395);
             cKEvening.Name = "cKEvening";
             cKEvening.Size = new Size(83, 24);
             cKEvening.TabIndex = 16;
@@ -50,7 +52,7 @@
             // cKAfternoon
             // 
             cKAfternoon.AutoSize = true;
-            cKAfternoon.Location = new Point(3, 366);
+            cKAfternoon.Location = new Point(7, 365);
             cKAfternoon.Name = "cKAfternoon";
             cKAfternoon.Size = new Size(98, 24);
             cKAfternoon.TabIndex = 15;
@@ -60,7 +62,7 @@
             // cKMorning
             // 
             cKMorning.AutoSize = true;
-            cKMorning.Location = new Point(3, 336);
+            cKMorning.Location = new Point(7, 335);
             cKMorning.Name = "cKMorning";
             cKMorning.Size = new Size(87, 24);
             cKMorning.TabIndex = 14;
@@ -69,7 +71,7 @@
             // 
             // btnCreate
             // 
-            btnCreate.Location = new Point(254, 286);
+            btnCreate.Location = new Point(7, 219);
             btnCreate.Name = "btnCreate";
             btnCreate.Size = new Size(94, 29);
             btnCreate.TabIndex = 11;
@@ -81,7 +83,7 @@
             // 
             lBListOfEmployees.FormattingEnabled = true;
             lBListOfEmployees.ItemHeight = 20;
-            lBListOfEmployees.Location = new Point(3, 74);
+            lBListOfEmployees.Location = new Point(7, 49);
             lBListOfEmployees.Name = "lBListOfEmployees";
             lBListOfEmployees.Size = new Size(613, 164);
             lBListOfEmployees.TabIndex = 10;
@@ -89,7 +91,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(3, 37);
+            label1.Location = new Point(7, 12);
             label1.Name = "label1";
             label1.Size = new Size(128, 20);
             label1.TabIndex = 9;
@@ -97,16 +99,37 @@
             // 
             // dTAssignSchedule
             // 
-            dTAssignSchedule.Location = new Point(366, 349);
+            dTAssignSchedule.Location = new Point(399, 331);
             dTAssignSchedule.Name = "dTAssignSchedule";
-            dTAssignSchedule.Size = new Size(250, 27);
+            dTAssignSchedule.Size = new Size(218, 27);
             dTAssignSchedule.TabIndex = 17;
+            // 
+            // cKCalendar
+            // 
+            cKCalendar.AutoSize = true;
+            cKCalendar.Location = new Point(160, 266);
+            cKCalendar.Name = "cKCalendar";
+            cKCalendar.Size = new Size(168, 44);
+            cKCalendar.TabIndex = 18;
+            cKCalendar.Text = "    Show Calendar\r\nFor A Range Of Days";
+            cKCalendar.UseVisualStyleBackColor = true;
+            cKCalendar.CheckedChanged += cKCalendar_CheckedChanged;
+            // 
+            // monthCalendar
+            // 
+            monthCalendar.Location = new Point(355, 219);
+            monthCalendar.MaxSelectionCount = 31;
+            monthCalendar.Name = "monthCalendar";
+            monthCalendar.TabIndex = 20;
+            monthCalendar.Visible = false;
             // 
             // UC_AssignEmployee
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(202, 240, 248);
+            Controls.Add(monthCalendar);
+            Controls.Add(cKCalendar);
             Controls.Add(dTAssignSchedule);
             Controls.Add(cKEvening);
             Controls.Add(cKAfternoon);
@@ -130,5 +153,7 @@
         private ListBox lBListOfEmployees;
         private Label label1;
         private DateTimePicker dTAssignSchedule;
+        private CheckBox cKCalendar;
+        private MonthCalendar monthCalendar;
     }
 }

@@ -28,19 +28,58 @@ namespace MediaBazaarApp
             lBListOfEmployees.DisplayMember = ToString();
         }
 
+        public static List<DateTime> EachDay(DateTime start, DateTime end, int interval = 1)
+        {
+            List<DateTime> dates = new List<DateTime>();
+            for (DateTime date = start; date <= end; date = date.AddDays(interval))
+            {
+                dates.Add(date);
+            }
+            return dates;
+        }
+
         private void btnCreate_Click(object sender, EventArgs e)
         {
             Employee employee = (Employee)lBListOfEmployees.SelectedItem;
-            string dateselected = dTAssignSchedule.Value.ToString("yyyy-MM-dd");
+            string dateselected = "";
             bool morning = cKMorning.Checked;
             bool afternoon = cKAfternoon.Checked;
             bool evening = cKEvening.Checked;
 
-            Schedule schedule = new Schedule(null, employee, dateselected, morning, afternoon, evening);
-
             ManagementShift managementShift = new(_iShiftAssigning);
-            managementShift.AddToShift(schedule);
+
+            if (cKCalendar.Checked)
+            {
+                SelectionRange selectionRange = monthCalendar.SelectionRange;
+                foreach (DateTime day in EachDay(selectionRange.Start, selectionRange.End))
+                {
+                    dateselected = day.ToString("yyyy-MM-dd");
+                    Schedule schedule = new Schedule(null, employee, dateselected, morning, afternoon, evening);
+                    managementShift.AddToShift(schedule);
+                }
+            }
+            else
+            {
+                dateselected = dTAssignSchedule.Value.ToString("yyyy-MM-dd");
+                Schedule schedule = new Schedule(null, employee, dateselected, morning, afternoon, evening);
+                managementShift.AddToShift(schedule);
+            }
+
             MessageBox.Show($"Successfully added to shift {employee.Name}");
+        }
+
+        private void cKCalendar_CheckedChanged(object sender, EventArgs e)
+        {
+            if (cKCalendar.Checked)
+            {
+                monthCalendar.Visible = true;
+                dTAssignSchedule.Visible = false;
+            }
+            else
+            {
+                monthCalendar.Visible = false;
+                dTAssignSchedule.Visible = true;
+            }
         }
     }
 }

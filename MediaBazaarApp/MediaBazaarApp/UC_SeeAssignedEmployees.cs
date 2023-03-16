@@ -63,8 +63,9 @@ namespace MediaBazaarApp
 
         private void dtFilterCalendar_ValueChanged(object sender, EventArgs e)
         {
-            lBAssignedEmployees.DataSource = managementShift.AssignedEmployees();
-            lBAssignedEmployees.DisplayMember = ToString();
+            string date = dtFilterCalendar.Value.ToString("MM/dd/yyyy");
+            lBAssignedEmployees.DataSource = null;
+            lBAssignedEmployees.DataSource = managementShift.AssignedEmployees().Where(x => x.Date == date).Select(x => x).ToArray();
         }
     }
 }
