@@ -55,12 +55,14 @@ namespace MediaBazaarApp
 
         private void btnOPT3_Click(object sender, EventArgs e)
         {
-
+            UC_EditProduct uc = new UC_EditProduct();
+            addUserControl(uc);
         }
 
         private void btnOPT2_Click(object sender, EventArgs e)
         {
-
+            UC_AddProduct uc = new UC_AddProduct();
+            addUserControl(uc);
         }
 
         private void btnOPT1_Click(object sender, EventArgs e)

@@ -28,14 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
-            btnRemove = new Button();
-            btnEdit = new Button();
-            lBAssignedEmployees = new ListBox();
-            label1 = new Label();
-            dateTimePicker1 = new DateTimePicker();
-            SuspendLayout();
+            this.label1 = new System.Windows.Forms.Label();
+            this.lBAssignedEmployees = new System.Windows.Forms.ListBox();
+            this.btnEdit = new System.Windows.Forms.Button();
+            this.btnRemove = new System.Windows.Forms.Button();
+            this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
+            this.SuspendLayout();
             // 
-            // btnRemove
+            // label1
             // 
             btnRemove.Location = new Point(523, 345);
             btnRemove.Name = "btnRemove";
@@ -45,63 +45,68 @@
             btnRemove.UseVisualStyleBackColor = true;
             btnRemove.Click += btnRemove_Click;
             // 
-            // btnEdit
-            // 
-            btnEdit.Location = new Point(3, 345);
-            btnEdit.Name = "btnEdit";
-            btnEdit.Size = new Size(94, 29);
-            btnEdit.TabIndex = 10;
-            btnEdit.Text = "Edit";
-            btnEdit.UseVisualStyleBackColor = true;
-            btnEdit.Click += btnEdit_Click;
-            // 
             // lBAssignedEmployees
             // 
-            lBAssignedEmployees.FormattingEnabled = true;
-            lBAssignedEmployees.ItemHeight = 20;
-            lBAssignedEmployees.Location = new Point(3, 119);
-            lBAssignedEmployees.Name = "lBAssignedEmployees";
-            lBAssignedEmployees.Size = new Size(614, 204);
-            lBAssignedEmployees.TabIndex = 9;
+            this.lBAssignedEmployees.FormattingEnabled = true;
+            this.lBAssignedEmployees.ItemHeight = 15;
+            this.lBAssignedEmployees.Location = new System.Drawing.Point(3, 89);
+            this.lBAssignedEmployees.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.lBAssignedEmployees.Name = "lBAssignedEmployees";
+            this.lBAssignedEmployees.Size = new System.Drawing.Size(538, 154);
+            this.lBAssignedEmployees.TabIndex = 9;
             // 
-            // label1
+            // btnEdit
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(3, 59);
-            label1.Name = "label1";
-            label1.Size = new Size(144, 20);
-            label1.TabIndex = 8;
-            label1.Text = "AssignedEmployees:";
+            this.btnEdit.Location = new System.Drawing.Point(3, 259);
+            this.btnEdit.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnEdit.Name = "btnEdit";
+            this.btnEdit.Size = new System.Drawing.Size(82, 22);
+            this.btnEdit.TabIndex = 10;
+            this.btnEdit.Text = "Edit";
+            this.btnEdit.UseVisualStyleBackColor = true;
+            // 
+            // btnRemove
+            // 
+            this.btnRemove.Location = new System.Drawing.Point(458, 259);
+            this.btnRemove.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnRemove.Name = "btnRemove";
+            this.btnRemove.Size = new System.Drawing.Size(82, 22);
+            this.btnRemove.TabIndex = 11;
+            this.btnRemove.Text = "Remove";
+            this.btnRemove.UseVisualStyleBackColor = true;
             // 
             // dateTimePicker1
             // 
-            dateTimePicker1.Location = new Point(367, 59);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(250, 27);
-            dateTimePicker1.TabIndex = 12;
+            this.dateTimePicker1.Location = new System.Drawing.Point(321, 44);
+            this.dateTimePicker1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.dateTimePicker1.Name = "dateTimePicker1";
+            this.dateTimePicker1.Size = new System.Drawing.Size(219, 23);
+            this.dateTimePicker1.TabIndex = 12;
             // 
             // UC_SeeAssignedEmployees
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(202, 240, 248);
-            Controls.Add(dateTimePicker1);
-            Controls.Add(btnRemove);
-            Controls.Add(btnEdit);
-            Controls.Add(lBAssignedEmployees);
-            Controls.Add(label1);
-            Name = "UC_SeeAssignedEmployees";
-            Size = new Size(620, 432);
-            ResumeLayout(false);
-            PerformLayout();
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
+            this.Controls.Add(this.dateTimePicker1);
+            this.Controls.Add(this.btnRemove);
+            this.Controls.Add(this.btnEdit);
+            this.Controls.Add(this.lBAssignedEmployees);
+            this.Controls.Add(this.label1);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.Name = "UC_SeeAssignedEmployees";
+            this.Size = new System.Drawing.Size(542, 324);
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
         }
 
         #endregion
 
-        private Button btnRemove;
-        private Button btnEdit;
-        private ListBox lBAssignedEmployees;
         private Label label1;
+        private ListBox lBAssignedEmployees;
+        private Button btnEdit;
+        private Button btnRemove;
         private DateTimePicker dateTimePicker1;
     }
 }
