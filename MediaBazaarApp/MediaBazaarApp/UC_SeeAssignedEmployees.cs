@@ -53,12 +53,18 @@ namespace MediaBazaarApp
             {
 
                 var result = editAssignedEmployee.ShowDialog();
-              
+
                 if (result == DialogResult.OK)
                 {
                     RefreshListBox();
                 }
             }
+        }
+
+        private void dtFilterCalendar_ValueChanged(object sender, EventArgs e)
+        {
+            lBAssignedEmployees.DataSource = managementShift.AssignedEmployees();
+            lBAssignedEmployees.DisplayMember = ToString();
         }
     }
 }

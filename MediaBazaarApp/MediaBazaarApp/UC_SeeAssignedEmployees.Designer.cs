@@ -32,7 +32,7 @@
             lBAssignedEmployees = new ListBox();
             btnEdit = new Button();
             btnRemove = new Button();
-            dateTimePicker1 = new DateTimePicker();
+            dtFilterCalendar = new DateTimePicker();
             SuspendLayout();
             // 
             // label1
@@ -72,19 +72,20 @@
             btnRemove.UseVisualStyleBackColor = true;
             btnRemove.Click += btnRemove_Click;
             // 
-            // dateTimePicker1
+            // dtFilterCalendar
             // 
-            dateTimePicker1.Location = new Point(367, 59);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(250, 27);
-            dateTimePicker1.TabIndex = 12;
+            dtFilterCalendar.Location = new Point(367, 59);
+            dtFilterCalendar.Name = "dtFilterCalendar";
+            dtFilterCalendar.Size = new Size(250, 27);
+            dtFilterCalendar.TabIndex = 12;
+            dtFilterCalendar.ValueChanged += dtFilterCalendar_ValueChanged;
             // 
             // UC_SeeAssignedEmployees
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(202, 240, 248);
-            Controls.Add(dateTimePicker1);
+            Controls.Add(dtFilterCalendar);
             Controls.Add(btnRemove);
             Controls.Add(btnEdit);
             Controls.Add(lBAssignedEmployees);
@@ -100,6 +101,6 @@
         private ListBox lBAssignedEmployees;
         private Button btnEdit;
         private Button btnRemove;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dtFilterCalendar;
     }
 }
