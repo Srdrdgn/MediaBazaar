@@ -1,4 +1,6 @@
-﻿using LogicLayer.Container;
+﻿using DataLayer;
+using LogicLayer.Container;
+using LogicLayer.Interface;
 using LogicLayer.Management;
 using System;
 using System.Collections.Generic;
@@ -14,12 +16,14 @@ namespace MediaBazaarApp
 {
     public partial class UC_AddProduct : UserControl
     {
+        IWarehouse _iWarehouse = new DALWarehouse();
+        ManagementWarehouse manager;
+
         public UC_AddProduct()
         {
             InitializeComponent();
+            manager = new ManagementWarehouse(_iWarehouse);
         }
-
-        ManagementWarehouse manager = new ManagementWarehouse();
          
         private void btnSubmitProduct_Click(object sender, EventArgs e)
         {

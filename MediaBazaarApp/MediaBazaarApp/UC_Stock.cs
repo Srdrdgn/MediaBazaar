@@ -1,4 +1,6 @@
-﻿using LogicLayer.Management;
+﻿using DataLayer;
+using LogicLayer.Interface;
+using LogicLayer.Management;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,13 +15,15 @@ namespace MediaBazaarApp
 {
     public partial class UC_Stock : UserControl
     {
+
+        IWarehouse _iWarehouse = new DALWarehouse();
+        ManagementWarehouse manager;
+
         public UC_Stock()
         {
             InitializeComponent();
-            dtwStocks.DataSource = manager.GetAllProduct();
+            manager = new ManagementWarehouse(_iWarehouse);
         }
-
-        ManagementWarehouse manager = new ManagementWarehouse();
 
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -29,7 +33,7 @@ namespace MediaBazaarApp
 
         private void UC_Stock_Load(object sender, EventArgs e)
         {
-
+            dtwStocks.DataSource = manager.GetAllProduct();
         }
 
         private void button1_Click(object sender, EventArgs e)

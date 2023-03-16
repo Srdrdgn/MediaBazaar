@@ -13,6 +13,10 @@ namespace LogicLayer.Management
     {
         private IWarehouse _warehouseManagerInterface;
 
+        public ManagementWarehouse(IWarehouse warehouseManagerInterface)
+        {
+            _warehouseManagerInterface = warehouseManagerInterface;
+        }
 
         public bool createProduct(string productName, int stocks, Decimal price, string category)
         {
@@ -48,8 +52,7 @@ namespace LogicLayer.Management
         }
         public List<Product> GetAllProduct()
         {
-            List<Product> product = _warehouseManagerInterface.GetAllProducts();
-            return product;
+            return _warehouseManagerInterface.GetAllProducts();
         }
 
         //public bool displayDeliveryProduct(string productName, int stocks)

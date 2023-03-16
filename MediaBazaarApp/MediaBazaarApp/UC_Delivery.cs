@@ -1,4 +1,6 @@
-﻿using LogicLayer.Management;
+﻿using DataLayer;
+using LogicLayer.Interface;
+using LogicLayer.Management;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -14,13 +16,15 @@ namespace MediaBazaarApp
 {
     public partial class UC_Delivery : UserControl
     {
+        IWarehouse _iWarehouse = new DALWarehouse();
+        ManagementWarehouse manager;
         public UC_Delivery()
         {
             InitializeComponent();
+            manager = new(_iWarehouse);
             
         }
 
-        ManagementWarehouse manager = new ManagementWarehouse();
         SqlConnection connection;
 
         private void label1_Click(object sender, EventArgs e)
