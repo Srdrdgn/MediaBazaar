@@ -31,7 +31,7 @@ namespace MediaBazaarApp
             lBAssignedEmployees.DataSource = managementShift.AssignedEmployees();
             lBAssignedEmployees.DisplayMember = ToString();
         }
-        
+
         private void btnEdit_Click(object sender, EventArgs e)
         {
             if (lBAssignedEmployees.SelectedIndex < 0) return;
@@ -44,8 +44,8 @@ namespace MediaBazaarApp
         {
             int id = lBAssignedEmployees.SelectedIndex + 1;
             foreach (var item in managementShift.AssignedEmployees())
-            { 
-                   
+            {
+
             };
             Schedule schedule = new(id, null, null, false, false, false);
 
