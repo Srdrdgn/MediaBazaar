@@ -1,4 +1,6 @@
-﻿using LogicLayer.Management;
+﻿using DataLayer;
+using LogicLayer.Interface;
+using LogicLayer.Management;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,12 +15,15 @@ namespace MediaBazaarApp
 {
     public partial class UC_EditProduct : UserControl
     {
+        IWarehouse _iWarehouse = new DALWarehouse();
+        ManagementWarehouse manager;
+
         public UC_EditProduct()
         {
             InitializeComponent();
+            manager = new ManagementWarehouse(_iWarehouse);
+            lbProducts.DataSource = manager.GetAllProduct();
         }
-
-        ManagementWarehouse manager;
 
         private void btnEditProduct_Click(object sender, EventArgs e)
         {
@@ -33,7 +38,12 @@ namespace MediaBazaarApp
 
         private void lbProducts_SelectedIndexChanged(object sender, EventArgs e)
         {
-            lbProducts.Items.Add(manager.GetAllProduct());
+            //lbProducts.Items.Add(manager.GetAllProduct());
+        }
+
+        private void UC_EditProduct_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

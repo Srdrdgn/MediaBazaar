@@ -23,14 +23,16 @@ namespace DataLayer
             {
                 using (SqlConnection conn = DataBaseConnection.CreateConnection())
                 {
-                    string sql = "INSERT INTO Product1(productName,stocks, price, category) VALUES (@productName, @stocks, @price, @category)";
+                    string sql = "INSERT INTO Product(productName,stocks, price, category) VALUES (@productName, @stocks, @price, @category)";
                     SqlCommand cmd = new SqlCommand(sql, conn);
                     cmd.Parameters.AddWithValue("productName", productName);
                     cmd.Parameters.AddWithValue("stocks", stocks);
                     cmd.Parameters.AddWithValue("price", price);
                     cmd.Parameters.AddWithValue("category", category);
+                    conn.Open();
                     cmd.ExecuteNonQuery();
                     return true;
+                    conn.Close();
                 }
                     
             }
@@ -38,6 +40,10 @@ namespace DataLayer
             {
                 throw ex;
             }
+            
+            
+              
+            
         }
         public bool editProduct(string productName, int stocks, Decimal price, string category)
         {
@@ -46,14 +52,13 @@ namespace DataLayer
                 using (SqlConnection conn = DataBaseConnection.CreateConnection())
                 {
                     conn.Open();
-                    string sql = "UPDATE Product1 SET productName=@productName, stocks=@stocks, price=@price, category=@category WHERE productID=@productID";
+                    string sql = "UPDATE Product SET productName=@productName, stocks=@stocks, price=@price, category=@category WHERE productID=@productID";
                     SqlCommand cmd = new SqlCommand(sql, conn);
 
                     cmd.Parameters.AddWithValue("productName", productName);
                     cmd.Parameters.AddWithValue("stocks", stocks);
                     cmd.Parameters.AddWithValue("price", price);
                     cmd.Parameters.AddWithValue("category", category);
-
                     cmd.ExecuteNonQuery();
                     return true;
                 }
@@ -71,7 +76,7 @@ namespace DataLayer
                 using (SqlConnection conn = DataBaseConnection.CreateConnection())
                 {
                     conn.Open();
-                    string sql = "SELECT * FROM Product1 WHERE productID=@productID";
+                    string sql = "SELECT * FROM Product WHERE productID=@productID";
                     SqlCommand cmd = new SqlCommand(sql, conn);
 
                     cmd.Parameters.AddWithValue("productID", productID);
@@ -99,11 +104,14 @@ namespace DataLayer
                 using (SqlConnection conn = DataBaseConnection.CreateConnection())
                 {
                     conn.Open();
-                    SqlCommand cmd = new SqlCommand("DELETE FROM Product1 WHERE productID=@productID");
+                    string sql = "DELETE FROM Product WHERE productID=@productID";
+                    SqlCommand cmd = new SqlCommand(sql, conn);
 
                     cmd.Parameters.AddWithValue("productID", productID);
+                    
                     cmd.ExecuteNonQuery();
                     return true;
+                    conn.Close();
                 }
                     
             }
@@ -118,7 +126,7 @@ namespace DataLayer
             {
                 using (SqlConnection conn = DataBaseConnection.CreateConnection())
                 {
-                    string sql = "SELECT * FROM Product1 ORDER BY productID";
+                    string sql = "SELECT * FROM Product ORDER BY productID";
                     SqlCommand cmd = new SqlCommand(sql, conn);
 
                     conn.Open();
@@ -131,6 +139,7 @@ namespace DataLayer
                         products.Add(product);
                     }
                     return products;
+                    
                 }
                     
             }

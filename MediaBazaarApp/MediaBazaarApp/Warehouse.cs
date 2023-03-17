@@ -31,8 +31,7 @@ namespace MediaBazaarApp
         }
         private void btnStock_Click(object sender, EventArgs e)
         {
-            UC_Stock uc = new UC_Stock();
-            addUserControl(uc);
+            
         }
 
         private void btnDelivery_Click(object sender, EventArgs e)
@@ -67,7 +66,8 @@ namespace MediaBazaarApp
 
         private void btnOPT1_Click(object sender, EventArgs e)
         {
-
+            UC_Stock uc = new UC_Stock();
+            addUserControl(uc);
         }
 
         private void panel2_Paint(object sender, PaintEventArgs e)

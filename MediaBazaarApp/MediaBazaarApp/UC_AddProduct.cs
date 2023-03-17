@@ -36,5 +36,10 @@ namespace MediaBazaarApp
 
             MessageBox.Show("The product has added to the system !");
         }
+
+        private void UC_AddProduct_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

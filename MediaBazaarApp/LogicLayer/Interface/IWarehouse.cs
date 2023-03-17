@@ -9,7 +9,7 @@ namespace LogicLayer.Interface
 {
     public interface IWarehouse
     {
-        public bool createProduct(string productName, int stocks, Decimal price, string category);
+        public bool createProduct( string productName, int stocks, Decimal price, string category);
 
         public bool editProduct(string productName, int stocks, Decimal price, string category);
 

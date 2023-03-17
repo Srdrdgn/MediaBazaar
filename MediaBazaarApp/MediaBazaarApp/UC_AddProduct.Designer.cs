@@ -136,6 +136,7 @@
             this.Controls.Add(this.label1);
             this.Name = "UC_AddProduct";
             this.Size = new System.Drawing.Size(1484, 763);
+            this.Load += new System.EventHandler(this.UC_AddProduct_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
