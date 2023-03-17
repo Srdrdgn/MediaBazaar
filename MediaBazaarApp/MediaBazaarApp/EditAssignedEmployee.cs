@@ -40,18 +40,25 @@ namespace MediaBazaarApp
 
         private void btnEditEmployee_Click(object sender, EventArgs e)
         {
-            foreach (var item in managementShift.AssignedEmployees())
+            if (cBMorning.Checked != false || cBAfternoon.Checked != false || cBEvening.Checked != false)
             {
-                if (id == item.Id)
+                foreach (var item in managementShift.AssignedEmployees())
                 {
-                    string dateselected = dTEditShift.Value.ToString("yyyy-MM-dd");
-                    bool morning = cBMorning.Checked;
-                    bool afternoon = cBAfternoon.Checked;
-                    bool evening = cBEvening.Checked;
-                    Schedule schedule = new(item.Id, item.Employee, dateselected, morning, afternoon, evening);
-                    managementShift.EditShift(schedule);
-                    this.Close();
+                    if (id == item.Id)
+                    {
+                        string dateselected = dTEditShift.Value.ToString("yyyy-MM-dd");
+                        bool morning = cBMorning.Checked;
+                        bool afternoon = cBAfternoon.Checked;
+                        bool evening = cBEvening.Checked;
+                        Schedule schedule = new(item.Id, item.Employee, dateselected, morning, afternoon, evening);
+                        managementShift.EditShift(schedule);
+                        this.Close();
+                    }
                 }
+            }
+            else
+            {
+                MessageBox.Show("You did not selected any shifts!");
             }
         }
     }

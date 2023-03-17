@@ -24,6 +24,7 @@ namespace MediaBazaarApp
             InitializeComponent();
             managementShift = new(shiftAssigning);
             RefreshListBox();
+            lBAssignedEmployees.ClearSelected();
         }
 
         public void RefreshListBox()
@@ -34,30 +35,43 @@ namespace MediaBazaarApp
 
         private void btnRemove_Click(object sender, EventArgs e)
         {
-            Schedule scheduleselected = lBAssignedEmployees.SelectedItem as Schedule;
-            if (scheduleselected.Id <= 0) return;
-            int? id = scheduleselected.Id;
+            if (lBAssignedEmployees.SelectedItem != null)
+            {
+                Schedule scheduleselected = lBAssignedEmployees.SelectedItem as Schedule;
+                if (scheduleselected.Id <= 0) return;
+                int? id = scheduleselected.Id;
 
-            Schedule schedule = new(id, null, null, false, false, false);
+                Schedule schedule = new(id, null, null, false, false, false);
 
-            managementShift.DeleteShift(schedule);
-            RefreshListBox();
+                managementShift.DeleteShift(schedule);
+                RefreshListBox();
+            }
+            else
+            {
+                MessageBox.Show("You did not selected any employees!");
+            }
         }
 
         private void btnEdit_Click_1(object sender, EventArgs e)
         {
-            Schedule scheduleselected = lBAssignedEmployees.SelectedItem as Schedule;
-            if (scheduleselected.Id <= 0) return;
-            int? id = scheduleselected.Id;
-            using (EditAssignedEmployee editAssignedEmployee = new(managementShift, id))
+            if (lBAssignedEmployees.SelectedItem != null)
             {
-
-                var result = editAssignedEmployee.ShowDialog();
-
-                if (result == DialogResult.OK)
+                Schedule scheduleselected = lBAssignedEmployees.SelectedItem as Schedule;
+                if (scheduleselected.Id <= 0) return;
+                int? id = scheduleselected.Id;
+                using (EditAssignedEmployee editAssignedEmployee = new(managementShift, id))
                 {
-                    RefreshListBox();
+                    var result = editAssignedEmployee.ShowDialog();
+
+                    if (result == DialogResult.OK)
+                    {
+                        RefreshListBox();
+                    }
                 }
+            }
+            else
+            {
+                MessageBox.Show("You did not selected any employees!");
             }
         }
 
