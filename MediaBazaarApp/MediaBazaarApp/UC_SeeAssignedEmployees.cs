@@ -81,5 +81,7 @@ namespace MediaBazaarApp
             lBAssignedEmployees.DataSource = null;
             lBAssignedEmployees.DataSource = managementShift.AssignedEmployees().Where(x => x.Date == date).Select(x => x).ToArray();
         }
+
+        
     }
 }

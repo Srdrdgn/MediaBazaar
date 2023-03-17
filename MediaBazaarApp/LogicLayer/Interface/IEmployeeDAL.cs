@@ -9,8 +9,8 @@ namespace LogicLayer.Interface
     public interface IEmployeeDAL
     {
         public List<Employee> GetAllEmployees();
-        public void CreateEmployee(Employee employee);
-        public void UpdateEmployee(Employee emp);
+        public void CreateEmployee(string email, string password, string empName, string type, long phone, int salary, long bsn, long emerCont, string iban, string adress, string country, string state, string city, string zipcode, DateTime? HireDate, string status, string department, int workLoad);
+        public void UpdateEmployee(Employee employee);
         public void UpdateEmpStatus(Employee employee);
         public void DeleteEmployee(Employee employee);
     }

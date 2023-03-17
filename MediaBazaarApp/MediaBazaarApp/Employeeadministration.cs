@@ -15,7 +15,7 @@ namespace MediaBazaarApp
         public Employee_Administration()
         {
             InitializeComponent();
-            UC_Schedule uc = new UC_Schedule();
+            UC_AddEmployee uc = new UC_AddEmployee();
             addUserControl(uc);
         }
         private void addUserControl(UserControl userControl)

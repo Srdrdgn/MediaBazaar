@@ -17,14 +17,14 @@ namespace MediaBazaarApp
 {
     public partial class UC_AssignEmployee : UserControl
     {
-        IEmployee _iEmployee = new DALEmployees();
+        IEmployeeDAL _iEmployee  = new DALEmployeeAdministration();
         IShiftAssigning _iShiftAssigning = new DALShiftAssigning();
 
         public UC_AssignEmployee()
         {
             InitializeComponent();
-            ManagementEmployees managementEmployees = new ManagementEmployees(_iEmployee);
-            lBListOfEmployees.DataSource = managementEmployees.ListEmployees();
+            EmployeeManager employeeManager = new EmployeeManager(_iEmployee);
+            lBListOfEmployees.DataSource = employeeManager.GetAllEmployees();
             lBListOfEmployees.DisplayMember = ToString();
             lBListOfEmployees.ClearSelected();
         }
