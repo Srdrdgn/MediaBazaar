@@ -147,7 +147,7 @@ namespace MediaBazaarApp
                         throw new Exception("Invalid Zip Code\nExample: 1234AB");
                     }
 
-                    var hash = passwordTools.HashPasword(tbxPassword.Text, out var salt);
+                    var hash = PasswordTools.HashPasword(tbxPassword.Text, out var salt);
 
                     employeeManager.CreateEmployee(tbxEmpMail.Text, hash, Convert.ToHexString(salt), tbxEmpName.Text,
                         employeeType(), Convert.ToInt64(tbxEmpPhone.Text),

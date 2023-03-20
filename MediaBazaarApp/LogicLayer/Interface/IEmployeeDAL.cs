@@ -14,5 +14,6 @@ namespace LogicLayer.Interface
         public void UpdateEmployee(Employee employee);
         public void UpdateEmpStatus(Employee employee);
         public void DeleteEmployee(Employee employee);
+        public void UpdatePassword(string email, string password, string passwordSalt);
     }
 }

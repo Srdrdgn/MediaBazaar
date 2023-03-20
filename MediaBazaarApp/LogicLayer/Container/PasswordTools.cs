@@ -11,24 +11,60 @@ namespace LogicLayer.Container
     {
         const int keySize = 64;
         const int iterations = 350000;
-        HashAlgorithmName hashAlgorithm = HashAlgorithmName.SHA512;
 
-        public string HashPasword(string password, out byte[] salt)
+        public static string HashPasword(string password, out byte[] salt)
         {
             salt = RandomNumberGenerator.GetBytes(keySize);
             var hash = Rfc2898DeriveBytes.Pbkdf2(
                 Encoding.UTF8.GetBytes(password),
                 salt,
                 iterations,
-                hashAlgorithm,
+                HashAlgorithmName.SHA512,
                 keySize);
             return Convert.ToHexString(hash);
         }
 
-        public bool VerifyPassword(string password, string hash, byte[] salt)
+        public static bool VerifyPassword(string password, string hash, byte[] salt)
         {
-            var hashToCompare = Rfc2898DeriveBytes.Pbkdf2(password, salt, iterations, hashAlgorithm, keySize);
+            var hashToCompare = Rfc2898DeriveBytes.Pbkdf2(password, salt, iterations, HashAlgorithmName.SHA512, keySize);
             return hashToCompare.SequenceEqual(Convert.FromHexString(hash));
+        }
+
+        public static bool ValidatePassword(string password)
+        {
+            try
+            {
+                if (password.Length < 8 || password.Length > 20)
+                {
+                    return false;
+                }
+
+                if (!password.Any(char.IsUpper))
+                {
+                    return false;
+                }
+
+                if (!password.Any(char.IsLower))
+                {
+                    return false;
+                }
+
+                if (!password.Any(char.IsDigit))
+                {
+                    return false;
+                }
+
+                if (!password.Any(ch => !char.IsLetterOrDigit(ch)))
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentException)
+            {
+                return false;
+            }
+
+            return true;
         }
     }
 }

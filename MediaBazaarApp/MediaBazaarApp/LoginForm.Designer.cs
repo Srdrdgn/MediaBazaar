@@ -42,6 +42,7 @@
             this.lblLoginText = new System.Windows.Forms.Label();
             this.pbVisible = new System.Windows.Forms.PictureBox();
             this.cbRememberMe = new System.Windows.Forms.CheckBox();
+            this.linkForgotPassword = new System.Windows.Forms.LinkLabel();
             this.pnTitle.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbUserIcon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbNotVisible)).BeginInit();
@@ -214,12 +215,25 @@
             this.cbRememberMe.Text = "Remember me";
             this.cbRememberMe.UseVisualStyleBackColor = true;
             // 
+            // linkForgotPassword
+            // 
+            this.linkForgotPassword.AutoSize = true;
+            this.linkForgotPassword.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.linkForgotPassword.Location = new System.Drawing.Point(38, 501);
+            this.linkForgotPassword.Name = "linkForgotPassword";
+            this.linkForgotPassword.Size = new System.Drawing.Size(107, 17);
+            this.linkForgotPassword.TabIndex = 14;
+            this.linkForgotPassword.TabStop = true;
+            this.linkForgotPassword.Text = "Forgot Password";
+            this.linkForgotPassword.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkForgotPassword_LinkClicked);
+            // 
             // LoginForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.ClientSize = new System.Drawing.Size(335, 546);
+            this.Controls.Add(this.linkForgotPassword);
             this.Controls.Add(this.cbRememberMe);
             this.Controls.Add(this.lblLoginText);
             this.Controls.Add(this.pbPassword);
@@ -265,5 +279,6 @@
         private Label lblLoginText;
         private PictureBox pbVisible;
         private CheckBox cbRememberMe;
+        private LinkLabel linkForgotPassword;
     }
 }
