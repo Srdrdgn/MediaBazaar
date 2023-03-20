@@ -11,7 +11,7 @@ namespace LogicLayer.Interface
     {
         public bool createProduct( string productName, int stocks, Decimal price, string category);
 
-        public bool editProduct(string productName, int stocks, Decimal price, string category);
+        public bool editProduct(int productID, string productName, int stocks, Decimal price, string category);
 
         public Product getProduct(int productID);
 
@@ -19,9 +19,9 @@ namespace LogicLayer.Interface
 
         public List<Product> GetAllProducts();
 
-        //public bool displayDeliveryProduct(string productName, int stocks);
+        public List<ProductDisplay> displayDeliveryProduct();
 
-        //public bool delivery(string productName, int stocks);
+        public bool delivery(string productName, int stocks);
 
     }
 }

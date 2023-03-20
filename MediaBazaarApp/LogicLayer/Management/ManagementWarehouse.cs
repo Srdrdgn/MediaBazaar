@@ -28,9 +28,9 @@ namespace LogicLayer.Management
              
         }
 
-        public bool editProduct(string productName, int stocks, Decimal price, string category)
+        public bool editProduct(int productID, string productName, int stocks, Decimal price, string category)
         {
-            if( _warehouseManagerInterface.editProduct(productName, stocks, price, category))
+            if( _warehouseManagerInterface.editProduct(productID, productName, stocks, price, category))
             {
                 return false;
             }
@@ -55,22 +55,18 @@ namespace LogicLayer.Management
             return _warehouseManagerInterface.GetAllProducts();
         }
 
-        //public bool displayDeliveryProduct(string productName, int stocks)
-        //{
-        //    if(_warehouseManagerInterface.displayDeliveryProduct(productName, stocks))
-        //    {
-        //        return false;
-        //    }
-        //    return true;
-        //}
-        
-        //public bool delivery(string productName, int stocks)
-        //{
-        //    if(_warehouseManagerInterface.delivery(productName, stocks))
-        //    {
-        //        return false;
-        //    }
-        //    return true;
-        //}
+        public List<ProductDisplay> displayDeliveryProduct()
+        {
+            return _warehouseManagerInterface.displayDeliveryProduct();
+        }
+
+        public bool delivery(string productName, int stocks)
+        {
+            if (_warehouseManagerInterface.delivery(productName, stocks))
+            {
+                return false;
+            }
+            return true;
+        }
     }
 }

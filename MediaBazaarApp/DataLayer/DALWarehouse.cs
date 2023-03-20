@@ -45,7 +45,7 @@ namespace DataLayer
               
             
         }
-        public bool editProduct(string productName, int stocks, Decimal price, string category)
+        public bool editProduct(int productID, string productName, int stocks, Decimal price, string category)
         {
             try
             {
@@ -55,6 +55,7 @@ namespace DataLayer
                     string sql = "UPDATE Product SET productName=@productName, stocks=@stocks, price=@price, category=@category WHERE productID=@productID";
                     SqlCommand cmd = new SqlCommand(sql, conn);
 
+                    cmd.Parameters.AddWithValue("@productID", productID);
                     cmd.Parameters.AddWithValue("productName", productName);
                     cmd.Parameters.AddWithValue("stocks", stocks);
                     cmd.Parameters.AddWithValue("price", price);
@@ -150,49 +151,57 @@ namespace DataLayer
 
         }
 
-        //public bool displayDeliveryProduct(string productName, int stocks)
-        //{
-        //    try
-        //    {
-        //        connection.Open();
-        //        string sql = "SELECT productName, stocks FROM Product1 WHERE productID=@productID";
-        //        SqlCommand cmd = new SqlCommand(sql, connection);
-        //        cmd.Parameters.AddWithValue("productName", productName);
-        //        cmd.Parameters.AddWithValue("stocks", stocks);
-        //        cmd.ExecuteNonQuery();
-        //        return true;
-        //    }
-        //    catch(Exception ex)
-        //    {
-        //        throw ex;
-        //    }
-        //    finally
-        //    {
-        //        connection.Close();
-        //    }
-        //}
+        public List<ProductDisplay> displayDeliveryProduct()
+        {
+            try
+            {
+                using (SqlConnection conn = DataBaseConnection.CreateConnection())
+                {
+                    string sql = "SELECT productName, stocks FROM Product ORDER BY productID";
+                    SqlCommand cmd = new SqlCommand(sql, conn);
 
-        //public bool delivery(string productName, int stocks)
-        //{
-        //    try
-        //    {
-        //        connection.Open();
-        //        string sql = "UPDATE Products1 SET productName=@productName, stocks=@stocks WHERE productID=@productID";
-        //        SqlCommand cmd = new SqlCommand(sql, connection);
-        //        cmd.Parameters.AddWithValue("productName", productName);
-        //        cmd.Parameters.AddWithValue("stocks", stocks);
-        //        cmd.ExecuteNonQuery();
-        //        return true;
+                    conn.Open();
+                    SqlDataReader dr = cmd.ExecuteReader();
+                    List<ProductDisplay> products = new List<ProductDisplay>();
 
-        //    }
-        //    catch(Exception ex)
-        //    {
-        //        throw ex;
-        //    }
-        //    finally
-        //    {
-        //        connection.Close();
-        //    }
-        //}
+                    while (dr.Read())
+                    {
+                        ProductDisplay product = new ProductDisplay(productName: dr.GetString("productName"), stocks: dr.GetInt32("stocks"));
+                        products.Add(product);
+                    }
+                    return products;
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public bool delivery(string productName, int stocks)
+        {
+            try
+            {
+                using (SqlConnection conn = DataBaseConnection.CreateConnection())
+                {
+                    conn.Open();
+                    string sql = "UPDATE Product SET stocks = stocks - @stocks WHERE productName = @productName;" +
+                     "UPDATE Store SET stocks = stocks + @stocks WHERE productName = @productName;";
+                    SqlCommand cmd = new SqlCommand(sql, conn);
+
+                    cmd.Parameters.AddWithValue("@stocks", stocks);
+                    cmd.Parameters.AddWithValue("@productName", productName);
+                    cmd.ExecuteNonQuery();
+                }
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
     }
 }

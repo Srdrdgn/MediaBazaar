@@ -1,4 +1,6 @@
-﻿using DataLayer;
+﻿using Class_Library.Data_Access_Layer;
+using DataLayer;
+using LogicLayer.Container;
 using LogicLayer.Interface;
 using LogicLayer.Management;
 using System;
@@ -34,35 +36,58 @@ namespace MediaBazaarApp
 
         private void UC_Delivery_Load(object sender, EventArgs e)
         {
-           
+            dgwDelivery.DataSource = manager.displayDeliveryProduct();
+
+            //try
+            //{
+            //    using (SqlConnection conn = DataBaseConnection.CreateConnection())
+            //    {
+            //        string sql = "SELECT productName, stocks FROM Product ORDER BY productID";
+            //        SqlCommand cmd = new SqlCommand(sql, conn);
+
+            //        conn.Open();
+            //        SqlDataReader dr = cmd.ExecuteReader();
+            //        List<ProductDisplay> products = new List<ProductDisplay>();
+
+            //        while (dr.Read())
+            //        {
+            //            ProductDisplay product = new ProductDisplay(productName: dr.GetString("productName"), stocks: dr.GetInt32("stocks"));
+            //            products.Add(product);
+            //        }
+            //        dgwDelivery.DataSource = products;
+            //    }
+                
+
+            //}
+            //catch (Exception ex)
+            //{
+            //    throw ex;
+            //}
+
+
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            // Get the selected row in the DataGridView
-            DataGridViewRow selectedRow = dgwDelivery.SelectedRows[0];
-
-            // Get the current quantity value from the DataGridView
-            int currentStocks = (int)selectedRow.Cells["Stocks"].Value;
-
-            // Get the new quantity value from the TextBox
-            int newStocks = int.Parse(txtStockAmountDelivery.Text);
-
-            // Calculate the difference between the current and new quantities
-            int stocksDifference = newStocks - currentStocks;
-
-            // Update the quantity value in the DataGridView and in the database
-            selectedRow.Cells["stocks"].Value = newStocks;
-
-            // Update the quantity value in the database using a SQL UPDATE statement
-            string updateStatement = "UPDATE Product1 SET stocks = stocks + @stocksDifference WHERE productID=@productID";
-            using (SqlCommand command = new SqlCommand(updateStatement, connection))
+            if (dgwDelivery.SelectedRows.Count == 1) 
             {
-                command.Parameters.AddWithValue("@stocksDifference", stocksDifference);
-                command.Parameters.AddWithValue("@productID", selectedRow.Cells["ProductID"].Value);
-                connection.Open();
-                command.ExecuteNonQuery();
-                connection.Close();
+                DataGridViewRow row = dgwDelivery.SelectedRows[0];
+
+                
+                int stocks = Convert.ToInt32(txtStockAmountDelivery.Text);
+                string productName = row.Cells["productName"].Value.ToString();
+
+                manager.delivery(productName, stocks);
+
+                
+                row.Cells["Stocks"].Value = stocks;
+                
+                MessageBox.Show("The product has been sent to the store.");
+
+            }
+            else
+            {
+                MessageBox.Show("Failed to update product.");
             }
         }
     }

@@ -31,7 +31,8 @@ namespace MediaBazaarApp
         }
         private void btnStock_Click(object sender, EventArgs e)
         {
-            
+            UC_Request uc = new UC_Request();
+            addUserControl(uc);
         }
 
         private void btnDelivery_Click(object sender, EventArgs e)
