@@ -30,7 +30,7 @@
         {
             this.pnTitle = new System.Windows.Forms.Panel();
             this.lblTitle = new System.Windows.Forms.Label();
-            this.tbUsername = new System.Windows.Forms.TextBox();
+            this.tbEmail = new System.Windows.Forms.TextBox();
             this.tbPassword = new System.Windows.Forms.TextBox();
             this.btnLogin = new System.Windows.Forms.Button();
             this.pbUserIcon = new System.Windows.Forms.PictureBox();
@@ -72,18 +72,18 @@
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Media Bazaar";
             // 
-            // tbUsername
+            // tbEmail
             // 
-            this.tbUsername.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
-            this.tbUsername.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.RecentlyUsedList;
-            this.tbUsername.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
-            this.tbUsername.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.tbUsername.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.tbUsername.Location = new System.Drawing.Point(76, 300);
-            this.tbUsername.Name = "tbUsername";
-            this.tbUsername.PlaceholderText = "Username";
-            this.tbUsername.Size = new System.Drawing.Size(190, 19);
-            this.tbUsername.TabIndex = 2;
+            this.tbEmail.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
+            this.tbEmail.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.RecentlyUsedList;
+            this.tbEmail.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
+            this.tbEmail.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.tbEmail.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.tbEmail.Location = new System.Drawing.Point(76, 300);
+            this.tbEmail.Name = "tbEmail";
+            this.tbEmail.PlaceholderText = "Email";
+            this.tbEmail.Size = new System.Drawing.Size(190, 19);
+            this.tbEmail.TabIndex = 2;
             // 
             // tbPassword
             // 
@@ -97,6 +97,7 @@
             this.tbPassword.PlaceholderText = "Password";
             this.tbPassword.Size = new System.Drawing.Size(190, 19);
             this.tbPassword.TabIndex = 3;
+            this.tbPassword.KeyDown += new System.Windows.Forms.KeyEventHandler(this.tbPassword_KeyDown);
             // 
             // btnLogin
             // 
@@ -228,7 +229,7 @@
             this.Controls.Add(this.pbUserIcon);
             this.Controls.Add(this.btnLogin);
             this.Controls.Add(this.tbPassword);
-            this.Controls.Add(this.tbUsername);
+            this.Controls.Add(this.tbEmail);
             this.Controls.Add(this.pnTitle);
             this.Controls.Add(this.pbNotVisible);
             this.Controls.Add(this.pbVisible);
@@ -252,7 +253,7 @@
 
         private Panel pnTitle;
         private Label lblTitle;
-        private TextBox tbUsername;
+        private TextBox tbEmail;
         private TextBox tbPassword;
         private Button btnLogin;
         private PictureBox pbUserIcon;

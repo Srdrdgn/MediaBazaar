@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using DataLayer;
 using LogicLayer.Interface;
+using LogicLayer.Container;
 
 namespace MediaBazaarApp
 {
@@ -21,6 +22,7 @@ namespace MediaBazaarApp
     {
         IEmployeeDAL employeeDAL = new DALEmployeeAdministration();
         EmployeeManager employeeManager;
+        PasswordTools passwordTools = new PasswordTools();
         private Employee employee;
         private EnumManager enumManager = new EnumManager();
 
@@ -145,11 +147,13 @@ namespace MediaBazaarApp
                         throw new Exception("Invalid Zip Code\nExample: 1234AB");
                     }
 
-                    employeeManager.CreateEmployee(tbxEmpMail.Text, "PassW0rd", tbxEmpName.Text,
-                        employeeType(), Convert.ToInt64(tbxEmpPhone.Text), 
-                        Convert.ToInt32(tbxEmpSalary.Text),Convert.ToInt64(tbxEmpBSN.Text), 
-                        Convert.ToInt64(tbxEmpEmerCont.Text), tbxEmpIban.Text,tbxEmpAdress.Text, tbxEmpCountry.Text, 
-                        tbxEmpState.Text, tbxEmpCity.Text, tbxEmpZip.Text,dtpEmpHiredate.Value, "Hired", cbxDepartment.Text, 
+                    var hash = passwordTools.HashPasword(tbxPassword.Text, out var salt);
+
+                    employeeManager.CreateEmployee(tbxEmpMail.Text, hash, Convert.ToHexString(salt), tbxEmpName.Text,
+                        employeeType(), Convert.ToInt64(tbxEmpPhone.Text),
+                        Convert.ToInt32(tbxEmpSalary.Text), Convert.ToInt64(tbxEmpBSN.Text),
+                        Convert.ToInt64(tbxEmpEmerCont.Text), tbxEmpIban.Text, tbxEmpAdress.Text, tbxEmpCountry.Text,
+                        tbxEmpState.Text, tbxEmpCity.Text, tbxEmpZip.Text, dtpEmpHiredate.Value, "Hired", cbxDepartment.Text,
                         Convert.ToInt32(tbxWorkload.Text));
                     SendMail();
                     ClearEmpFields();

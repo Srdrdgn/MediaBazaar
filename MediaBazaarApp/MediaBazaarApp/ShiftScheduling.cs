@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LogicLayer;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +13,12 @@ namespace MediaBazaarApp
 {
     public partial class ShiftScheduling : Form
     {
-        public ShiftScheduling()
+        private Employee _employee { get; }
+
+        public ShiftScheduling(Employee employee)
         {
             InitializeComponent();
+            _employee = employee;
             UC_AssignEmployee uc = new UC_AssignEmployee();
             addUserControl(uc);
         }
@@ -37,7 +41,7 @@ namespace MediaBazaarApp
 
         private void btnSSbackToForm_Click(object sender, EventArgs e)
         {
-            AdminForm adminformForm = new AdminForm();
+            AdminForm adminformForm = new AdminForm(_employee);
             adminformForm.Show();
             this.Hide();
         }

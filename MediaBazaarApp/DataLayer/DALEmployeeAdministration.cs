@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -38,6 +39,7 @@ namespace DataLayer
                     employee.Salary = dr.GetInt32("salary");
                     employee.BSN = dr.GetInt64("BSN");
                     employee.employeePassword = dr.GetString("EmployeePassword");
+                    employee.employeePasswordSalt = dr.GetString("employeePasswordSalt");
                     employee.EmployeeStatus = dr.IsDBNull("employeeStatus") ? "Hired" : dr.GetString("employeeStatus");
                     employee.EnumUserType = employee.SetType(dr.GetString("UserType"));
                     employee.EmployeeIBAN = dr.IsDBNull("BankAccount") ? null : dr.GetString("BankAccount");
@@ -55,27 +57,70 @@ namespace DataLayer
                 return employees;
             }
         }
-        public void CreateEmployee(string name, string mail, string password, string type, long phone, int salary, long bsn, long emerCont, string iban, string address, string country, string state, string city, string zipcode, DateTime? hireDate, string status, string department, int workLoad)
+
+        public Employee GetEmployeeByEmail(string email)
+        {
+            Employee employee = new Employee();
+            using (SqlConnection conn = DataBaseConnection.CreateConnection())
+            {
+                string sql = "SELECT * FROM Employee WHERE email = @email ORDER BY id";
+
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("email", email);
+
+                conn.Open();
+
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    employee = new Employee();
+                    employee.employeeId = dr.GetInt32("id");
+                    employee.name = dr.GetString("employeeName");
+                    employee.employeeEmail = dr.GetString("email");
+                    employee.Phone = dr.GetInt64("phone");
+                    employee.Salary = dr.GetInt32("salary");
+                    employee.BSN = dr.GetInt64("BSN");
+                    employee.employeePassword = dr.GetString("EmployeePassword");
+                    employee.employeePasswordSalt = dr.GetString("employeePasswordSalt");
+                    employee.EmployeeStatus = dr.IsDBNull("employeeStatus") ? "Hired" : dr.GetString("employeeStatus");
+                    employee.EnumUserType = employee.SetType(dr.GetString("UserType"));
+                    employee.EmployeeIBAN = dr.IsDBNull("BankAccount") ? null : dr.GetString("BankAccount");
+                    employee.HireDate = dr.IsDBNull("HiredDate") ? null : dr.GetDateTime("HiredDate");
+                    employee.emergencyCont = dr.IsDBNull("emergencyContact") ? 00000000 : dr.GetInt64("emergencyContact");
+                    employee.Address = dr.IsDBNull("Adress") ? null : dr.GetString("Adress");
+                    employee.City = dr.IsDBNull("City") ? null : dr.GetString("City");
+                    employee.State = dr.IsDBNull("State") ? null : dr.GetString("State");
+                    employee.Country = dr.IsDBNull("Country") ? null : dr.GetString("Country");
+                    employee.Zipcode = dr.IsDBNull("Zipcode") ? null : dr.GetString("Zipcode");
+                    employee.EmpDepartment = dr.IsDBNull("Department") ? null : dr.GetString("Department");
+                    employee.WorkLoad = dr.IsDBNull("WorkLoad") ? 0 : dr.GetInt32("WorkLoad");
+                }
+                return employee;
+            }
+        }
+
+        public void CreateEmployee(string email, string password, string passwordSalt, string empName, string type, long phone, int salary, long bsn, long emerCont, string iban, string adress, string country, string state, string city, string zipcode, DateTime? HireDate, string status, string department, int workLoad)
         {
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
-                string sql = @"DECLARE @passwordSalt varchar(max) = dbo.Base64Encode(crypt_gen_random(16));
-                               INSERT INTO Employee(employeeName, email, phone, salary, BSN, EmployeePassword, employeePasswordSalt, employeeStatus, UserType, BankAccount, HiredDate, emergencyContact, Adress,  City, State,  Country, Zipcode, Department, WorkLoad)
-                               VALUES(@employeeName, @email, @phone, @salary, @BSN, dbo.Base64Encode(hashbytes('SHA2_256', convert(varchar(max), concat(convert(varchar(max), @EmployeePassword), @employeePasswordSalt)))), @employeePasswordSalt, @employeeStatus, @UserType, @BankAccount, @HiredDate, @emergencyContact, @EmployeeStatus,  @UserType, @BankAccount, @HiredDate, @emergencyContact, @Adress, @City,  @State, @Country, @Zipcode, @Department, @WorkLoad);";
+                string sql = @"INSERT INTO Employee(employeeName, email, phone, salary, BSN, EmployeePassword, employeePasswordSalt, employeeStatus, UserType, BankAccount, HiredDate, emergencyContact, Adress,  City, State,  Country, Zipcode, Department, WorkLoad)
+                               VALUES(@employeeName, @email, @phone, @salary, @BSN, @EmployeePassword, @employeePasswordSalt, @employeeStatus, @UserType, @BankAccount, @HiredDate, @emergencyContact, @Adress, @City,  @State, @Country, @Zipcode, @Department, @WorkLoad);";
 
                 SqlCommand cmd = new SqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("employeeName", name);
-                cmd.Parameters.AddWithValue("email", mail);
+                cmd.Parameters.AddWithValue("employeeName", empName);
+                cmd.Parameters.AddWithValue("email", email);
                 cmd.Parameters.AddWithValue("phone", phone);
                 cmd.Parameters.AddWithValue("salary", salary);
                 cmd.Parameters.AddWithValue("BSN", bsn);
                 cmd.Parameters.AddWithValue("EmployeePassword", password);
+                cmd.Parameters.AddWithValue("employeePasswordSalt", passwordSalt);
                 cmd.Parameters.AddWithValue("employeeStatus", status);
                 cmd.Parameters.AddWithValue("UserType", enumManager.userType(type).ToString());
                 cmd.Parameters.AddWithValue("BankAccount", iban);
-                cmd.Parameters.AddWithValue("HiredDate", hireDate);
+                cmd.Parameters.AddWithValue("HiredDate", HireDate);
                 cmd.Parameters.AddWithValue("emergencyContact", emerCont);
-                cmd.Parameters.AddWithValue("Adress", address);
+                cmd.Parameters.AddWithValue("Adress", adress);
                 cmd.Parameters.AddWithValue("City", city);
                 cmd.Parameters.AddWithValue("State", state);
                 cmd.Parameters.AddWithValue("Country", country);
@@ -87,7 +132,6 @@ namespace DataLayer
                 cmd.ExecuteNonQuery();
             }
         }
-
 
         public void UpdateEmployee(Employee employee)
         {
