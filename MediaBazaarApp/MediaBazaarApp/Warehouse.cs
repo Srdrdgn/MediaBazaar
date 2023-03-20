@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LogicLayer;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,11 +13,12 @@ namespace MediaBazaarApp
 {
     public partial class Warehouse : Form
     {
+        private Employee _employee { get; }
 
-        
-        public Warehouse()
+        public Warehouse(Employee employee)
         {
             InitializeComponent();
+            _employee = employee;
             UC_Stock uc = new UC_Stock();
             addUserControl(uc);
         }
@@ -43,7 +45,7 @@ namespace MediaBazaarApp
 
         private void btnWHbackToForm_Click(object sender, EventArgs e)
         {
-            AdminForm adminformForm = new AdminForm();
+            AdminForm adminformForm = new AdminForm(_employee);
             adminformForm.Show();
             this.Hide();
         }

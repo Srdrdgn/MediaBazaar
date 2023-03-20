@@ -21,6 +21,8 @@ namespace LogicLayer
         public string employeeEmail { get; set; }
         [Browsable(false)]
         public string employeePassword { get; set; }
+        [Browsable(false)]
+        public string employeePasswordSalt { get; set; }
         [DisplayName("Home address")]
         public string? Address { get; set; }
         [DisplayName("City name")]
