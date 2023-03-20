@@ -33,7 +33,7 @@ namespace MediaBazaarApp
         }
         private void btnStock_Click(object sender, EventArgs e)
         {
-            UC_Request uc = new UC_Request();
+            UC_RequestWarehouse uc = new UC_RequestWarehouse();
             addUserControl(uc);
         }
 

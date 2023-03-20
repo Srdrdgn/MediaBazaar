@@ -19,7 +19,7 @@ namespace MediaBazaarApp
         {
             InitializeComponent();
             _employee = employee;
-            UC_Request uc = new UC_Request();
+            UC_RequestStore uc = new UC_RequestStore();
             addUserControl(uc);
         }
 
@@ -43,7 +43,7 @@ namespace MediaBazaarApp
 
         private void btnRequest_Click(object sender, EventArgs e)
         {
-            UC_Request uc = new UC_Request();
+            UC_RequestStore uc = new UC_RequestStore();
             addUserControl(uc);
         }
 
