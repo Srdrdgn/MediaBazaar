@@ -24,12 +24,18 @@ namespace MediaBazaarApp
         {
             InitializeComponent();
             manager = new ManagementWarehouse(_iWarehouse);
-            listBox2.Items.Add(manager.GetAllProduct);
+            //listBox2.Items.Add(manager.GetAllProduct);
             
 
         }
 
-
-
-}
+        private void UC_RequestStore_Load(object sender, EventArgs e)
+        {
+            List<Product> products = manager.GetAllProduct();
+            foreach (Product p in products)
+            {
+                lbxProducts.Items.Add(p);
+            }
+        }
+    }
 }
