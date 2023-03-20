@@ -1,6 +1,6 @@
 ﻿namespace MediaBazaarApp
 {
-    partial class UC_Request
+    partial class UC_RequestWarehouse
     {
         /// <summary> 
         /// Required designer variable.
@@ -28,32 +28,18 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.label1 = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(222, 145);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(144, 25);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Delete this label\\";
-            // 
-            // UC_Request
+            // UC_RequestWarehouse
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.label1);
-            this.Name = "UC_Request";
-            this.Size = new System.Drawing.Size(778, 537);
+            this.Name = "UC_RequestWarehouse";
+            this.Size = new System.Drawing.Size(1127, 549);
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
         #endregion
-
-        private Label label1;
     }
 }

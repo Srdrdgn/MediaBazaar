@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace MediaBazaarApp
 {
-    public partial class UC_Request : UserControl
+    public partial class UC_RequestWarehouse : UserControl
     {
-        public UC_Request()
+        public UC_RequestWarehouse()
         {
             InitializeComponent();
         }

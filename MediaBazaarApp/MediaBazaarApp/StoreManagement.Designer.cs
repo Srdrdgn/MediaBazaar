@@ -30,10 +30,6 @@
         {
             this.panel1 = new System.Windows.Forms.Panel();
             this.btnSMbackToForm = new System.Windows.Forms.Button();
-            this.btnOPT3 = new System.Windows.Forms.Button();
-            this.btnOPT2 = new System.Windows.Forms.Button();
-            this.btnOPT1 = new System.Windows.Forms.Button();
-            this.btnLunch = new System.Windows.Forms.Button();
             this.btnRequest = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
@@ -48,10 +44,6 @@
             // 
             this.panel1.BackColor = System.Drawing.SystemColors.Highlight;
             this.panel1.Controls.Add(this.btnSMbackToForm);
-            this.panel1.Controls.Add(this.btnOPT3);
-            this.panel1.Controls.Add(this.btnOPT2);
-            this.panel1.Controls.Add(this.btnOPT1);
-            this.panel1.Controls.Add(this.btnLunch);
             this.panel1.Controls.Add(this.btnRequest);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel1.Location = new System.Drawing.Point(0, 52);
@@ -72,63 +64,6 @@
             this.btnSMbackToForm.Text = "Back";
             this.btnSMbackToForm.UseVisualStyleBackColor = true;
             this.btnSMbackToForm.Click += new System.EventHandler(this.btnSMbackToForm_Click);
-            // 
-            // btnOPT3
-            // 
-            this.btnOPT3.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnOPT3.FlatAppearance.BorderSize = 0;
-            this.btnOPT3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnOPT3.Font = new System.Drawing.Font("Franklin Gothic Demi", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnOPT3.ForeColor = System.Drawing.Color.White;
-            this.btnOPT3.Location = new System.Drawing.Point(3, 339);
-            this.btnOPT3.Name = "btnOPT3";
-            this.btnOPT3.Size = new System.Drawing.Size(191, 78);
-            this.btnOPT3.TabIndex = 5;
-            this.btnOPT3.Text = "(optional)";
-            this.btnOPT3.UseVisualStyleBackColor = true;
-            // 
-            // btnOPT2
-            // 
-            this.btnOPT2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnOPT2.FlatAppearance.BorderSize = 0;
-            this.btnOPT2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnOPT2.Font = new System.Drawing.Font("Franklin Gothic Demi", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnOPT2.ForeColor = System.Drawing.Color.White;
-            this.btnOPT2.Location = new System.Drawing.Point(3, 255);
-            this.btnOPT2.Name = "btnOPT2";
-            this.btnOPT2.Size = new System.Drawing.Size(191, 78);
-            this.btnOPT2.TabIndex = 4;
-            this.btnOPT2.Text = "(optional)";
-            this.btnOPT2.UseVisualStyleBackColor = true;
-            // 
-            // btnOPT1
-            // 
-            this.btnOPT1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnOPT1.FlatAppearance.BorderSize = 0;
-            this.btnOPT1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnOPT1.Font = new System.Drawing.Font("Franklin Gothic Demi", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnOPT1.ForeColor = System.Drawing.Color.White;
-            this.btnOPT1.Location = new System.Drawing.Point(3, 171);
-            this.btnOPT1.Name = "btnOPT1";
-            this.btnOPT1.Size = new System.Drawing.Size(191, 78);
-            this.btnOPT1.TabIndex = 3;
-            this.btnOPT1.Text = "(optional)";
-            this.btnOPT1.UseVisualStyleBackColor = true;
-            // 
-            // btnLunch
-            // 
-            this.btnLunch.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLunch.FlatAppearance.BorderSize = 0;
-            this.btnLunch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLunch.Font = new System.Drawing.Font("Franklin Gothic Demi", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.btnLunch.ForeColor = System.Drawing.Color.White;
-            this.btnLunch.Location = new System.Drawing.Point(3, 87);
-            this.btnLunch.Name = "btnLunch";
-            this.btnLunch.Size = new System.Drawing.Size(191, 78);
-            this.btnLunch.TabIndex = 2;
-            this.btnLunch.Text = "Lunch";
-            this.btnLunch.UseVisualStyleBackColor = true;
-            this.btnLunch.Click += new System.EventHandler(this.btnLunch_Click);
             // 
             // btnRequest
             // 
@@ -178,9 +113,9 @@
             // 
             // panelDesktopSM
             // 
-            this.panelDesktopSM.Location = new System.Drawing.Point(194, 55);
+            this.panelDesktopSM.Location = new System.Drawing.Point(197, 49);
             this.panelDesktopSM.Name = "panelDesktopSM";
-            this.panelDesktopSM.Size = new System.Drawing.Size(778, 537);
+            this.panelDesktopSM.Size = new System.Drawing.Size(1446, 674);
             this.panelDesktopSM.TabIndex = 0;
             // 
             // StoreManagement
@@ -205,10 +140,6 @@
         #endregion
 
         private Panel panel1;
-        private Button btnOPT3;
-        private Button btnOPT2;
-        private Button btnOPT1;
-        private Button btnLunch;
         private Button btnRequest;
         private Panel panel2;
         private Label label1;
