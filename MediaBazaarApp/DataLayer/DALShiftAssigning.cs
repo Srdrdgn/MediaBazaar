@@ -23,7 +23,7 @@ namespace DataLayer
             {
                 string sql = "insert into schedule (employeeid, date, morning, afternoon, evening) values (@employeeid, @date, @morning, @afternoon, @evening);";
                 SqlCommand cmd = new SqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("@employeeid", schedule.Employee.Id);
+                cmd.Parameters.AddWithValue("@employeeid", schedule.Employee.employeeId);
                 cmd.Parameters.AddWithValue("@date", schedule.Date);
                 cmd.Parameters.AddWithValue("@morning", schedule.Morning);
                 cmd.Parameters.AddWithValue("@afternoon", schedule.Afternoon);
