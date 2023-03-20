@@ -54,34 +54,34 @@ namespace MediaBazaarApp
                 return "Admin";
             }
         }
-        private void SendMail()
-        {
-            try
-            {
-                MailMessage message = new MailMessage();
-                SmtpClient smtp = new SmtpClient();
-                message.From = new MailAddress("ist.mediabazaar2023@gmail.com");
-                message.To.Add(new MailAddress(tbxEmpMail.Text));
-                message.Subject = "Welcome to MediaBazaar!";
-                message.IsBodyHtml = false;
-                message.Body = $"Dear {tbxEmpName.Text}, " +
-                               $"Welcome to MediaBazaar! \n";
-                               //+ $"These are your login details: Email: {tbxEmpMail.Text} Password: Passw0rd \n" +
-                               //$"please use it on our website: website here";
-                smtp.Port = 587;
-                smtp.Host = "smtp.gmail.com";
-                smtp.EnableSsl = true;
-                smtp.UseDefaultCredentials = false;
-                smtp.Credentials = new NetworkCredential("ist.mediabazaar2023@gmail.com", "OurChosenPassForEmail");
-                smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
-                smtp.Send(message);
-                MessageBox.Show("Employee added successfully");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Oops! We ran into a problem: " + ex.Message);
-            }
-        }
+        //private void SendMail()
+        //{
+        //    try
+        //    {
+        //        MailMessage message = new MailMessage();
+        //        SmtpClient smtp = new SmtpClient();
+        //        message.From = new MailAddress("ist.mediabazaar2023@gmail.com");
+        //        message.To.Add(new MailAddress(tbxEmpMail.Text));
+        //        message.Subject = "Welcome to MediaBazaar!";
+        //        message.IsBodyHtml = false;
+        //        message.Body = $"Dear {tbxEmpName.Text}, " +
+        //                       $"Welcome to MediaBazaar! \n";
+        //                       //+ $"These are your login details: Email: {tbxEmpMail.Text} Password: Passw0rd \n" +
+        //                       //$"please use it on our website: website here";
+        //        smtp.Port = 587;
+        //        smtp.Host = "smtp.gmail.com";
+        //        smtp.EnableSsl = true;
+        //        smtp.UseDefaultCredentials = false;
+        //        smtp.Credentials = new NetworkCredential("ist.mediabazaar2023@gmail.com", "OurChosenPassForEmail");
+        //        smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
+        //        smtp.Send(message);
+        //        MessageBox.Show("Employee added successfully");
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        MessageBox.Show("Oops! We ran into a problem: " + ex.Message);
+        //    }
+        //}
         
         private void ClearEmpFields()
         {
@@ -155,7 +155,7 @@ namespace MediaBazaarApp
                         Convert.ToInt64(tbxEmpEmerCont.Text), tbxEmpIban.Text, tbxEmpAdress.Text, tbxEmpCountry.Text,
                         tbxEmpState.Text, tbxEmpCity.Text, tbxEmpZip.Text, dtpEmpHiredate.Value, "Hired", cbxDepartment.Text,
                         Convert.ToInt32(tbxWorkload.Text));
-                    SendMail();
+                    //SendMail();
                     ClearEmpFields();
                 }
             }

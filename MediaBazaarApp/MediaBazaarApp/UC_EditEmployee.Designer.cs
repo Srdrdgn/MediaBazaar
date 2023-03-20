@@ -138,6 +138,12 @@
             // cbxEditEmpDepartment
             // 
             this.cbxEditEmpDepartment.FormattingEnabled = true;
+            this.cbxEditEmpDepartment.Items.AddRange(new object[] {
+            "Employee",
+            "Store Manager",
+            "Warehouse Manager",
+            "Human Resources",
+            "Admin"});
             this.cbxEditEmpDepartment.Location = new System.Drawing.Point(1097, 577);
             this.cbxEditEmpDepartment.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.cbxEditEmpDepartment.Name = "cbxEditEmpDepartment";
@@ -569,7 +575,7 @@
             // 
             // lbxEmployeeList
             // 
-            this.lbxEmployeeList.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(195)))), ((int)(((byte)(205)))), ((int)(((byte)(195)))));
+            this.lbxEmployeeList.BackColor = System.Drawing.Color.White;
             this.lbxEmployeeList.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.lbxEmployeeList.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.999999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.lbxEmployeeList.FormattingEnabled = true;
