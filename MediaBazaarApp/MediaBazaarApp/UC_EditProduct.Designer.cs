@@ -41,8 +41,7 @@
             this.txtEditSearch = new System.Windows.Forms.TextBox();
             this.panel12 = new System.Windows.Forms.Panel();
             this.label6 = new System.Windows.Forms.Label();
-            this.dgwEditProduct = new System.Windows.Forms.DataGridView();
-            ((System.ComponentModel.ISupportInitialize)(this.dgwEditProduct)).BeginInit();
+            this.lbEditProduct = new System.Windows.Forms.ListBox();
             this.SuspendLayout();
             // 
             // txtEditCategory
@@ -170,22 +169,22 @@
             this.label6.TabIndex = 178;
             this.label6.Text = "Search:";
             // 
-            // dgwEditProduct
+            // lbEditProduct
             // 
-            this.dgwEditProduct.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgwEditProduct.Location = new System.Drawing.Point(252, 158);
-            this.dgwEditProduct.Name = "dgwEditProduct";
-            this.dgwEditProduct.RowHeadersWidth = 82;
-            this.dgwEditProduct.RowTemplate.Height = 41;
-            this.dgwEditProduct.Size = new System.Drawing.Size(1446, 354);
-            this.dgwEditProduct.TabIndex = 182;
+            this.lbEditProduct.FormattingEnabled = true;
+            this.lbEditProduct.ItemHeight = 32;
+            this.lbEditProduct.Location = new System.Drawing.Point(245, 170);
+            this.lbEditProduct.Name = "lbEditProduct";
+            this.lbEditProduct.Size = new System.Drawing.Size(1463, 356);
+            this.lbEditProduct.TabIndex = 182;
+            this.lbEditProduct.SelectedIndexChanged += new System.EventHandler(this.lbEditProduct_SelectedIndexChanged);
             // 
             // UC_EditProduct
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(13F, 32F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
-            this.Controls.Add(this.dgwEditProduct);
+            this.Controls.Add(this.lbEditProduct);
             this.Controls.Add(this.btnEditFilter);
             this.Controls.Add(this.txtEditSearch);
             this.Controls.Add(this.panel12);
@@ -202,7 +201,6 @@
             this.Name = "UC_EditProduct";
             this.Size = new System.Drawing.Size(1885, 983);
             this.Load += new System.EventHandler(this.UC_EditProduct_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.dgwEditProduct)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -223,6 +221,6 @@
         private TextBox txtEditSearch;
         private Panel panel12;
         private Label label6;
-        private DataGridView dgwEditProduct;
+        private ListBox lbEditProduct;
     }
 }

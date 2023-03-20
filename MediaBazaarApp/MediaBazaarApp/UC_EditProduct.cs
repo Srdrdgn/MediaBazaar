@@ -19,50 +19,98 @@ namespace MediaBazaarApp
     {
         IWarehouse _iWarehouse = new DALWarehouse();
         ManagementWarehouse manager;
+        private Product selectedProduct = new Product();
         
 
         public UC_EditProduct()
         {
             InitializeComponent();
             manager = new ManagementWarehouse(_iWarehouse);
-            dgwEditProduct.DataSource = manager.GetAllProduct();
+            //lbEditProduct.DataSource = manager.GetAllProduct();
         }
 
         private void Refresh()
         {
-            //lbProducts.Items.Clear();
-            //List<Product> products = manager.GetAllProduct();
-            //foreach (Product i in products)
-            //{
-            //    lbProducts.Items.Add(i);
-            //}
+            lbEditProduct.Items.Clear();
+            List<Product> products = manager.GetAllProduct();
+            foreach (Product i in products)
+            {
+                lbEditProduct.Items.Add(i);
+            }
+        }
+
+        private void Clear()
+        {
+            txtEditProductName.Text = "";
+            txtEditStocks.Text = "";
+            txtEditPrice.Text = "";
+            txtEditCategory.Text = "";
+        }
+
+        private Product SelectedProduct()
+        {
+            Product product;
+            object selectedProduct = lbEditProduct.SelectedItem;
+            product = (Product)selectedProduct;
+            return product;
         }
         private void btnEditProduct_Click(object sender, EventArgs e)
         {
-            if (dgwEditProduct.SelectedRows.Count == 1) 
+
+            try
             {
-                DataGridViewRow row = dgwEditProduct.SelectedRows[0];
+                if (txtEditProductName.Text != String.Empty &&
+                    txtEditStocks.Text != String.Empty &&
+                    txtEditPrice.Text != String.Empty &&
+                    txtEditCategory.Text != String.Empty)
+                    
+                {
+                    selectedProduct.ProductName = txtEditProductName.Text;
+                    selectedProduct.Stocks = Convert.ToInt32(txtEditStocks.Text);
+                    selectedProduct.Price = Convert.ToInt32(txtEditPrice.Text);
+                    selectedProduct.Category = txtEditCategory.Text;
 
-                int productID = Convert.ToInt32(row.Cells["productId"].Value); 
-                string productName = txtEditProductName.Text;
-                int stocks = Convert.ToInt32(txtEditStocks.Text);
-                decimal price = Convert.ToDecimal(txtEditPrice.Text);
-                string category = txtEditCategory.Text;
-
-                manager.editProduct(productID, productName, stocks, price, category); 
-
-               
-                row.Cells["ProductName"].Value = productName;
-                row.Cells["Stocks"].Value = stocks;
-                row.Cells["Price"].Value = price;
-                row.Cells["Category"].Value = category;
-                MessageBox.Show("The information of this product has been updated.");
-
+                    manager.editProduct(selectedProduct);
+                    Clear();
+                    Refresh();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields !");
+                }
             }
-            else 
+            catch (Exception error)
             {
-                MessageBox.Show("Failed to update product.");
+                MessageBox.Show(error.Message);
             }
+
+
+            //if (dgwEditProduct.SelectedRows.Count == 1) 
+            //{
+            //    DataGridViewRow row = dgwEditProduct.SelectedRows[0];
+
+            //    int productID = Convert.ToInt32(row.Cells["productId"].Value); 
+            //    string productName = txtEditProductName.Text;
+            //    int stocks = Convert.ToInt32(txtEditStocks.Text);
+            //    decimal price = Convert.ToDecimal(txtEditPrice.Text);
+            //    string category = txtEditCategory.Text;
+
+            //    manager.editProduct(productID, productName, stocks, price, category); 
+
+
+            //    row.Cells["ProductName"].Value = productName;
+            //    row.Cells["Stocks"].Value = stocks;
+            //    row.Cells["Price"].Value = price;
+            //    row.Cells["Category"].Value = category;
+            //    MessageBox.Show("The information of this product has been updated.");
+
+            //}
+            //else 
+            //{
+            //    MessageBox.Show("Failed to update product.");
+            //}
+
+
 
             //int selectedIndex = lbProducts.SelectedIndex;
 
@@ -102,7 +150,21 @@ namespace MediaBazaarApp
 
         private void UC_EditProduct_Load(object sender, EventArgs e)
         {
+            List<Product> products = manager.GetAllProduct();
+            foreach (Product i in products)
+            {
+                lbEditProduct.Items.Add(i);
+            }
+        }
 
+        private void lbEditProduct_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            selectedProduct = SelectedProduct();
+            txtEditProductName.Text = selectedProduct.ProductName;
+            txtEditStocks.Text = selectedProduct.Stocks.ToString();
+            txtEditPrice.Text = selectedProduct.Price.ToString();
+            txtEditCategory.Text = selectedProduct.Category;
+            
         }
     }
 }

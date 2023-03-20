@@ -28,9 +28,9 @@ namespace LogicLayer.Management
              
         }
 
-        public bool editProduct(int productID, string productName, int stocks, Decimal price, string category)
+        public bool editProduct(Product product/*int productID, string productName, int stocks, Decimal price, string category*/)
         {
-            if( _warehouseManagerInterface.editProduct(productID, productName, stocks, price, category))
+            if( _warehouseManagerInterface.editProduct(product/*productID, productName, stocks, price, category*/))
             {
                 return false;
             }

@@ -29,6 +29,11 @@ namespace LogicLayer.Container
         public Decimal Price { get => price; set => price = value; }
         public string Category { get => category; set => category = value; }
 
+
+        public Product()
+        {
+        }
+
         public override string ToString()
         {
             return $"ID: {ProductID}, Name: {ProductName}, Stocks: {Stocks}, Price: {Price}, Category: {Category}";

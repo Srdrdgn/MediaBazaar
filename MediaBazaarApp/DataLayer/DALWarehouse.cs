@@ -45,7 +45,7 @@ namespace DataLayer
               
             
         }
-        public bool editProduct(int productID, string productName, int stocks, Decimal price, string category)
+        public bool editProduct(Product product/*int productID, string productName, int stocks, Decimal price, string category*/)
         {
             try
             {
@@ -55,11 +55,11 @@ namespace DataLayer
                     string sql = "UPDATE Product SET productName=@productName, stocks=@stocks, price=@price, category=@category WHERE productID=@productID";
                     SqlCommand cmd = new SqlCommand(sql, conn);
 
-                    cmd.Parameters.AddWithValue("@productID", productID);
-                    cmd.Parameters.AddWithValue("productName", productName);
-                    cmd.Parameters.AddWithValue("stocks", stocks);
-                    cmd.Parameters.AddWithValue("price", price);
-                    cmd.Parameters.AddWithValue("category", category);
+                    cmd.Parameters.AddWithValue("@productID", product.ProductID);
+                    cmd.Parameters.AddWithValue("productName", product.ProductName);
+                    cmd.Parameters.AddWithValue("stocks", product.Stocks);
+                    cmd.Parameters.AddWithValue("price", product.Price);
+                    cmd.Parameters.AddWithValue("category", product.Category);
                     cmd.ExecuteNonQuery();
                     return true;
                 }
