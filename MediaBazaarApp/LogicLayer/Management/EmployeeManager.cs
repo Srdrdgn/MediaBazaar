@@ -61,5 +61,11 @@ namespace LogicLayer.Management
         {
             employeeDAL.DeleteEmployee(employee);
         }
+
+        public void UpdatePassword(string email, string password, string passwordSalt)
+        {
+            employeeDAL.UpdatePassword(email, password, passwordSalt);
+        }
+
     }
 }

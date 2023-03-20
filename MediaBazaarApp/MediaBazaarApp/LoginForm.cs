@@ -12,6 +12,8 @@ using System.Windows.Forms;
 using DataLayer;
 using LogicLayer.Interface;
 using LogicLayer.Container;
+using System.Net.Mail;
+using System.Net;
 
 namespace MediaBazaarApp
 {
@@ -79,7 +81,7 @@ namespace MediaBazaarApp
                 return;
             }
 
-            bool isValid = passwordTools.VerifyPassword(tbPassword.Text, employee.employeePassword, Convert.FromHexString(employee.employeePasswordSalt));
+            bool isValid = PasswordTools.VerifyPassword(tbPassword.Text, employee.employeePassword, Convert.FromHexString(employee.employeePasswordSalt));
 
             if (isValid)
             {
@@ -102,6 +104,49 @@ namespace MediaBazaarApp
                 e.Handled = true;
                 e.SuppressKeyPress = true;
             }
+        }
+
+        private void linkForgotPassword_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            Random random = new Random();
+            string verifyCode = random.Next(1, 999999).ToString();
+
+            MailMessage message = new MailMessage();
+            message.From = new MailAddress("ist.mediabazaar2023@gmail.com");
+            message.To.Add(new MailAddress(tbEmail.Text));
+            message.Subject = "Welcome to MediaBazaar!";
+            message.IsBodyHtml = false;
+            message.Body = $"Your Verification code is \n {verifyCode}";
+
+            SmtpClient client = new SmtpClient()
+            {
+                Host = "smtp.gmail.com",
+                Port = 587,
+                EnableSsl = true,
+                DeliveryMethod = SmtpDeliveryMethod.Network,
+                UseDefaultCredentials = false,
+                Credentials = new NetworkCredential()
+                {
+                    UserName = "ist.mediabazaar2023@gmail.com",
+                    Password = "qamuuvoluxdmvbym"
+                }
+            };
+
+            try
+            {
+                client.Send(message);
+                MessageBox.Show("Please check your email for your verification code");
+                ForgotPasswordForm forgotPasswordForm = new ForgotPasswordForm(verifyCode, tbEmail.Text);
+                forgotPasswordForm.Show();
+                this.Hide();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+
+
+
         }
     }
 }

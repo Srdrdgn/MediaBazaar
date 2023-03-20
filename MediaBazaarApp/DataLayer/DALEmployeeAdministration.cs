@@ -1,5 +1,6 @@
 ﻿using Class_Library.Data_Access_Layer;
 using LogicLayer;
+using LogicLayer.Container;
 using LogicLayer.Interface;
 using LogicLayer.Management;
 using System;
@@ -190,5 +191,22 @@ namespace DataLayer
                 cmd.ExecuteNonQuery();
             }
         }
+
+        public void UpdatePassword(string email, string password, string salt)
+        {
+            using (SqlConnection conn = DataBaseConnection.CreateConnection())
+            {
+                string sql = "UPDATE Employee SET EmployeePassword=@EmployeePassword, employeePasswordSalt=@employeePasswordSalt WHERE email=@email";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+
+                cmd.Parameters.AddWithValue("email", email);
+                cmd.Parameters.AddWithValue("EmployeePassword", password);
+                cmd.Parameters.AddWithValue("employeePasswordSalt", salt);
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+
     }
 }
