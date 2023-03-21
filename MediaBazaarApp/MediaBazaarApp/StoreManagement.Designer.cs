@@ -127,6 +127,7 @@
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panelDesktop);
             this.Name = "StoreManagement";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "StoreManagement";
             this.Load += new System.EventHandler(this.StoreManagement_Load);
             this.panel1.ResumeLayout(false);

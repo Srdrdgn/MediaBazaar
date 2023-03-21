@@ -141,6 +141,7 @@
             Controls.Add(panel1);
             Margin = new Padding(2);
             Name = "ShiftScheduling";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             Text = "ShiftScheduling";
             panel1.ResumeLayout(false);
             panel2.ResumeLayout(false);
