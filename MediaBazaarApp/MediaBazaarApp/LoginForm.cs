@@ -21,7 +21,6 @@ namespace MediaBazaarApp
     {
         IEmployeeDAL _iEmployee = new DALEmployeeAdministration();
         EmployeeManager employeeManager;
-        PasswordTools passwordTools = new PasswordTools();
 
 
         public LoginForm()
@@ -78,6 +77,12 @@ namespace MediaBazaarApp
             if (employee.employeeEmail == null)
             {
                 MessageBox.Show($"No user with the email {tbEmail.Text} exists. \nPlease check your email address and try again.", " Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (employee.EmpDepartment == "Employee")
+            {
+                MessageBox.Show($"You are a normal employee.\nPlease refer to the company website to see your schedule.", " Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 

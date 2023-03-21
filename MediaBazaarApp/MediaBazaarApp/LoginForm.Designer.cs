@@ -183,11 +183,11 @@
             // 
             this.lblLoginText.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.lblLoginText.AutoSize = true;
-            this.lblLoginText.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.lblLoginText.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.lblLoginText.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(62)))), ((int)(((byte)(138)))));
             this.lblLoginText.Location = new System.Drawing.Point(40, 249);
             this.lblLoginText.Name = "lblLoginText";
-            this.lblLoginText.Size = new System.Drawing.Size(261, 29);
+            this.lblLoginText.Size = new System.Drawing.Size(267, 32);
             this.lblLoginText.TabIndex = 11;
             this.lblLoginText.Text = "Login to your account";
             // 
@@ -217,6 +217,7 @@
             // 
             // linkForgotPassword
             // 
+            this.linkForgotPassword.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.linkForgotPassword.AutoSize = true;
             this.linkForgotPassword.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.linkForgotPassword.Location = new System.Drawing.Point(38, 501);
@@ -247,6 +248,7 @@
             this.Controls.Add(this.pnTitle);
             this.Controls.Add(this.pbNotVisible);
             this.Controls.Add(this.pbVisible);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Name = "LoginForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Media Bazaar";
