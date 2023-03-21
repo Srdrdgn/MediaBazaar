@@ -37,8 +37,8 @@
             this.btnEditProduct = new System.Windows.Forms.Button();
             this.txtEditProductName = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.btnEditFilter = new System.Windows.Forms.Button();
-            this.txtEditSearch = new System.Windows.Forms.TextBox();
+            this.btnEditProductFilter = new System.Windows.Forms.Button();
+            this.txtEditProductSearch = new System.Windows.Forms.TextBox();
             this.panel12 = new System.Windows.Forms.Panel();
             this.label6 = new System.Windows.Forms.Label();
             this.lbEditProduct = new System.Windows.Forms.ListBox();
@@ -125,28 +125,28 @@
             this.label1.TabIndex = 11;
             this.label1.Text = "Name";
             // 
-            // btnEditFilter
+            // btnEditProductFilter
             // 
-            this.btnEditFilter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(130)))), ((int)(((byte)(130)))));
-            this.btnEditFilter.FlatAppearance.BorderSize = 0;
-            this.btnEditFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnEditFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.999999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.btnEditFilter.ForeColor = System.Drawing.Color.White;
-            this.btnEditFilter.Location = new System.Drawing.Point(1162, 60);
-            this.btnEditFilter.Margin = new System.Windows.Forms.Padding(4);
-            this.btnEditFilter.Name = "btnEditFilter";
-            this.btnEditFilter.Size = new System.Drawing.Size(197, 55);
-            this.btnEditFilter.TabIndex = 181;
-            this.btnEditFilter.Text = "Filter";
-            this.btnEditFilter.UseVisualStyleBackColor = false;
+            this.btnEditProductFilter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(130)))), ((int)(((byte)(130)))));
+            this.btnEditProductFilter.FlatAppearance.BorderSize = 0;
+            this.btnEditProductFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEditProductFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.999999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.btnEditProductFilter.ForeColor = System.Drawing.Color.White;
+            this.btnEditProductFilter.Location = new System.Drawing.Point(1162, 60);
+            this.btnEditProductFilter.Margin = new System.Windows.Forms.Padding(4);
+            this.btnEditProductFilter.Name = "btnEditProductFilter";
+            this.btnEditProductFilter.Size = new System.Drawing.Size(197, 55);
+            this.btnEditProductFilter.TabIndex = 181;
+            this.btnEditProductFilter.Text = "Filter";
+            this.btnEditProductFilter.UseVisualStyleBackColor = false;
             // 
-            // txtEditSearch
+            // txtEditProductSearch
             // 
-            this.txtEditSearch.Location = new System.Drawing.Point(733, 64);
-            this.txtEditSearch.Margin = new System.Windows.Forms.Padding(6);
-            this.txtEditSearch.Name = "txtEditSearch";
-            this.txtEditSearch.Size = new System.Drawing.Size(387, 39);
-            this.txtEditSearch.TabIndex = 180;
+            this.txtEditProductSearch.Location = new System.Drawing.Point(733, 64);
+            this.txtEditProductSearch.Margin = new System.Windows.Forms.Padding(6);
+            this.txtEditProductSearch.Name = "txtEditProductSearch";
+            this.txtEditProductSearch.Size = new System.Drawing.Size(387, 39);
+            this.txtEditProductSearch.TabIndex = 180;
             // 
             // panel12
             // 
@@ -185,8 +185,8 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.Controls.Add(this.lbEditProduct);
-            this.Controls.Add(this.btnEditFilter);
-            this.Controls.Add(this.txtEditSearch);
+            this.Controls.Add(this.btnEditProductFilter);
+            this.Controls.Add(this.txtEditProductSearch);
             this.Controls.Add(this.panel12);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.txtEditCategory);
@@ -217,8 +217,8 @@
         private Button btnEditProduct;
         private TextBox txtEditProductName;
         private Label label1;
-        private Button btnEditFilter;
-        private TextBox txtEditSearch;
+        private Button btnEditProductFilter;
+        private TextBox txtEditProductSearch;
         private Panel panel12;
         private Label label6;
         private ListBox lbEditProduct;
