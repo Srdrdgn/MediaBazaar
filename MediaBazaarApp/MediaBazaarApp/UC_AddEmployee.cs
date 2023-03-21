@@ -1,4 +1,4 @@
-﻿using LogicLayer;
+using LogicLayer;
 using LogicLayer.Management;
 using System;
 using System.Collections.Generic;
@@ -100,7 +100,25 @@ namespace MediaBazaarApp
             tbxWorkload.Text = "";
             cbxDepartment.Text = "";
         }
-        
+
+        private void pbNotVisible_Click(object sender, EventArgs e)
+        {
+            if (tbxPassword.PasswordChar == '*')
+            {
+                pbVisible.BringToFront();
+                tbxPassword.PasswordChar = '\0';
+            }
+        }
+
+        private void pbVisible_Click(object sender, EventArgs e)
+        {
+            if (tbxPassword.PasswordChar == '\0')
+            {
+                pbNotVisible.BringToFront();
+                tbxPassword.PasswordChar = '*';
+            }
+        }
+
         private void btnAddEmployee_Click(object sender, EventArgs e)
         {
             try
