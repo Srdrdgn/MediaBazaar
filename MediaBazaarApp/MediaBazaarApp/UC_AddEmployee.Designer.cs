@@ -123,13 +123,9 @@
             this.cbxDepartment.FormattingEnabled = true;
             this.cbxDepartment.Items.AddRange(new object[] {
             "Employee",
-            "",
             "Store Manager",
-            "",
             "WareHouse Manager",
-            "",
             "Human Resources",
-            "",
             "Admin"});
             this.cbxDepartment.Location = new System.Drawing.Point(1047, 320);
             this.cbxDepartment.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
