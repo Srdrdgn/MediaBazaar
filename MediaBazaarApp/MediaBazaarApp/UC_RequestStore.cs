@@ -25,17 +25,40 @@ namespace MediaBazaarApp
             InitializeComponent();
             manager = new ManagementWarehouse(_iWarehouse);
             //listBox2.Items.Add(manager.GetAllProduct);
+            lbxProducts.Items.Add("Iphone 14");
+            lbxProducts.Items.Add("Hardware Disc");
+            lbxProducts.Items.Add("Laptop");
             
 
         }
 
-        private void UC_RequestStore_Load(object sender, EventArgs e)
-        {
-            List<Product> products = manager.GetAllProduct();
+        //private void UC_RequestStore_Load(object sender, EventArgs e)
+        //{
+           /* List<Product> products = manager.GetAllProduct();
             foreach (Product p in products)
             {
                 lbxProducts.Items.Add(p);
             }
+        }*/
+
+        private void btnAddtoLB_Click(object sender, EventArgs e)
+        {
+            string product = (string)lbxProducts.SelectedItem;
+            int quantity = int.Parse(tbQuantity.Text);
+            
+            lbxCart.Items.Add(product + ", " + quantity);
+            tbQuantity.Clear();
+        }
+
+        private void btnClearLb_Click(object sender, EventArgs e)
+        {
+            lbxCart.Items.Clear();
+        }
+
+        private void btnRequest_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Request succesfully sent to your warehouse!");
+            lbxCart.Items.Clear();
         }
     }
 }

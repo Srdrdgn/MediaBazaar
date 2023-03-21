@@ -31,7 +31,32 @@ namespace MediaBazaarApp
 
         private void button1_Click(object sender, EventArgs e)
         {
-            
+            if (lbRequestsWarehouse.SelectedIndex != -1)
+            {
+                // Remove the selected item from the listbox
+                lbRequestsWarehouse.Items.RemoveAt(lbRequestsWarehouse.SelectedIndex);
+            }
+        }
+
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            lbRequestsWarehouse.Items.Add("Iphone 14, 10");
+            lbRequestsWarehouse.Items.Add("Hardware Disc, 25");
+            lbRequestsWarehouse.Items.Add("Laptop, 5");
+        }
+
+        private void btnSent_Click(object sender, EventArgs e)
+        {
+
+            if (lbRequestsWarehouse.SelectedIndex != -1)
+            {
+                lbRequestsWarehouse.Items[lbRequestsWarehouse.SelectedIndex] += ", has been successfully sent!";
+            }
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            lbRequestsWarehouse.Items.Clear();
         }
     }
 }
