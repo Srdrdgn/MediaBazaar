@@ -95,11 +95,11 @@
             // 
             this.lblLoginText.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.lblLoginText.AutoSize = true;
-            this.lblLoginText.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.lblLoginText.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.lblLoginText.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(62)))), ((int)(((byte)(138)))));
             this.lblLoginText.Location = new System.Drawing.Point(38, 250);
             this.lblLoginText.Name = "lblLoginText";
-            this.lblLoginText.Size = new System.Drawing.Size(280, 29);
+            this.lblLoginText.Size = new System.Drawing.Size(275, 32);
             this.lblLoginText.TabIndex = 12;
             this.lblLoginText.Text = "Change your password";
             // 
@@ -305,6 +305,7 @@
             this.Controls.Add(this.lblLoginText);
             this.Controls.Add(this.pbUserIcon);
             this.Controls.Add(this.pnTitle);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Name = "ForgotPasswordForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Media Bazaar";
