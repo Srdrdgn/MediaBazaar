@@ -91,6 +91,7 @@ namespace MediaBazaarApp
                     employeeEditSelected.City = tbxUpdateEmpCity.Text;
                     employeeEditSelected.Country = tbxUpdateEmpCountry.Text;
                     employeeEditSelected.EmployeeIBAN = tbxUpdateEmpIban.Text;
+
                     if (EmailValidation.IsValidEmail(tbxUpdateEmpMail.Text) == true)
                     {
                         employeeEditSelected.employeeEmail = tbxUpdateEmpMail.Text;
@@ -204,6 +205,7 @@ namespace MediaBazaarApp
             tbxUpdateEmerCont.Text = employeeEditSelected.emergencyCont.ToString();
             cbxEditEmpDepartment.Text = employeeEditSelected.EmpDepartment;
             tbxEditEmpWorkLoad.Text = employeeEditSelected.WorkLoad.ToString();
+            cbisManager.Checked = employeeEditSelected.isManager;
         }
     }
 }
