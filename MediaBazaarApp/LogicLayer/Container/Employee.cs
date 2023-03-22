@@ -9,7 +9,7 @@ namespace LogicLayer
 {
     public class Employee
     {
-       
+
         private int id;
         private string nameS;
         private string email;
@@ -81,7 +81,7 @@ namespace LogicLayer
         }
         public override string ToString()
         {
-            return $"{employeeId}, {name}, {email}, {EmpDepartment}, {AddressAssembler.constructAddress(Address, City, State, Country, Zipcode)}, {employeeEmail}, Salary: {Salary}, {EmployeeStatus} WorkLoad in hours: {WorkLoad}";
+                return $"Id: {employeeId}, Name: {name}, Mail: {employeeEmail}, Department: {EmpDepartment}, WorkLoad in hours: {WorkLoad}";
         }
 
 
@@ -101,7 +101,7 @@ namespace LogicLayer
                     setType = EnumTypeOfUser.STOREMANAGER;
                     break;
                 case "WAREHOUSEMANAGER":
-                    setType= EnumTypeOfUser.WAREHOUSEMANAGER;
+                    setType = EnumTypeOfUser.WAREHOUSEMANAGER;
                     break;
                 case "ADMIN":
                     setType = EnumTypeOfUser.ADMIN;

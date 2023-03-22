@@ -59,6 +59,48 @@ namespace DataLayer
             }
         }
 
+        public List<Employee> GetAllEmployeesNoManager()
+        {
+            List<Employee> employees = new List<Employee>();
+            using (SqlConnection conn = DataBaseConnection.CreateConnection())
+            {
+                string sql = "SELECT * FROM Employee Where isManager = 0 ORDER BY id";
+
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                conn.Open();
+
+                Employee employee = new();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    employee = new Employee();
+                    employee.employeeId = dr.GetInt32("id");
+                    employee.name = dr.GetString("employeeName");
+                    employee.employeeEmail = dr.GetString("email");
+                    employee.Phone = dr.GetInt64("phone");
+                    employee.Salary = dr.GetInt32("salary");
+                    employee.BSN = dr.GetInt64("BSN");
+                    employee.employeePassword = dr.GetString("EmployeePassword");
+                    employee.employeePasswordSalt = dr.GetString("employeePasswordSalt");
+                    employee.EmployeeStatus = dr.IsDBNull("employeeStatus") ? "Hired" : dr.GetString("employeeStatus");
+                    employee.EmployeeIBAN = dr.IsDBNull("BankAccount") ? null : dr.GetString("BankAccount");
+                    employee.HireDate = dr.IsDBNull("HiredDate") ? null : dr.GetDateTime("HiredDate");
+                    employee.emergencyCont = dr.IsDBNull("emergencyContact") ? 00000000 : dr.GetInt64("emergencyContact");
+                    employee.Address = dr.IsDBNull("Adress") ? null : dr.GetString("Adress");
+                    employee.City = dr.IsDBNull("City") ? null : dr.GetString("City");
+                    employee.State = dr.IsDBNull("State") ? null : dr.GetString("State");
+                    employee.Country = dr.IsDBNull("Country") ? null : dr.GetString("Country");
+                    employee.Zipcode = dr.IsDBNull("Zipcode") ? null : dr.GetString("Zipcode");
+                    employee.EmpDepartment = dr.IsDBNull("Department") ? null : dr.GetString("Department");
+                    employee.WorkLoad = dr.IsDBNull("WorkLoad") ? 0 : dr.GetInt32("WorkLoad");
+                    employee.isManager = dr.GetBoolean("isManager");
+                    employees.Add(employee);
+                }
+                return employees;
+            }
+        }
+
         public Employee GetEmployeeByEmail(string email)
         {
             Employee employee = new Employee();

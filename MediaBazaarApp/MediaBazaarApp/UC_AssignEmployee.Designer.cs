@@ -85,7 +85,7 @@
             lBListOfEmployees.ItemHeight = 20;
             lBListOfEmployees.Location = new Point(7, 49);
             lBListOfEmployees.Name = "lBListOfEmployees";
-            lBListOfEmployees.Size = new Size(613, 164);
+            lBListOfEmployees.Size = new Size(825, 164);
             lBListOfEmployees.TabIndex = 10;
             // 
             // label1
@@ -99,7 +99,7 @@
             // 
             // dTAssignSchedule
             // 
-            dTAssignSchedule.Location = new Point(399, 331);
+            dTAssignSchedule.Location = new Point(614, 294);
             dTAssignSchedule.Name = "dTAssignSchedule";
             dTAssignSchedule.Size = new Size(218, 27);
             dTAssignSchedule.TabIndex = 17;
@@ -107,7 +107,7 @@
             // cKCalendar
             // 
             cKCalendar.AutoSize = true;
-            cKCalendar.Location = new Point(160, 266);
+            cKCalendar.Location = new Point(241, 263);
             cKCalendar.Name = "cKCalendar";
             cKCalendar.Size = new Size(168, 44);
             cKCalendar.TabIndex = 18;
@@ -117,7 +117,7 @@
             // 
             // monthCalendar
             // 
-            monthCalendar.Location = new Point(355, 219);
+            monthCalendar.Location = new Point(573, 225);
             monthCalendar.MaxSelectionCount = 31;
             monthCalendar.Name = "monthCalendar";
             monthCalendar.TabIndex = 20;
@@ -139,7 +139,7 @@
             Controls.Add(label1);
             Margin = new Padding(2);
             Name = "UC_AssignEmployee";
-            Size = new Size(620, 432);
+            Size = new Size(835, 432);
             ResumeLayout(false);
             PerformLayout();
         }

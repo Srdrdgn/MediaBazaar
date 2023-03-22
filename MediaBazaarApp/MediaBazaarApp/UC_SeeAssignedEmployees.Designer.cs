@@ -74,7 +74,7 @@
             // 
             // dtFilterCalendar
             // 
-            dtFilterCalendar.Location = new Point(367, 59);
+            dtFilterCalendar.Location = new Point(367, 80);
             dtFilterCalendar.Name = "dtFilterCalendar";
             dtFilterCalendar.Size = new Size(250, 27);
             dtFilterCalendar.TabIndex = 12;
@@ -91,7 +91,7 @@
             Controls.Add(lBAssignedEmployees);
             Controls.Add(label1);
             Name = "UC_SeeAssignedEmployees";
-            Size = new Size(619, 432);
+            Size = new Size(620, 432);
             ResumeLayout(false);
         }
 

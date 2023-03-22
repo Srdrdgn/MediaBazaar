@@ -17,7 +17,7 @@ namespace MediaBazaarApp
 {
     public partial class UC_AssignEmployee : UserControl
     {
-        IEmployeeDAL _iEmployee  = new DALEmployeeAdministration();
+        IEmployeeDAL _iEmployee = new DALEmployeeAdministration();
         IShiftAssigning _iShiftAssigning = new DALShiftAssigning();
         private Employee employee = new Employee();
 
@@ -25,7 +25,7 @@ namespace MediaBazaarApp
         {
             InitializeComponent();
             EmployeeManager employeeManager = new EmployeeManager(_iEmployee);
-            lBListOfEmployees.DataSource = employeeManager.GetAllEmployees();
+            lBListOfEmployees.DataSource = employeeManager.GetAllEmployeesNoManager();
             lBListOfEmployees.DisplayMember = ToString();
             lBListOfEmployees.ClearSelected();
         }
