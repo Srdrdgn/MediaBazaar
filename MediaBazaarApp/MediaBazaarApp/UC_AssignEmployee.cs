@@ -19,6 +19,7 @@ namespace MediaBazaarApp
     {
         IEmployeeDAL _iEmployee  = new DALEmployeeAdministration();
         IShiftAssigning _iShiftAssigning = new DALShiftAssigning();
+        private Employee employee = new Employee();
 
         public UC_AssignEmployee()
         {

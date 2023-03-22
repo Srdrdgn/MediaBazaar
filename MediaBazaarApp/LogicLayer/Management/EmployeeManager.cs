@@ -31,9 +31,9 @@ namespace LogicLayer.Management
             return employeeDAL.GetEmployeeByEmail(email);
         }
 
-        public void CreateEmployee(string email, string password, string passwordSalt, string empName, string type, long phone, int salary, long bsn, long emerCont, string iban, string adress, string country, string state, string city, string zipcode, DateTime? HireDate, string status, string department, int workLoad)
+        public void CreateEmployee(string email, string password, string passwordSalt, string empName, long phone, int salary, long bsn, long emerCont, string iban, string adress, string country, string state, string city, string zipcode, DateTime? HireDate, string status, string department, int workLoad, bool isManager)
         {
-            employeeDAL.CreateEmployee(email, password, passwordSalt, empName, type, phone, salary, bsn, emerCont, iban, adress, country, state, city, zipcode, HireDate, status, department, workLoad);
+            employeeDAL.CreateEmployee(email, password, passwordSalt, empName, phone, salary, bsn, emerCont, iban, adress, country, state, city, zipcode, HireDate, status, department, workLoad, isManager);
         }
         public void UpdateEmployee(Employee employee)
         {

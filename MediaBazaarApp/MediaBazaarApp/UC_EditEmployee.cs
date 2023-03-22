@@ -112,6 +112,7 @@ namespace MediaBazaarApp
                     employeeEditSelected.Phone = Convert.ToInt64(tbxUpdatePhone.Text);
                     employeeEditSelected.EmpDepartment = cbxEditEmpDepartment.Text;
                     employeeEditSelected.WorkLoad = Convert.ToInt32(tbxEditEmpWorkLoad.Text);
+                    employeeEditSelected.isManager = cbisManager.Checked;
 
                     employeeManager.UpdateEmployee(employeeEditSelected);
                     ClearEmpFields();

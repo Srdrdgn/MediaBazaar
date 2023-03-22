@@ -56,7 +56,7 @@ namespace LogicLayer
         public string EmpDepartment { get; set; }
         [DisplayName("Maximum allowed work hours per week")]
         public int WorkLoad { get; set; }
-
+        public bool isManager { get; set; }
         public Employee(int _id, string _name, string _email)
         {
             id = _id;

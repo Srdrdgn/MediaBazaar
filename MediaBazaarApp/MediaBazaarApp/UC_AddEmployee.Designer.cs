@@ -77,13 +77,15 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.pbNotVisible = new System.Windows.Forms.PictureBox();
             this.pbVisible = new System.Windows.Forms.PictureBox();
+            this.label2 = new System.Windows.Forms.Label();
+            this.cbisManager = new System.Windows.Forms.CheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.pbNotVisible)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbVisible)).BeginInit();
             this.SuspendLayout();
             // 
             // tbxWorkload
             // 
-            this.tbxWorkload.Location = new System.Drawing.Point(916, 285);
+            this.tbxWorkload.Location = new System.Drawing.Point(916, 325);
             this.tbxWorkload.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.tbxWorkload.Name = "tbxWorkload";
             this.tbxWorkload.Size = new System.Drawing.Size(137, 23);
@@ -94,7 +96,7 @@
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.label5.ForeColor = System.Drawing.Color.Black;
-            this.label5.Location = new System.Drawing.Point(660, 285);
+            this.label5.Location = new System.Drawing.Point(660, 325);
             this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(204, 22);
@@ -104,7 +106,7 @@
             // panel27
             // 
             this.panel27.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(130)))), ((int)(((byte)(130)))));
-            this.panel27.Location = new System.Drawing.Point(916, 318);
+            this.panel27.Location = new System.Drawing.Point(916, 358);
             this.panel27.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.panel27.Name = "panel27";
             this.panel27.Size = new System.Drawing.Size(137, 3);
@@ -115,7 +117,7 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.Location = new System.Drawing.Point(660, 244);
+            this.label3.Location = new System.Drawing.Point(660, 284);
             this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(119, 22);
@@ -126,12 +128,11 @@
             // 
             this.cbxDepartment.FormattingEnabled = true;
             this.cbxDepartment.Items.AddRange(new object[] {
-            "Employee",
-            "Store Manager",
-            "WareHouse Manager",
+            "Store",
+            "Warehouse",
             "Human Resources",
             "Admin"});
-            this.cbxDepartment.Location = new System.Drawing.Point(916, 240);
+            this.cbxDepartment.Location = new System.Drawing.Point(916, 280);
             this.cbxDepartment.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.cbxDepartment.Name = "cbxDepartment";
             this.cbxDepartment.Size = new System.Drawing.Size(151, 23);
@@ -506,7 +507,7 @@
             this.btnAddEmployee.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddEmployee.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.999999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.btnAddEmployee.ForeColor = System.Drawing.Color.White;
-            this.btnAddEmployee.Location = new System.Drawing.Point(675, 360);
+            this.btnAddEmployee.Location = new System.Drawing.Point(675, 400);
             this.btnAddEmployee.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.btnAddEmployee.Name = "btnAddEmployee";
             this.btnAddEmployee.Size = new System.Drawing.Size(121, 35);
@@ -526,7 +527,7 @@
             // 
             // tbxPassword
             // 
-            this.tbxPassword.Location = new System.Drawing.Point(916, 329);
+            this.tbxPassword.Location = new System.Drawing.Point(916, 369);
             this.tbxPassword.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.tbxPassword.Name = "tbxPassword";
             this.tbxPassword.PasswordChar = '*';
@@ -538,7 +539,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(660, 329);
+            this.label1.Location = new System.Drawing.Point(660, 369);
             this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(103, 22);
@@ -548,7 +549,7 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(130)))), ((int)(((byte)(130)))));
-            this.panel1.Location = new System.Drawing.Point(916, 362);
+            this.panel1.Location = new System.Drawing.Point(916, 402);
             this.panel1.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(137, 3);
@@ -557,7 +558,7 @@
             // pbNotVisible
             // 
             this.pbNotVisible.Image = global::MediaBazaarApp.Properties.Resources.eye_close;
-            this.pbNotVisible.Location = new System.Drawing.Point(1063, 328);
+            this.pbNotVisible.Location = new System.Drawing.Point(1063, 368);
             this.pbNotVisible.Name = "pbNotVisible";
             this.pbNotVisible.Size = new System.Drawing.Size(29, 29);
             this.pbNotVisible.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -568,7 +569,7 @@
             // pbVisible
             // 
             this.pbVisible.Image = global::MediaBazaarApp.Properties.Resources.eye_open;
-            this.pbVisible.Location = new System.Drawing.Point(1063, 328);
+            this.pbVisible.Location = new System.Drawing.Point(1063, 368);
             this.pbVisible.Name = "pbVisible";
             this.pbVisible.Size = new System.Drawing.Size(29, 29);
             this.pbVisible.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -576,11 +577,35 @@
             this.pbVisible.TabStop = false;
             this.pbVisible.Click += new System.EventHandler(this.pbVisible_Click);
             // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.label2.ForeColor = System.Drawing.Color.Black;
+            this.label2.Location = new System.Drawing.Point(660, 249);
+            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(114, 22);
+            this.label2.TabIndex = 249;
+            this.label2.Text = "is Manager:";
+            // 
+            // cbisManager
+            // 
+            this.cbisManager.AutoSize = true;
+            this.cbisManager.Location = new System.Drawing.Point(916, 252);
+            this.cbisManager.Name = "cbisManager";
+            this.cbisManager.Size = new System.Drawing.Size(43, 19);
+            this.cbisManager.TabIndex = 256;
+            this.cbisManager.Text = "yes";
+            this.cbisManager.UseVisualStyleBackColor = true;
+            // 
             // UC_AddEmployee
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
+            this.Controls.Add(this.cbisManager);
+            this.Controls.Add(this.label2);
             this.Controls.Add(this.pbNotVisible);
             this.Controls.Add(this.pbVisible);
             this.Controls.Add(this.tbxPassword);
@@ -631,7 +656,7 @@
             this.Controls.Add(this.btnAddEmployee);
             this.Controls.Add(this.panel6);
             this.Name = "UC_AddEmployee";
-            this.Size = new System.Drawing.Size(1154, 434);
+            this.Size = new System.Drawing.Size(1154, 467);
             ((System.ComponentModel.ISupportInitialize)(this.pbNotVisible)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbVisible)).EndInit();
             this.ResumeLayout(false);
@@ -690,5 +715,7 @@
         private Panel panel1;
         private PictureBox pbNotVisible;
         private PictureBox pbVisible;
+        private Label label2;
+        private CheckBox cbisManager;
     }
 }

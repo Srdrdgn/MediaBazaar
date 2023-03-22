@@ -14,12 +14,12 @@ namespace DataLayer
 {
     public class DALShiftAssigning : IShiftAssigning
     {
-        private string connectionString = "Server=mssqlstud.fhict.local;Database=dbi500105_mediabazar;User Id=dbi500105_mediabazar;Password=OurChosenPassword;" ;
+        //private string connectionString = "Server=mssqlstud.fhict.local;Database=dbi500105_mediabazar;User Id=dbi500105_mediabazar;Password=OurChosenPassword;" ;
 
 
         public void AddToShift(Schedule schedule)
         {
-            using (SqlConnection conn = new SqlConnection(this.connectionString))
+            using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
                 string sql = "insert into schedule (employeeid, date, morning, afternoon, evening) values (@employeeid, @date, @morning, @afternoon, @evening);";
                 SqlCommand cmd = new SqlCommand(sql, conn);
@@ -36,7 +36,7 @@ namespace DataLayer
 
         public void EditShift(Schedule schedule)
         {
-            using (SqlConnection conn = new SqlConnection(this.connectionString))
+            using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
                 string sql = "update schedule set employeeid=@employeeid, date=@date, morning=@morning, afternoon=@afternoon, evening=@evening where id=@id;";
                 SqlCommand cmd = new SqlCommand(sql, conn);
@@ -54,7 +54,7 @@ namespace DataLayer
 
         public void DeleteShift(Schedule schedule)
         {
-            using (SqlConnection conn = new SqlConnection(this.connectionString))
+            using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
                 string sql = "DELETE FROM schedule WHERE id=@id;";
                 SqlCommand cmd = new SqlCommand(sql, conn);
@@ -68,13 +68,13 @@ namespace DataLayer
         public List<Schedule> AssignedEmployees()
         {
             List<Schedule> listSchedule = new List<Schedule>();
-            using (SqlConnection sqlConn = new(connectionString))
+            using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
                 string sql = "select s.id, s.employeeid, e.employeeName, CONVERT(VARCHAR(10), s.date, 101) as DateOnly, s.morning, s.afternoon, s.evening from Schedule as s inner join Employee as e on s.employeeid = e.id order by s.id ASC";
 
-                SqlCommand cmd = new SqlCommand(sql, sqlConn);
+                SqlCommand cmd = new SqlCommand(sql, conn);
 
-                sqlConn.Open();
+                conn.Open();
 
                 SqlDataReader sqlDataReader = cmd.ExecuteReader();
                 while (sqlDataReader.Read())

@@ -31,29 +31,29 @@ namespace MediaBazaarApp
             InitializeComponent();
             employeeManager = new EmployeeManager(employeeDAL);
         }
-        public string employeeType()
-        {
-            if (cbxDepartment.Text != "Human Resources")
-            {
-                return "Employee";
-            }
-            else if(cbxDepartment.Text != "Employee")
-            {
-                return "Store Manager";
-            }
-            else if (cbxDepartment.Text != "Store Manager")
-            {
-                return "WareHouse Manager";
-            }
-            else if (cbxDepartment.Text != "WareHouse Manager")
-            {
-                return "Human Resources";
-            }
-            else
-            {
-                return "Admin";
-            }
-        }
+        //public string employeeType()
+        //{
+        //    if (cbxDepartment.Text != "Human Resources")
+        //    {
+        //        return "Employee";
+        //    }
+        //    else if(cbxDepartment.Text != "Employee")
+        //    {
+        //        return "Store Manager";
+        //    }
+        //    else if (cbxDepartment.Text != "Store Manager")
+        //    {
+        //        return "WareHouse Manager";
+        //    }
+        //    else if (cbxDepartment.Text != "WareHouse Manager")
+        //    {
+        //        return "Human Resources";
+        //    }
+        //    else
+        //    {
+        //        return "Admin";
+        //    }
+        //}
         //private void SendMail()
         //{
         //    try
@@ -168,11 +168,11 @@ namespace MediaBazaarApp
                     var hash = PasswordTools.HashPasword(tbxPassword.Text, out var salt);
 
                     employeeManager.CreateEmployee(tbxEmpMail.Text, hash, Convert.ToHexString(salt), tbxEmpName.Text,
-                        employeeType(), Convert.ToInt64(tbxEmpPhone.Text),
-                        Convert.ToInt32(tbxEmpSalary.Text), Convert.ToInt64(tbxEmpBSN.Text),
+                        Convert.ToInt64(tbxEmpPhone.Text),Convert.ToInt32(tbxEmpSalary.Text), Convert.ToInt64(tbxEmpBSN.Text),
                         Convert.ToInt64(tbxEmpEmerCont.Text), tbxEmpIban.Text, tbxEmpAdress.Text, tbxEmpCountry.Text,
                         tbxEmpState.Text, tbxEmpCity.Text, tbxEmpZip.Text, dtpEmpHiredate.Value, "Hired", cbxDepartment.Text,
-                        Convert.ToInt32(tbxWorkload.Text));
+                        Convert.ToInt32(tbxWorkload.Text),
+                        cbisManager.Checked);
                     //SendMail();
                     ClearEmpFields();
                 }

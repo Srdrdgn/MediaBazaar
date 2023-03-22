@@ -42,7 +42,6 @@ namespace DataLayer
                     employee.employeePassword = dr.GetString("EmployeePassword");
                     employee.employeePasswordSalt = dr.GetString("employeePasswordSalt");
                     employee.EmployeeStatus = dr.IsDBNull("employeeStatus") ? "Hired" : dr.GetString("employeeStatus");
-                    employee.EnumUserType = employee.SetType(dr.GetString("UserType"));
                     employee.EmployeeIBAN = dr.IsDBNull("BankAccount") ? null : dr.GetString("BankAccount");
                     employee.HireDate = dr.IsDBNull("HiredDate") ? null : dr.GetDateTime("HiredDate");
                     employee.emergencyCont = dr.IsDBNull("emergencyContact") ? 00000000 : dr.GetInt64("emergencyContact");
@@ -53,6 +52,7 @@ namespace DataLayer
                     employee.Zipcode = dr.IsDBNull("Zipcode") ? null : dr.GetString("Zipcode");
                     employee.EmpDepartment = dr.IsDBNull("Department") ? null : dr.GetString("Department");
                     employee.WorkLoad = dr.IsDBNull("WorkLoad") ? 0 : dr.GetInt32("WorkLoad");
+                    employee.isManager = dr.GetBoolean("isManager");
                     employees.Add(employee);
                 }
                 return employees;
@@ -85,7 +85,6 @@ namespace DataLayer
                     employee.employeePassword = dr.GetString("EmployeePassword");
                     employee.employeePasswordSalt = dr.GetString("employeePasswordSalt");
                     employee.EmployeeStatus = dr.IsDBNull("employeeStatus") ? "Hired" : dr.GetString("employeeStatus");
-                    employee.EnumUserType = employee.SetType(dr.GetString("UserType"));
                     employee.EmployeeIBAN = dr.IsDBNull("BankAccount") ? null : dr.GetString("BankAccount");
                     employee.HireDate = dr.IsDBNull("HiredDate") ? null : dr.GetDateTime("HiredDate");
                     employee.emergencyCont = dr.IsDBNull("emergencyContact") ? 00000000 : dr.GetInt64("emergencyContact");
@@ -101,12 +100,12 @@ namespace DataLayer
             }
         }
 
-        public void CreateEmployee(string email, string password, string passwordSalt, string empName, string type, long phone, int salary, long bsn, long emerCont, string iban, string adress, string country, string state, string city, string zipcode, DateTime? HireDate, string status, string department, int workLoad)
+        public void CreateEmployee(string email, string password, string passwordSalt, string empName, long phone, int salary, long bsn, long emerCont, string iban, string adress, string country, string state, string city, string zipcode, DateTime? HireDate, string status, string department, int workLoad, bool isManager)
         {
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
-                string sql = @"INSERT INTO Employee(employeeName, email, phone, salary, BSN, EmployeePassword, employeePasswordSalt, employeeStatus, UserType, BankAccount, HiredDate, emergencyContact, Adress,  City, State,  Country, Zipcode, Department, WorkLoad)
-                               VALUES(@employeeName, @email, @phone, @salary, @BSN, @EmployeePassword, @employeePasswordSalt, @employeeStatus, @UserType, @BankAccount, @HiredDate, @emergencyContact, @Adress, @City,  @State, @Country, @Zipcode, @Department, @WorkLoad);";
+                string sql = @"INSERT INTO Employee(employeeName, email, phone, salary, BSN, EmployeePassword, employeePasswordSalt, employeeStatus, BankAccount, HiredDate, emergencyContact, Adress,  City, State,  Country, Zipcode, Department, WorkLoad, isManager)
+                               VALUES(@employeeName, @email, @phone, @salary, @BSN, @EmployeePassword, @employeePasswordSalt, @employeeStatus, @BankAccount, @HiredDate, @emergencyContact, @Adress, @City,  @State, @Country, @Zipcode, @Department, @WorkLoad, @isManager);";
 
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("employeeName", empName);
@@ -117,7 +116,6 @@ namespace DataLayer
                 cmd.Parameters.AddWithValue("EmployeePassword", password);
                 cmd.Parameters.AddWithValue("employeePasswordSalt", passwordSalt);
                 cmd.Parameters.AddWithValue("employeeStatus", status);
-                cmd.Parameters.AddWithValue("UserType", enumManager.userType(type).ToString());
                 cmd.Parameters.AddWithValue("BankAccount", iban);
                 cmd.Parameters.AddWithValue("HiredDate", HireDate);
                 cmd.Parameters.AddWithValue("emergencyContact", emerCont);
@@ -128,6 +126,7 @@ namespace DataLayer
                 cmd.Parameters.AddWithValue("Zipcode", zipcode);
                 cmd.Parameters.AddWithValue("Department", department);
                 cmd.Parameters.AddWithValue("WorkLoad", workLoad);
+                cmd.Parameters.AddWithValue("isManager", isManager);
 
                 conn.Open();
                 cmd.ExecuteNonQuery();
@@ -138,7 +137,7 @@ namespace DataLayer
         {
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
-                string sql = "UPDATE Employee SET employeeName=@employeeName, email=@email, phone=@phone, salary=@salary, BSN=@BSN, BankAccount=@BankAccount, HiredDate=@HiredDate, emergencyContact=@emergencyContact, Adress=@Adress, City=@City, State=@State, Country=@Country, Zipcode=@Zipcode, Department=@Department, WorkLoad=@WorkLoad WHERE id=@id";
+                string sql = "UPDATE Employee SET employeeName=@employeeName, email=@email, phone=@phone, salary=@salary, BSN=@BSN, BankAccount=@BankAccount, HiredDate=@HiredDate, emergencyContact=@emergencyContact, Adress=@Adress, City=@City, State=@State, Country=@Country, Zipcode=@Zipcode, Department=@Department, WorkLoad=@WorkLoad, isManager=@isManager WHERE id=@id";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("id", employee.employeeId);
@@ -157,6 +156,7 @@ namespace DataLayer
                 cmd.Parameters.AddWithValue("Zipcode", employee.Zipcode);
                 cmd.Parameters.AddWithValue("Department", employee.EmpDepartment);
                 cmd.Parameters.AddWithValue("WorkLoad", employee.WorkLoad);
+                cmd.Parameters.AddWithValue("isManager", employee.isManager);
 
                 conn.Open();
                 cmd.ExecuteNonQuery();
@@ -207,6 +207,31 @@ namespace DataLayer
                 cmd.ExecuteNonQuery();
             }
         }
+        //public List<Employee> GetEmployeesByDepartment()
+        //{
+        //    List<Employee> employees = new List<Employee>();
+        //    using (SqlConnection conn = DataBaseConnection.CreateConnection())
+        //    {
+        //        string sql = "SELECT id, employeeName, email, Departments, WorkLoad FROM Employee ORDER BY id";
 
+        //        SqlCommand cmd = new SqlCommand(sql, conn);
+        //        conn.Open();
+
+        //        Employee employee = new();
+        //        SqlDataReader dr = cmd.ExecuteReader();
+
+        //        while (dr.Read())
+        //        {
+        //            employee = new Employee();
+        //            employee.employeeId = dr.GetInt32("id");
+        //            employee.name = dr.GetString("employeeName");
+        //            employee.employeeEmail = dr.GetString("email");
+        //            employee.EmpDepartment = dr.IsDBNull("Department") ? null : dr.GetString("Department");
+        //            employee.WorkLoad = dr.IsDBNull("WorkLoad") ? 0 : dr.GetInt32("WorkLoad");
+        //            employees.Add(employee);
+        //        }
+        //        return employees;
+        //    }
+        //}
     }
 }
