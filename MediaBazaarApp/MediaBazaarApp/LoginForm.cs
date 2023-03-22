@@ -80,9 +80,9 @@ namespace MediaBazaarApp
                 return;
             }
 
-            if (employee.EmpDepartment == "Employee")
+            if (employee.isManager == false)
             {
-                MessageBox.Show($"You are a normal employee.\nPlease refer to the company website to see your schedule.", " Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"You are not a manager.\nPlease refer to the company website to see your schedule.", " Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 

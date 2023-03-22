@@ -25,13 +25,13 @@ namespace MediaBazaarApp
                     btnStoreAdmin.Hide();
                     btnWarehouseAdmin.Hide();
                     break;
-                case "Store Manager":
+                case "Store":
                     btnEmployeeAdmin.Hide();
                     btnShiftScheduling.Hide();
                     btnStoreAdmin.Location = new Point(315, 129);
                     btnWarehouseAdmin.Hide();
                     break;
-                case "Warehouse Manager":
+                case "Warehouse":
                     btnEmployeeAdmin.Hide();
                     btnShiftScheduling.Hide();
                     btnStoreAdmin.Location = new Point(315, 129);

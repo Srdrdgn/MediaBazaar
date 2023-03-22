@@ -1,4 +1,5 @@
 ﻿using DataLayer;
+using LogicLayer;
 using LogicLayer.Container;
 using LogicLayer.Interface;
 using LogicLayer.Management;
@@ -42,11 +43,13 @@ namespace MediaBazaarApp
         {
             if (tbVerificationCode.Text == "" || tbPassword.Text == "" || tbConfirmPassword.Text == "")
             {
-                return;
+                MessageBox.Show($"Please fill in all fields.", " Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;                
             }
 
             if (tbPassword.Text != tbConfirmPassword.Text)
             {
+                MessageBox.Show($"The password and confirmation password do not match.\nPlease make sure that both passwords match", " Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 

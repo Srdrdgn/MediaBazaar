@@ -137,6 +137,7 @@ namespace DataLayer
                     employee.Zipcode = dr.IsDBNull("Zipcode") ? null : dr.GetString("Zipcode");
                     employee.EmpDepartment = dr.IsDBNull("Department") ? null : dr.GetString("Department");
                     employee.WorkLoad = dr.IsDBNull("WorkLoad") ? 0 : dr.GetInt32("WorkLoad");
+                    employee.isManager = dr.GetBoolean("isManager");
                 }
                 return employee;
             }
