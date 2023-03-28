@@ -9,15 +9,15 @@ namespace LogicLayer.Container
     public class ProductDisplay
     {
         private string productName;
-        private int stocks;
+        private int stock;
 
         public string ProductName { get => productName; set => productName = value; }
-        public int Stocks { get => stocks; set => stocks = value; }
+        public int Stock { get => stock; set => stock = value; }
 
-        public ProductDisplay(string productName, int stocks)
+        public ProductDisplay(string productName, int stock)
         {
             this.ProductName = productName;
-            this.Stocks = stocks;
+            this.Stock = stock;
         }
     }
 }

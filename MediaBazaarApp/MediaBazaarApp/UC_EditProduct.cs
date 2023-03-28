@@ -66,7 +66,7 @@ namespace MediaBazaarApp
                     
                 {
                     selectedProduct.ProductName = txtEditProductName.Text;
-                    selectedProduct.Stocks = Convert.ToInt32(txtEditStocks.Text);
+                    selectedProduct.Stock = Convert.ToInt32(txtEditStocks.Text);
                     selectedProduct.Price = Convert.ToInt32(txtEditPrice.Text);
                     selectedProduct.Category = txtEditCategory.Text;
 
@@ -91,11 +91,11 @@ namespace MediaBazaarApp
 
             //    int productID = Convert.ToInt32(row.Cells["productId"].Value); 
             //    string productName = txtEditProductName.Text;
-            //    int stocks = Convert.ToInt32(txtEditStocks.Text);
+            //    int stock = Convert.ToInt32(txtEditStocks.Text);
             //    decimal price = Convert.ToDecimal(txtEditPrice.Text);
             //    string category = txtEditCategory.Text;
 
-            //    manager.editProduct(productID, productName, stocks, price, category); 
+            //    manager.editProduct(productID, productName, stock, price, category); 
 
 
             //    row.Cells["ProductName"].Value = productName;
@@ -161,10 +161,29 @@ namespace MediaBazaarApp
         {
             selectedProduct = SelectedProduct();
             txtEditProductName.Text = selectedProduct.ProductName;
-            txtEditStocks.Text = selectedProduct.Stocks.ToString();
+            txtEditStocks.Text = selectedProduct.Stock.ToString();
             txtEditPrice.Text = selectedProduct.Price.ToString();
             txtEditCategory.Text = selectedProduct.Category;
             
+        }
+
+        private void btnEditProductFilter_Click(object sender, EventArgs e)
+        {
+            lbEditProduct.Items.Clear();
+
+            List<Product> products = manager.GetAllProduct();
+            string filter;
+
+            foreach (Product p in products)
+            {
+                filter = "";
+                filter = $"{p}";
+
+                if (filter.Contains(txtEditProductSearch.Text, StringComparison.OrdinalIgnoreCase))
+                {
+                    lbEditProduct.Items.Add(p);
+                }
+            }
         }
     }
 }

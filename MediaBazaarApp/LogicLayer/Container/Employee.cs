@@ -81,7 +81,7 @@ namespace LogicLayer
         }
         public override string ToString()
         {
-                return $"Id: {employeeId}, Name: {name}, Mail: {employeeEmail}, Department: {EmpDepartment}, WorkLoad in hours: {WorkLoad}";
+                return $"Id: {employeeId}, Name: {name}, Mail: {employeeEmail}, Department: {EmpDepartment}, Status: {EmployeeStatus}, WorkLoad in hours: {WorkLoad}";
         }
 
 

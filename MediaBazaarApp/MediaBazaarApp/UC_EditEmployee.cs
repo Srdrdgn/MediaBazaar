@@ -207,5 +207,24 @@ namespace MediaBazaarApp
             tbxEditEmpWorkLoad.Text = employeeEditSelected.WorkLoad.ToString();
             cbisManager.Checked = employeeEditSelected.isManager;
         }
+
+        private void btnEditFilter_Click(object sender, EventArgs e)
+        {
+            lbxEmployeeList.Items.Clear();
+
+            List<Employee> employees = employeeManager.GetAllEmployees();
+            string filter;
+
+            foreach (Employee em in employees)
+            {
+                filter = "";
+                filter = $"{em}";
+
+                if (filter.Contains(tbxEditSearch.Text, StringComparison.OrdinalIgnoreCase))
+                {
+                    lbxEmployeeList.Items.Add(em);
+                }
+            }
+        }
     }
 }

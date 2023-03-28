@@ -9,7 +9,7 @@ namespace LogicLayer.Interface
 {
     public interface IWarehouse
     {
-        public bool createProduct( string productName, int stocks, Decimal price, string category);
+        public bool createProduct( string productName, int stock, Decimal price, string category);
 
         public bool editProduct(Product product/*int productID, string productName, int stocks, Decimal price, string category*/);
 
@@ -21,7 +21,7 @@ namespace LogicLayer.Interface
 
         public List<ProductDisplay> displayDeliveryProduct();
 
-        public bool delivery(string productName, int stocks);
+        public bool delivery(string productName, int stock);
 
     }
 }

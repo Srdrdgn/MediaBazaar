@@ -43,17 +43,19 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label1.Location = new System.Drawing.Point(139, 122);
+            this.label1.Location = new System.Drawing.Point(86, 76);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(114, 39);
+            this.label1.Size = new System.Drawing.Size(75, 26);
             this.label1.TabIndex = 0;
             this.label1.Text = "Name";
             // 
             // txtProductName
             // 
-            this.txtProductName.Location = new System.Drawing.Point(328, 125);
+            this.txtProductName.Location = new System.Drawing.Point(202, 78);
+            this.txtProductName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtProductName.Name = "txtProductName";
-            this.txtProductName.Size = new System.Drawing.Size(311, 39);
+            this.txtProductName.Size = new System.Drawing.Size(193, 27);
             this.txtProductName.TabIndex = 1;
             // 
             // btnSubmitProduct
@@ -61,9 +63,10 @@
             this.btnSubmitProduct.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(130)))), ((int)(((byte)(130)))));
             this.btnSubmitProduct.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.btnSubmitProduct.ForeColor = System.Drawing.Color.White;
-            this.btnSubmitProduct.Location = new System.Drawing.Point(439, 576);
+            this.btnSubmitProduct.Location = new System.Drawing.Point(270, 360);
+            this.btnSubmitProduct.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnSubmitProduct.Name = "btnSubmitProduct";
-            this.btnSubmitProduct.Size = new System.Drawing.Size(629, 72);
+            this.btnSubmitProduct.Size = new System.Drawing.Size(387, 45);
             this.btnSubmitProduct.TabIndex = 2;
             this.btnSubmitProduct.Text = "Submit";
             this.btnSubmitProduct.UseVisualStyleBackColor = false;
@@ -73,26 +76,29 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label2.Location = new System.Drawing.Point(770, 119);
+            this.label2.Location = new System.Drawing.Point(474, 74);
+            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(129, 39);
+            this.label2.Size = new System.Drawing.Size(72, 26);
             this.label2.TabIndex = 3;
-            this.label2.Text = "Stocks";
+            this.label2.Text = "Stock";
             // 
             // txtPrice
             // 
-            this.txtPrice.Location = new System.Drawing.Point(328, 400);
+            this.txtPrice.Location = new System.Drawing.Point(202, 250);
+            this.txtPrice.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtPrice.Name = "txtPrice";
-            this.txtPrice.Size = new System.Drawing.Size(311, 39);
+            this.txtPrice.Size = new System.Drawing.Size(193, 27);
             this.txtPrice.TabIndex = 6;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label3.Location = new System.Drawing.Point(139, 394);
+            this.label3.Location = new System.Drawing.Point(86, 246);
+            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(102, 39);
+            this.label3.Size = new System.Drawing.Size(67, 26);
             this.label3.TabIndex = 5;
             this.label3.Text = "Price";
             // 
@@ -100,29 +106,32 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label4.Location = new System.Drawing.Point(770, 397);
+            this.label4.Location = new System.Drawing.Point(474, 248);
+            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(166, 39);
+            this.label4.Size = new System.Drawing.Size(108, 26);
             this.label4.TabIndex = 7;
             this.label4.Text = "Category";
             // 
             // txtStocks
             // 
-            this.txtStocks.Location = new System.Drawing.Point(984, 122);
+            this.txtStocks.Location = new System.Drawing.Point(606, 76);
+            this.txtStocks.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtStocks.Name = "txtStocks";
-            this.txtStocks.Size = new System.Drawing.Size(311, 39);
+            this.txtStocks.Size = new System.Drawing.Size(193, 27);
             this.txtStocks.TabIndex = 9;
             // 
             // txtCategory
             // 
-            this.txtCategory.Location = new System.Drawing.Point(984, 400);
+            this.txtCategory.Location = new System.Drawing.Point(606, 250);
+            this.txtCategory.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtCategory.Name = "txtCategory";
-            this.txtCategory.Size = new System.Drawing.Size(311, 39);
+            this.txtCategory.Size = new System.Drawing.Size(193, 27);
             this.txtCategory.TabIndex = 10;
             // 
             // UC_AddProduct
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(13F, 32F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.Controls.Add(this.txtCategory);
@@ -134,8 +143,9 @@
             this.Controls.Add(this.btnSubmitProduct);
             this.Controls.Add(this.txtProductName);
             this.Controls.Add(this.label1);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "UC_AddProduct";
-            this.Size = new System.Drawing.Size(1484, 763);
+            this.Size = new System.Drawing.Size(913, 477);
             this.Load += new System.EventHandler(this.UC_AddProduct_Load);
             this.ResumeLayout(false);
             this.PerformLayout();

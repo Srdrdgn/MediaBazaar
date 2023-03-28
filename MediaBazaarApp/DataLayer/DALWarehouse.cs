@@ -14,10 +14,10 @@ namespace DataLayer
 {
     public class DALWarehouse : IWarehouse
     {
-        private string connectionString = "Server=mssqlstud.fhict.local;Database=dbi500105_mediabazar;User Id=dbi500105_mediabazar;Password=OurChosenPassword;";
+        
 
 
-        public bool createProduct(string productName, int stocks, Decimal price, string category)
+        public bool createProduct(string productName, int stock, Decimal price, string category)
         {
             try
             {
@@ -26,7 +26,7 @@ namespace DataLayer
                     string sql = "INSERT INTO Product(productName,stocks, price, category) VALUES (@productName, @stocks, @price, @category)";
                     SqlCommand cmd = new SqlCommand(sql, conn);
                     cmd.Parameters.AddWithValue("productName", productName);
-                    cmd.Parameters.AddWithValue("stocks", stocks);
+                    cmd.Parameters.AddWithValue("stocks", stock);
                     cmd.Parameters.AddWithValue("price", price);
                     cmd.Parameters.AddWithValue("category", category);
                     conn.Open();
@@ -57,7 +57,7 @@ namespace DataLayer
 
                     cmd.Parameters.AddWithValue("@productID", product.ProductID);
                     cmd.Parameters.AddWithValue("productName", product.ProductName);
-                    cmd.Parameters.AddWithValue("stocks", product.Stocks);
+                    cmd.Parameters.AddWithValue("stocks", product.Stock);
                     cmd.Parameters.AddWithValue("price", product.Price);
                     cmd.Parameters.AddWithValue("category", product.Category);
                     cmd.ExecuteNonQuery();
@@ -85,7 +85,7 @@ namespace DataLayer
                     SqlDataReader rd = cmd.ExecuteReader();
                     if (rd.Read())
                     {
-                        Product product = new Product(productID: rd.GetInt32("productID"), productName: rd.GetString("productName"), stocks: rd.GetInt32("stocks"), price: rd.GetDecimal("price"), category: rd.GetString("category"));
+                        Product product = new Product(productID: rd.GetInt32("productID"), productName: rd.GetString("productName"), stock: rd.GetInt32("stocks"), price: rd.GetDecimal("price"), category: rd.GetString("category"));
                         return product;
                     }
                     return null;
@@ -136,7 +136,7 @@ namespace DataLayer
                     
                     while (dr.Read())
                     {
-                        Product product = new Product(productID: dr.GetInt32("productID"), productName: dr.GetString("productName"), stocks: dr.GetInt32("stocks"), price: dr.GetDecimal("price"), category: dr.GetString("category"));
+                        Product product = new Product(productID: dr.GetInt32("productID"), productName: dr.GetString("productName"), stock: dr.GetInt32("stocks"), price: dr.GetDecimal("price"), category: dr.GetString("category"));
                         products.Add(product);
                     }
                     return products;
@@ -166,7 +166,7 @@ namespace DataLayer
 
                     while (dr.Read())
                     {
-                        ProductDisplay product = new ProductDisplay(productName: dr.GetString("productName"), stocks: dr.GetInt32("stocks"));
+                        ProductDisplay product = new ProductDisplay(productName: dr.GetString("productName"), stock: dr.GetInt32("stocks"));
                         products.Add(product);
                     }
                     return products;
