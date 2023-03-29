@@ -51,7 +51,7 @@
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Margin = new System.Windows.Forms.Padding(2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(138, 356);
+            this.panel1.Size = new System.Drawing.Size(138, 811);
             this.panel1.TabIndex = 0;
             // 
             // btnESbackToForm
@@ -63,7 +63,7 @@
             this.btnESbackToForm.Location = new System.Drawing.Point(9, 328);
             this.btnESbackToForm.Margin = new System.Windows.Forms.Padding(2);
             this.btnESbackToForm.Name = "btnESbackToForm";
-            this.btnESbackToForm.Size = new System.Drawing.Size(79, 20);
+            this.btnESbackToForm.Size = new System.Drawing.Size(79, 26);
             this.btnESbackToForm.TabIndex = 2;
             this.btnESbackToForm.Text = "Back";
             this.btnESbackToForm.UseVisualStyleBackColor = true;
@@ -125,7 +125,7 @@
             this.panel2.Location = new System.Drawing.Point(138, 0);
             this.panel2.Margin = new System.Windows.Forms.Padding(2);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(543, 32);
+            this.panel2.Size = new System.Drawing.Size(1146, 32);
             this.panel2.TabIndex = 1;
             // 
             // label1
@@ -146,14 +146,15 @@
             this.panelDesktopES.Location = new System.Drawing.Point(138, 32);
             this.panelDesktopES.Margin = new System.Windows.Forms.Padding(2);
             this.panelDesktopES.Name = "panelDesktopES";
-            this.panelDesktopES.Size = new System.Drawing.Size(543, 324);
+            this.panelDesktopES.Size = new System.Drawing.Size(1146, 779);
             this.panelDesktopES.TabIndex = 2;
             // 
             // Employee_Administration
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(681, 356);
+            this.AutoSize = true;
+            this.ClientSize = new System.Drawing.Size(1284, 811);
             this.Controls.Add(this.panelDesktopES);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
