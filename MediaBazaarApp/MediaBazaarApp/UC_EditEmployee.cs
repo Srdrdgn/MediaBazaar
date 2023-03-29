@@ -135,17 +135,25 @@ namespace MediaBazaarApp
             try
             {
                 employeeEditSelected = SelectEmployeeEdit();
-                if (employeeEditSelected.EmployeeStatus != "Active")
+                if (employeeEditSelected == null)
                 {
-                    employeeEditSelected.EmployeeStatus = "Active";
-                    employeeManager.UpdateEmpStatus(employeeEditSelected);
+
+                    MessageBox.Show("Please select an employee from the list");
+
                 }
                 else
                 {
-                    employeeEditSelected.EmployeeStatus = "Inactive";
-                    employeeManager.UpdateEmpStatus(employeeEditSelected);
+                    if (employeeEditSelected.EmployeeStatus != "Active")
+                    {
+                        employeeEditSelected.EmployeeStatus = "Active";
+                        employeeManager.UpdateEmpStatus(employeeEditSelected);
+                    }
+                    else
+                    {
+                        employeeEditSelected.EmployeeStatus = "Inactive";
+                        employeeManager.UpdateEmpStatus(employeeEditSelected);
+                    }
                 }
-
                 RefreshEmpList();
             }
             catch (Exception error)
@@ -158,9 +166,17 @@ namespace MediaBazaarApp
         {
             try
             {
-                employeeEditSelected = SelectEmployeeEdit();
-                employeeEditSelected.EmployeeStatus = "Fired";
-                employeeManager.UpdateEmpStatus(employeeEditSelected);
+                if (employeeEditSelected == null)
+                {
+
+                }
+                else
+                {
+                    employeeEditSelected = SelectEmployeeEdit();
+                    employeeEditSelected.EmployeeStatus = "Fired";
+                    employeeManager.UpdateEmpStatus(employeeEditSelected);
+                }
+               
                 RefreshEmpList();
             }
             catch (Exception error)
