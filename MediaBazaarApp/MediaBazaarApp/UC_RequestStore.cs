@@ -20,10 +20,14 @@ namespace MediaBazaarApp
 
         IWarehouse _iWarehouse = new DALWarehouse();
         ManagementWarehouse manager;
+        IStore _iStore = new StoreDAL();
+        ManagementStore store;
+
         public UC_RequestStore()
         {
             InitializeComponent();
             manager = new ManagementWarehouse(_iWarehouse);
+            store = new ManagementStore(_iStore);
             //listBox2.Items.Add(manager.GetAllProduct);
             lbxProducts.Items.Add("Iphone 14");
             lbxProducts.Items.Add("Hardware Disc");
@@ -57,6 +61,12 @@ namespace MediaBazaarApp
 
         private void btnRequest_Click(object sender, EventArgs e)
         {
+            string productName = lbxProducts.SelectedItem.ToString();
+            int stock = Convert.ToInt32(tbQuantity.Text);
+
+            store.SendRequest(productName, stock);
+
+
             MessageBox.Show("Request succesfully sent to your warehouse!");
             lbxCart.Items.Clear();
         }

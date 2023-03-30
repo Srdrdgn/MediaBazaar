@@ -1,4 +1,5 @@
 ﻿using DataLayer;
+using LogicLayer.Container;
 using LogicLayer.Interface;
 using LogicLayer.Management;
 using System;
@@ -18,15 +19,22 @@ namespace MediaBazaarApp
 
         IWarehouse _iWarehouse = new DALWarehouse();
         ManagementWarehouse manager;
+        IStore _iStore = new StoreDAL();
+        ManagementStore store;
         public UC_RequestWarehouse()
         {
             InitializeComponent();
             manager = new ManagementWarehouse(_iWarehouse);
+            store = new ManagementStore(_iStore);
         }
 
         private void UC_RequestWarehouse_Load(object sender, EventArgs e)
         {
-
+            List<Store> list = store.GetAllRequests();
+            foreach (Store i in list)
+            {
+                lbRequestsWarehouse.Items.Add(i);
+            }
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -40,9 +48,9 @@ namespace MediaBazaarApp
 
         private void btnRefresh_Click(object sender, EventArgs e)
         {
-            lbRequestsWarehouse.Items.Add("Iphone 14, 10");
-            lbRequestsWarehouse.Items.Add("Hardware Disc, 25");
-            lbRequestsWarehouse.Items.Add("Laptop, 5");
+            //lbRequestsWarehouse.Items.Add("Iphone 14, 10");
+            //lbRequestsWarehouse.Items.Add("Hardware Disc, 25");
+            //lbRequestsWarehouse.Items.Add("Laptop, 5");
         }
 
         private void btnSent_Click(object sender, EventArgs e)
@@ -57,6 +65,11 @@ namespace MediaBazaarApp
         private void btnClear_Click(object sender, EventArgs e)
         {
             lbRequestsWarehouse.Items.Clear();
+        }
+
+        private void lbRequestsWarehouse_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            
         }
     }
 }

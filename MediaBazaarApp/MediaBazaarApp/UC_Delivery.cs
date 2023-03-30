@@ -80,7 +80,7 @@ namespace MediaBazaarApp
                 manager.delivery(productName, stocks);
 
                 
-                row.Cells["Stocks"].Value = stocks;
+                row.Cells["Stock"].Value = stocks;
                 
                 MessageBox.Show("The product has been sent to the store.");
 
