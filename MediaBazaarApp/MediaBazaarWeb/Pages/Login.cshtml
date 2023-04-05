@@ -1,0 +1,28 @@
+﻿@page
+@model MediaBazaarWeb.Pages.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container min-vh-75 d-flex justify-content-center align-items-center">
+   <div class="card" style="width:20rem ">
+      <h3 class="card-header text-center">Login</h3>
+      <div class="card-body">
+         <h5 class="card-title mb-4">Please fill in your details below</h5>
+         <form method="post">
+            <div class="form-group">
+               <label asp-for="Email">Email address</label>
+               <input asp-for="Email" class="form-control" placeholder="Email address">
+               <span class="text-danger" asp-validation-for="Email"></span>
+            </div>
+            <div class="form-group">
+               <label asp-for="Password">Password</label>
+               <input asp-for="Password" type="password" class="form-control" placeholder="Password">
+               <span class="text-danger" asp-validation-for="Password"></span>
+            </div>
+            <button type="submit" style="width:100%" class="btn btn-lg btn-primary btn-block mt-4">Submit</button>
+         </form>
+      </div>
+   </div>
+</div>
+
