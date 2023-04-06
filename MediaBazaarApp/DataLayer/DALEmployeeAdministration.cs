@@ -17,6 +17,7 @@ namespace DataLayer
     public class DALEmployeeAdministration : IEmployeeDAL
     {
         EnumManager enumManager = new EnumManager();
+
         public List<Employee> GetAllEmployees()
         {
             List<Employee> employees = new List<Employee>();
