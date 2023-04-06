@@ -51,5 +51,11 @@ namespace MediaBazaarApp
             UC_SeeAssignedEmployees uc = new UC_SeeAssignedEmployees();
             addUserControl(uc);
         }
+
+        private void btnSickPeople_Click(object sender, EventArgs e)
+        {
+            UC_SickPeople uc = new();
+            addUserControl(uc);
+        }
     }
 }

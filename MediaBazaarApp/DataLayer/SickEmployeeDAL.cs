@@ -37,7 +37,7 @@ namespace DataLayer
             List<Employee> employees = new List<Employee>();
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
-                string sql = "SELECT e.* FROM SickEmployee as s inner join Employee as e on s.EmployeeID = e.id order BY e.id";
+                string sql = "SELECT e.*, s.DateSick FROM SickEmployee as s inner join Employee as e on s.EmployeeID = e.id order BY e.id";
 
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 conn.Open();
@@ -68,6 +68,7 @@ namespace DataLayer
                     employee.EmpDepartment = dr.IsDBNull("Department") ? null : dr.GetString("Department");
                     employee.WorkLoad = dr.IsDBNull("WorkLoad") ? 0 : dr.GetInt32("WorkLoad");
                     employee.isManager = dr.GetBoolean("isManager");
+                    employee.DateTime = Convert.ToString(dr.GetDateTime("DateSick"));
                     employees.Add(employee);
                 }
                 return employees;

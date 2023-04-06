@@ -57,6 +57,8 @@ namespace LogicLayer
         [DisplayName("Maximum allowed work hours per week")]
         public int WorkLoad { get; set; }
         public bool isManager { get; set; }
+      
+        public string DateTime { get; set; }
         public Employee(int _id, string _name, string _email)
         {
             id = _id;
@@ -81,7 +83,14 @@ namespace LogicLayer
         }
         public override string ToString()
         {
+            if (DateTime == null)
+            {
                 return $"Id: {employeeId}, Name: {name}, Mail: {employeeEmail}, Department: {EmpDepartment}, Status: {EmployeeStatus}, WorkLoad in hours: {WorkLoad}";
+            }
+            else
+            {
+                return $"Id: {employeeId}, Name: {name}, Mail: {employeeEmail}, Department: {EmpDepartment}, Status: {EmployeeStatus}, WorkLoad in hours: {WorkLoad}, Submit Sick: {DateTime}";
+            }
         }
 
 

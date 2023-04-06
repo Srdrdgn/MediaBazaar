@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            btnSickPeople = new Button();
             btnSSbackToForm = new Button();
             btnAssignedEmployees = new Button();
             btnAssign = new Button();
@@ -42,6 +43,7 @@
             // panel1
             // 
             panel1.BackColor = SystemColors.Highlight;
+            panel1.Controls.Add(btnSickPeople);
             panel1.Controls.Add(btnSSbackToForm);
             panel1.Controls.Add(btnAssignedEmployees);
             panel1.Controls.Add(btnAssign);
@@ -51,6 +53,22 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(158, 474);
             panel1.TabIndex = 0;
+            // 
+            // btnSickPeople
+            // 
+            btnSickPeople.Cursor = Cursors.Hand;
+            btnSickPeople.FlatAppearance.BorderSize = 0;
+            btnSickPeople.FlatStyle = FlatStyle.Flat;
+            btnSickPeople.Font = new Font("Franklin Gothic Demi", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            btnSickPeople.ForeColor = Color.White;
+            btnSickPeople.Location = new Point(0, 214);
+            btnSickPeople.Margin = new Padding(2);
+            btnSickPeople.Name = "btnSickPeople";
+            btnSickPeople.Size = new Size(153, 76);
+            btnSickPeople.TabIndex = 9;
+            btnSickPeople.Text = "Sick People";
+            btnSickPeople.UseVisualStyleBackColor = true;
+            btnSickPeople.Click += btnSickPeople_Click;
             // 
             // btnSSbackToForm
             // 
@@ -74,7 +92,7 @@
             btnAssignedEmployees.FlatStyle = FlatStyle.Flat;
             btnAssignedEmployees.Font = new Font("Franklin Gothic Demi", 13F, FontStyle.Regular, GraphicsUnit.Point);
             btnAssignedEmployees.ForeColor = Color.White;
-            btnAssignedEmployees.Location = new Point(2, 134);
+            btnAssignedEmployees.Location = new Point(3, 125);
             btnAssignedEmployees.Margin = new Padding(2);
             btnAssignedEmployees.Name = "btnAssignedEmployees";
             btnAssignedEmployees.Size = new Size(153, 76);
@@ -141,7 +159,7 @@
             Controls.Add(panel1);
             Margin = new Padding(2);
             Name = "ShiftScheduling";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "ShiftScheduling";
             panel1.ResumeLayout(false);
             panel2.ResumeLayout(false);
@@ -158,5 +176,6 @@
         private Button btnAssign;
         private Button btnSSbackToForm;
         private Panel panelDesktopSS;
+        private Button btnSickPeople;
     }
 }
