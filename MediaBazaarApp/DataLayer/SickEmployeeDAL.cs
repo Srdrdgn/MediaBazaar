@@ -21,11 +21,11 @@ namespace DataLayer
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
                 string sql = @"INSERT INTO SickEmployee(EmployeeID, DateSick)
-                               VALUES(@EmployeeID, DateSick);";
+                               VALUES(@EmployeeID, @DateSick);";
 
                 SqlCommand cmd = new SqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("EmployeeID", employee.employeeId);
-                cmd.Parameters.AddWithValue("DateSick", dateTime);
+                cmd.Parameters.AddWithValue("@EmployeeID", employee.Id);
+                cmd.Parameters.AddWithValue("@DateSick", dateTime);
 
                 conn.Open();
                 cmd.ExecuteNonQuery();
