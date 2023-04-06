@@ -39,11 +39,20 @@ namespace MediaBazaarApp
 
         private void button1_Click(object sender, EventArgs e)
         {
+            //if (lbRequestsWarehouse.SelectedIndex != -1)
+            //{
+            //    // Remove the selected item from the listbox
+            //    lbRequestsWarehouse.Items.RemoveAt(lbRequestsWarehouse.SelectedIndex);
+            //}
             if (lbRequestsWarehouse.SelectedIndex != -1)
             {
-                // Remove the selected item from the listbox
-                lbRequestsWarehouse.Items.RemoveAt(lbRequestsWarehouse.SelectedIndex);
+                Store selectedRequest = (Store)lbRequestsWarehouse.SelectedItem;
+                int productId = selectedRequest.ProductID;
+
+                store.RemoveRequest(productId);
+                lbRequestsWarehouse.Items.Remove(selectedRequest);
             }
+
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)

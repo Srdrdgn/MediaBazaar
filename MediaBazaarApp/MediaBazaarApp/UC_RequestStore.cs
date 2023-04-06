@@ -22,6 +22,8 @@ namespace MediaBazaarApp
         ManagementWarehouse manager;
         IStore _iStore = new StoreDAL();
         ManagementStore store;
+        Dictionary<string, int> cartItems = new Dictionary<string, int>();
+
 
         public UC_RequestStore()
         {
@@ -29,6 +31,7 @@ namespace MediaBazaarApp
             manager = new ManagementWarehouse(_iWarehouse);
             store = new ManagementStore(_iStore);
             //listBox2.Items.Add(manager.GetAllProduct);
+            lbxCart.SelectionMode = SelectionMode.MultiSimple;
             lbxProducts.Items.Add("Iphone 14");
             lbxProducts.Items.Add("Hardware Disc");
             lbxProducts.Items.Add("Laptop");
@@ -36,21 +39,45 @@ namespace MediaBazaarApp
 
         }
 
+        private void UpdateCartListBox()
+        {
+            lbxCart.Items.Clear();
+            foreach (KeyValuePair<string, int> item in cartItems)
+            {
+                lbxCart.Items.Add(item.Key + ", " + item.Value);
+            }
+        }
+
         //private void UC_RequestStore_Load(object sender, EventArgs e)
         //{
-           /* List<Product> products = manager.GetAllProduct();
-            foreach (Product p in products)
-            {
-                lbxProducts.Items.Add(p);
-            }
-        }*/
+        /* List<Product> products = manager.GetAllProduct();
+         foreach (Product p in products)
+         {
+             lbxProducts.Items.Add(p);
+         }
+     }*/
 
         private void btnAddtoLB_Click(object sender, EventArgs e)
         {
+            //string product = (string)lbxProducts.SelectedItem;
+            //int quantity = int.Parse(tbQuantity.Text);
+
+            //lbxCart.Items.Add(product + ", " + quantity);
+            //tbQuantity.Clear();
+
             string product = (string)lbxProducts.SelectedItem;
             int quantity = int.Parse(tbQuantity.Text);
-            
-            lbxCart.Items.Add(product + ", " + quantity);
+
+            if (cartItems.ContainsKey(product))
+            {
+                cartItems[product] += quantity;
+            }
+            else
+            {
+                cartItems.Add(product, quantity);
+            }
+
+            UpdateCartListBox();
             tbQuantity.Clear();
         }
 
@@ -61,14 +88,29 @@ namespace MediaBazaarApp
 
         private void btnRequest_Click(object sender, EventArgs e)
         {
-            string productName = lbxProducts.SelectedItem.ToString();
-            int stock = Convert.ToInt32(tbQuantity.Text);
+            //string productName = lbxProducts.SelectedItem.ToString();
+            //int stock = Convert.ToInt32(tbQuantity.Text);
 
-            store.SendRequest(productName, stock);
+            //store.SendRequest(productName, stock);
 
 
-            MessageBox.Show("Request succesfully sent to your warehouse!");
-            lbxCart.Items.Clear();
+
+            //MessageBox.Show("Request succesfully sent to the warehouse!");
+            //lbxCart.Items.Clear();
+            foreach (KeyValuePair<string, int> item in cartItems)
+            {
+                store.SendRequest(item.Key, item.Value);
+            }
+
+            MessageBox.Show("Request succesfully sent to the warehouse!");
+            cartItems.Clear();
+            UpdateCartListBox();
+
+        }
+
+        private void UC_RequestStore_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

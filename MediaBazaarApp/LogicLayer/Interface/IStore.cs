@@ -12,5 +12,7 @@ namespace LogicLayer.Interface
         public bool SendRequest(string productName, int stock);
 
         public List<Store> GetAllRequests();
+
+        public bool RemoveRequest(int productID);
     }
 }

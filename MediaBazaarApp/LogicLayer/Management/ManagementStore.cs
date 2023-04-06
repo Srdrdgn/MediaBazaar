@@ -30,5 +30,13 @@ namespace LogicLayer.Management
         {
             return _storeManagementInterface.GetAllRequests();
         }
+        public bool RemoveRequest(int productID)
+        {
+            if(_storeManagementInterface.RemoveRequest(productID))
+            {
+                return false;
+            }
+            return true;
+        }
     }
 }
