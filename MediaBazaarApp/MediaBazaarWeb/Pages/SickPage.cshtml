@@ -1,8 +1,25 @@
 ﻿@page
+@using System.Globalization;
 @model MediaBazaarWeb.Pages.SickPageModel
 @{
 }
 <form method="post">
-<h1>Sick Page</h1>
-<input type="submit" value="Submit Sickness"></input>
+    <h1>Sick Page</h1>
+    @foreach (var item in Model.AssignedEmployees)
+    {
+        if (item.Employee.Id == Convert.ToInt32(User.FindFirst("id").Value))
+        {
+            DateTime date = DateTime.ParseExact(item.Date, "MM/dd/yyyy", CultureInfo.InvariantCulture);
+            @if (DateTime.Compare(date, DateTime.Now.Date) == 0)
+            {
+                Model.checkforshifttoday++;
+                <input type="hidden" name="scheduleValue" value=@item.Id />
+                <input type="submit" value="Submit Sickness"></input>
+            }
+        }
+    }
+    @if (Model.checkforshifttoday <= 0)
+    {
+    <text>You do not have a shift for today.</text>
+    }
 </form>
