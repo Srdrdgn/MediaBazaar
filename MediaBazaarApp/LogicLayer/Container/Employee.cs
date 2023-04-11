@@ -59,6 +59,9 @@ namespace LogicLayer
         public bool isManager { get; set; }
       
         public string DateTime { get; set; }
+
+        public DateTime DateOnly { get; set; }
+
         public Employee(int _id, string _name, string _email)
         {
             id = _id;

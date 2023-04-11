@@ -69,9 +69,45 @@ namespace DataLayer
                     employee.WorkLoad = dr.IsDBNull("WorkLoad") ? 0 : dr.GetInt32("WorkLoad");
                     employee.isManager = dr.GetBoolean("isManager");
                     employee.DateTime = Convert.ToString(dr.GetDateTime("DateSick"));
+                    employee.DateOnly = dr.GetDateTime("DateSick");
                     employees.Add(employee);
                 }
                 return employees;
+            }
+        }
+
+        public List<string> GetAllSickDates()
+        {
+            List<string> sickdates = new List<string>();
+            using (SqlConnection conn = DataBaseConnection.CreateConnection())
+            {
+                SqlCommand cmd = new SqlCommand("SELECT DateSick FROM SickEmployee", conn);
+                conn.Open();
+
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    sickdates.Add(reader.GetDateTime(0).ToString("yyyy/MM/dd HH:mm:ss.fff"));
+                }
+                reader.Close();
+            }
+            return sickdates;
+        }
+
+        public int GetNumEmployeesPerDate(string datesick)
+        {
+            using (SqlConnection conn = DataBaseConnection.CreateConnection())
+            {
+                var cmd = new SqlCommand(
+                   "select count(EmployeeID) from SickEmployee where DateSick = @DateSick;",
+                   conn);
+                conn.Open();
+
+                cmd.Parameters.AddWithValue("DateSick", datesick);
+
+                var result = cmd.ExecuteScalar();
+                return Convert.ToInt32(result);
             }
         }
     }

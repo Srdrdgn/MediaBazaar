@@ -9,6 +9,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="ChartDirector.Net" Version="7.0.0" />
+    <PackageReference Include="ChartDirector.Net.Desktop.Controls" Version="7.0.0" />
+    <PackageReference Include="Syncfusion.Chart.Windows" Version="21.1.38" />
+    <PackageReference Include="Syncfusion.PivotChart.Windows" Version="21.1.38" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\DataLayer\DataLayer.csproj" />
     <ProjectReference Include="..\LogicLayer\LogicLayer.csproj" />
   </ItemGroup>

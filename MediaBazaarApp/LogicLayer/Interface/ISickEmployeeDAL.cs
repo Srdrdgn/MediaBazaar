@@ -10,5 +10,7 @@ namespace LogicLayer.Interface
     {
         public void AddSick(Employee employee, DateTime dateTime);
         public List<Employee> ViewAllSickEmployees();
+        public List<string> GetAllSickDates();
+        public int GetNumEmployeesPerDate(string datesick);
     }
 }

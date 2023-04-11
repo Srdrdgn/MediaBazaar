@@ -57,5 +57,11 @@ namespace MediaBazaarApp
             UC_SickPeople uc = new();
             addUserControl(uc);
         }
+
+        private void btnStatisticsSick_Click(object sender, EventArgs e)
+        {
+            UC_StatisticsForSick uc = new();
+            addUserControl(uc);
+        }
     }
 }

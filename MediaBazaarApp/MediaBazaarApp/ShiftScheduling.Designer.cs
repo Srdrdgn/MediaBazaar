@@ -36,6 +36,7 @@
             panel2 = new Panel();
             label1 = new Label();
             panelDesktopSS = new Panel();
+            btnStatisticsSick = new Button();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             SuspendLayout();
@@ -43,6 +44,7 @@
             // panel1
             // 
             panel1.BackColor = SystemColors.Highlight;
+            panel1.Controls.Add(btnStatisticsSick);
             panel1.Controls.Add(btnSickPeople);
             panel1.Controls.Add(btnSSbackToForm);
             panel1.Controls.Add(btnAssignedEmployees);
@@ -149,6 +151,22 @@
             panelDesktopSS.Size = new Size(620, 432);
             panelDesktopSS.TabIndex = 2;
             // 
+            // btnStatisticsSick
+            // 
+            btnStatisticsSick.Cursor = Cursors.Hand;
+            btnStatisticsSick.FlatAppearance.BorderSize = 0;
+            btnStatisticsSick.FlatStyle = FlatStyle.Flat;
+            btnStatisticsSick.Font = new Font("Franklin Gothic Demi", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            btnStatisticsSick.ForeColor = Color.White;
+            btnStatisticsSick.Location = new Point(0, 294);
+            btnStatisticsSick.Margin = new Padding(2);
+            btnStatisticsSick.Name = "btnStatisticsSick";
+            btnStatisticsSick.Size = new Size(153, 76);
+            btnStatisticsSick.TabIndex = 10;
+            btnStatisticsSick.Text = "Statistics Sick";
+            btnStatisticsSick.UseVisualStyleBackColor = true;
+            btnStatisticsSick.Click += btnStatisticsSick_Click;
+            // 
             // ShiftScheduling
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -177,5 +195,6 @@
         private Button btnSSbackToForm;
         private Panel panelDesktopSS;
         private Button btnSickPeople;
+        private Button btnStatisticsSick;
     }
 }

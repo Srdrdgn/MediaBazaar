@@ -25,5 +25,15 @@ namespace LogicLayer.Management
         {
             return iSickEmployee.ViewAllSickEmployees();
         }
+
+        public List<string> GetAllSickDates()
+        {
+            return iSickEmployee.GetAllSickDates();
+        }
+
+        public int GetNumEmployeesPerDate(string datesick)
+        {
+            return iSickEmployee.GetNumEmployeesPerDate(datesick);
+        }
     }
 }
