@@ -41,7 +41,8 @@ namespace LogicLayer.Container
 
             c.setPlotArea(45, 40, 380, 260, 0xffffff, 0xffffff, 0xaaaaaa);
 
-            c.addTitle("Employees");
+
+            c.addTitle("Sick Employees");
 
             c.yAxis().setTitle("Amount of sick employees");
 
