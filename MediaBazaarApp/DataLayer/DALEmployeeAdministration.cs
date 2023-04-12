@@ -206,6 +206,33 @@ namespace DataLayer
             }
         }
 
+        public bool UpdateEmployeeDetails(int id, long phone, long emergencyContact, string address, string zipcode, string city, string state, string country)
+        {
+            using (SqlConnection conn = DataBaseConnection.CreateConnection())
+            {
+                string sql = "UPDATE Employee SET phone=@phone, emergencyContact=@emergencyContact, Adress=@Adress, Zipcode=@Zipcode, City=@City, State=@State, Country=@Country WHERE id=@id";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                conn.Open();
+
+                cmd.Parameters.AddWithValue("id", id);
+                cmd.Parameters.AddWithValue("phone", phone);
+                cmd.Parameters.AddWithValue("emergencyContact", emergencyContact);
+                cmd.Parameters.AddWithValue("Adress", address);
+                cmd.Parameters.AddWithValue("Zipcode", zipcode);
+                cmd.Parameters.AddWithValue("City", city);
+                cmd.Parameters.AddWithValue("State", state);
+                cmd.Parameters.AddWithValue("Country", country);
+
+                int rowsAffected = cmd.ExecuteNonQuery();
+
+                if (rowsAffected > 0)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         public void UpdateEmpStatus(Employee employee)
         {
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
