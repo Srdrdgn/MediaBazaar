@@ -30,12 +30,7 @@ namespace MediaBazaarApp
             InitializeComponent();
             manager = new ManagementWarehouse(_iWarehouse);
             store = new ManagementStore(_iStore);
-            //listBox2.Items.Add(manager.GetAllProduct);
-            lbxCart.SelectionMode = SelectionMode.MultiSimple;
-            lbxProducts.Items.Add("Iphone 14");
-            lbxProducts.Items.Add("Hardware Disc");
-            lbxProducts.Items.Add("Laptop");
-            
+            lbxProducts.DataSource = manager.GetAllProduct();
 
         }
 
@@ -65,8 +60,9 @@ namespace MediaBazaarApp
             //lbxCart.Items.Add(product + ", " + quantity);
             //tbQuantity.Clear();
 
-            string product = (string)lbxProducts.SelectedItem;
+            /*string product = (string)lbxProducts.SelectedItem;
             int quantity = int.Parse(tbQuantity.Text);
+            
 
             if (cartItems.ContainsKey(product))
             {
@@ -78,7 +74,25 @@ namespace MediaBazaarApp
             }
 
             UpdateCartListBox();
-            tbQuantity.Clear();
+            tbQuantity.Clear();*/
+            Product product = (Product)lbxProducts.SelectedItem; // Cast the selected item to Product
+            int quantity = int.Parse(tbQuantity.Text);
+
+            if (product != null)
+            {
+                string productName = product.ProductName; // Get the product name
+                if (cartItems.ContainsKey(productName))
+                {
+                    cartItems[productName] += quantity;
+                }
+                else
+                {
+                    cartItems.Add(productName, quantity);
+                }
+
+                UpdateCartListBox();
+                tbQuantity.Clear();
+            }
         }
 
         private void btnClearLb_Click(object sender, EventArgs e)
@@ -109,6 +123,11 @@ namespace MediaBazaarApp
         }
 
         private void UC_RequestStore_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lbxProducts_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }
