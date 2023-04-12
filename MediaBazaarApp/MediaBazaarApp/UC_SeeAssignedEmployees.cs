@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -77,7 +78,7 @@ namespace MediaBazaarApp
 
         private void dtFilterCalendar_ValueChanged(object sender, EventArgs e)
         {
-            string date = dtFilterCalendar.Value.ToString("MM/dd/yyyy");
+            string date = dtFilterCalendar.Value.ToString("MM/dd/yyyy", new CultureInfo("en-GB"));
             lBAssignedEmployees.DataSource = null;
             lBAssignedEmployees.DataSource = managementShift.AssignedEmployees().Where(x => x.Date == date).Select(x => x).ToArray();
         }
