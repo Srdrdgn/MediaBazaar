@@ -2,6 +2,7 @@
 using LogicLayer.Container;
 using LogicLayer.Interface;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -51,7 +52,7 @@ namespace DataLayer
                     SqlDataReader rd = cmd.ExecuteReader();
                     while(rd.Read())
                     {
-                        Store store = new Store(productName: rd.GetString("productName"), stock: rd.GetInt32("stocks"));
+                        Store store = new Store(productID: rd.GetInt32("productID"),productName: rd.GetString("productName"), stock: rd.GetInt32("stocks"));
                         stocks.Add(store);
                     }
                     return stocks;
@@ -59,6 +60,27 @@ namespace DataLayer
                 }
             }
             catch(Exception ex)
+            {
+                throw ex;
+            }
+        }
+        public bool RemoveRequest(int productID)
+        {
+            try
+            {
+                using (SqlConnection conn = DataBaseConnection.CreateConnection())
+                {
+                    string sql = "DELETE FROM Store WHERE productID=@productID";
+                    SqlCommand cmd = new SqlCommand(sql, conn);
+                    cmd.Parameters.AddWithValue("@productID", productID);
+
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                    return true;
+                    conn.Close();
+                }
+            }
+            catch (Exception ex)
             {
                 throw ex;
             }

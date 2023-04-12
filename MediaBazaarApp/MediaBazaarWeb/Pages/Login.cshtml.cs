@@ -64,7 +64,7 @@ namespace MediaBazaarWeb.Pages
                     return Page();
                 }
 
-                if ((Request.Headers["Referer"].ToString().Contains("?ReturnUrl")))
+                if (Request.Headers["Referer"].ToString().Contains("?ReturnUrl"))
                 {
                     return Page();
                 }
