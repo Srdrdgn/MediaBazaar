@@ -53,7 +53,7 @@ namespace MediaBazaarWeb.Pages
                 {
                     List<Claim> claims = new List<Claim>();
                     claims.Add(new Claim(ClaimTypes.Name, Email));
-                    claims.Add(new Claim("id", employee.Id.ToString()));
+                    claims.Add(new Claim("id", employee.employeeId.ToString()));
 
                     var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
                     HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
@@ -64,7 +64,7 @@ namespace MediaBazaarWeb.Pages
                     return Page();
                 }
 
-                if ((Request.Headers["Referer"].ToString().Contains("?ReturnUrl")))
+                if (Request.Headers["Referer"].ToString().Contains("?ReturnUrl"))
                 {
                     return Page();
                 }

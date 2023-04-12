@@ -51,6 +51,16 @@ namespace LogicLayer.Management
                 employeeDAL.UpdateEmployee(employee);
             }
         }
+
+        public bool UpdateEmployeeDetails(int id, long phone, long emergencyContact, string address, string zipcode, string city, string state, string country)
+        {
+            if (employeeDAL.UpdateEmployeeDetails(id, phone, emergencyContact, address, zipcode, city, state, country))
+            {
+                return true;
+            }
+            return false;
+        }
+
         public void UpdateEmpStatus(Employee employee)
         {
             if (employee == null)
