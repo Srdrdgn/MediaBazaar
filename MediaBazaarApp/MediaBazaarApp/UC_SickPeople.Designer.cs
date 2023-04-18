@@ -38,7 +38,7 @@
             lBSickPeople.ItemHeight = 20;
             lBSickPeople.Location = new Point(3, 85);
             lBSickPeople.Name = "lBSickPeople";
-            lBSickPeople.Size = new Size(977, 204);
+            lBSickPeople.Size = new Size(1094, 204);
             lBSickPeople.TabIndex = 0;
             // 
             // lbText
@@ -58,7 +58,7 @@
             Controls.Add(lbText);
             Controls.Add(lBSickPeople);
             Name = "UC_SickPeople";
-            Size = new Size(998, 432);
+            Size = new Size(1100, 432);
             ResumeLayout(false);
             PerformLayout();
         }

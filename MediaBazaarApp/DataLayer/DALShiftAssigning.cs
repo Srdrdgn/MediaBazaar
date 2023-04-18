@@ -70,7 +70,7 @@ namespace DataLayer
             List<Schedule> listSchedule = new List<Schedule>();
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
-                string sql = "select s.id, s.employeeid, e.employeeName, CONVERT(VARCHAR(10), s.date, 101) as DateOnly, s.morning, s.afternoon, s.evening from Schedule as s inner join Employee as e on s.employeeid = e.id order by s.id ASC";
+                string sql = "select s.id, s.employeeid, e.employeeName, CONVERT(VARCHAR(10), s.date, 101) as DateOnly, s.morning, s.afternoon, s.evening from Schedule as s inner join Employee as e on s.employeeid = e.id order by DateOnly ASC";
 
                 SqlCommand cmd = new SqlCommand(sql, conn);
 

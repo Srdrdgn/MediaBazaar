@@ -37,7 +37,7 @@ namespace DataLayer
             List<Employee> employees = new List<Employee>();
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
-                string sql = "SELECT e.*, s.DateSick FROM SickEmployee as s inner join Employee as e on s.EmployeeID = e.id order BY e.id";
+                string sql = "SELECT e.*, s.DateSick FROM SickEmployee as s inner join Employee as e on s.EmployeeID = e.id order BY s.DateSick";
 
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 conn.Open();
