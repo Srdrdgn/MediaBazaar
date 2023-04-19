@@ -33,11 +33,9 @@
             this.btnRequest = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
-            this.panelDesktop = new System.Windows.Forms.Panel();
             this.panelDesktopSM = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
-            this.panelDesktop.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -101,31 +99,22 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Store Management";
             // 
-            // panelDesktop
-            // 
-            this.panelDesktop.Controls.Add(this.panelDesktopSM);
-            this.panelDesktop.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelDesktop.Location = new System.Drawing.Point(0, 0);
-            this.panelDesktop.Name = "panelDesktop";
-            this.panelDesktop.Size = new System.Drawing.Size(972, 592);
-            this.panelDesktop.TabIndex = 5;
-            this.panelDesktop.Paint += new System.Windows.Forms.PaintEventHandler(this.panelDesktop_Paint);
-            // 
             // panelDesktopSM
             // 
-            this.panelDesktopSM.Location = new System.Drawing.Point(197, 49);
+            this.panelDesktopSM.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelDesktopSM.Location = new System.Drawing.Point(197, 52);
             this.panelDesktopSM.Name = "panelDesktopSM";
-            this.panelDesktopSM.Size = new System.Drawing.Size(1446, 674);
-            this.panelDesktopSM.TabIndex = 0;
+            this.panelDesktopSM.Size = new System.Drawing.Size(775, 540);
+            this.panelDesktopSM.TabIndex = 5;
             // 
             // StoreManagement
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(972, 592);
+            this.Controls.Add(this.panelDesktopSM);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panelDesktop);
             this.Name = "StoreManagement";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "StoreManagement";
@@ -133,7 +122,6 @@
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
-            this.panelDesktop.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -144,8 +132,7 @@
         private Button btnRequest;
         private Panel panel2;
         private Label label1;
-        private Panel panelDesktop;
-        private Panel panelDesktopSM;
         private Button btnSMbackToForm;
+        private Panel panelDesktopSM;
     }
 }

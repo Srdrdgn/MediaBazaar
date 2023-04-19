@@ -44,20 +44,20 @@
             // 
             // lbxCart
             // 
-            this.lbxCart.Font = new System.Drawing.Font("Calibri", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lbxCart.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.lbxCart.FormattingEnabled = true;
-            this.lbxCart.ItemHeight = 35;
+            this.lbxCart.ItemHeight = 22;
             this.lbxCart.Location = new System.Drawing.Point(32, 41);
-            this.lbxCart.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.lbxCart.Margin = new System.Windows.Forms.Padding(2);
             this.lbxCart.Name = "lbxCart";
-            this.lbxCart.Size = new System.Drawing.Size(394, 144);
+            this.lbxCart.Size = new System.Drawing.Size(394, 136);
             this.lbxCart.TabIndex = 0;
             // 
             // tbQuantity
             // 
             this.tbQuantity.Font = new System.Drawing.Font("Franklin Gothic Demi", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.tbQuantity.Location = new System.Drawing.Point(145, 271);
-            this.tbQuantity.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tbQuantity.Margin = new System.Windows.Forms.Padding(2);
             this.tbQuantity.Name = "tbQuantity";
             this.tbQuantity.Size = new System.Drawing.Size(182, 32);
             this.tbQuantity.TabIndex = 1;
@@ -95,23 +95,24 @@
             this.groupBox1.Controls.Add(this.tbQuantity);
             this.groupBox1.Font = new System.Drawing.Font("Franklin Gothic Demi", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.groupBox1.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.groupBox1.Location = new System.Drawing.Point(112, 84);
-            this.groupBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBox1.Location = new System.Drawing.Point(34, 84);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.groupBox1.Size = new System.Drawing.Size(372, 422);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox1.Size = new System.Drawing.Size(682, 422);
             this.groupBox1.TabIndex = 5;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Product";
             // 
             // lbxProducts
             // 
+            this.lbxProducts.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.lbxProducts.FormattingEnabled = true;
-            this.lbxProducts.ItemHeight = 36;
+            this.lbxProducts.ItemHeight = 22;
             this.lbxProducts.Location = new System.Drawing.Point(145, 58);
-            this.lbxProducts.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.lbxProducts.Margin = new System.Windows.Forms.Padding(2);
             this.lbxProducts.Name = "lbxProducts";
-            this.lbxProducts.Size = new System.Drawing.Size(182, 112);
+            this.lbxProducts.Size = new System.Drawing.Size(493, 158);
             this.lbxProducts.TabIndex = 6;
             this.lbxProducts.SelectedIndexChanged += new System.EventHandler(this.lbxProducts_SelectedIndexChanged);
             // 
@@ -121,7 +122,7 @@
             this.btnAddtoLB.Font = new System.Drawing.Font("Franklin Gothic Demi", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnAddtoLB.ForeColor = System.Drawing.Color.White;
             this.btnAddtoLB.Location = new System.Drawing.Point(129, 342);
-            this.btnAddtoLB.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnAddtoLB.Margin = new System.Windows.Forms.Padding(2);
             this.btnAddtoLB.Name = "btnAddtoLB";
             this.btnAddtoLB.Size = new System.Drawing.Size(112, 34);
             this.btnAddtoLB.TabIndex = 5;
@@ -135,10 +136,10 @@
             this.groupBox2.Controls.Add(this.lbxCart);
             this.groupBox2.Font = new System.Drawing.Font("Franklin Gothic Demi", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.groupBox2.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.groupBox2.Location = new System.Drawing.Point(682, 84);
-            this.groupBox2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBox2.Location = new System.Drawing.Point(794, 84);
+            this.groupBox2.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(2);
             this.groupBox2.Size = new System.Drawing.Size(458, 330);
             this.groupBox2.TabIndex = 6;
             this.groupBox2.TabStop = false;
@@ -151,7 +152,7 @@
             this.btnClearLb.Font = new System.Drawing.Font("Franklin Gothic Demi", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnClearLb.ForeColor = System.Drawing.Color.White;
             this.btnClearLb.Location = new System.Drawing.Point(171, 275);
-            this.btnClearLb.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnClearLb.Margin = new System.Windows.Forms.Padding(2);
             this.btnClearLb.Name = "btnClearLb";
             this.btnClearLb.Size = new System.Drawing.Size(112, 34);
             this.btnClearLb.TabIndex = 1;
@@ -165,7 +166,7 @@
             this.btnRequest.Font = new System.Drawing.Font("Franklin Gothic Demi", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnRequest.ForeColor = System.Drawing.Color.White;
             this.btnRequest.Location = new System.Drawing.Point(452, 581);
-            this.btnRequest.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnRequest.Margin = new System.Windows.Forms.Padding(2);
             this.btnRequest.Name = "btnRequest";
             this.btnRequest.Size = new System.Drawing.Size(264, 59);
             this.btnRequest.TabIndex = 7;
@@ -181,7 +182,7 @@
             this.Controls.Add(this.btnRequest);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "UC_RequestStore";
             this.Size = new System.Drawing.Size(1312, 692);
             this.Load += new System.EventHandler(this.UC_RequestStore_Load);
