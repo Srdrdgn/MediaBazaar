@@ -35,14 +35,14 @@ namespace MediaBazaarWeb.Pages
                     Event _event = new Event();
                     // Create a lookup table for start and end times
                     var timesLookup = new Dictionary<(bool, bool, bool), (TimeSpan, TimeSpan)>
-                {
-                    {(true, false, false), (TimeSpan.FromHours(8), TimeSpan.FromHours(13))},
-                    {(true, true, false), (TimeSpan.FromHours(8), TimeSpan.FromHours(17))},
-                    {(true, true, true), (TimeSpan.FromHours(8), TimeSpan.FromHours(22))},
-                    {(false, true, false), (TimeSpan.FromHours(13), TimeSpan.FromHours(17))},
-                    {(false, true, true), (TimeSpan.FromHours(13), TimeSpan.FromHours(22))},
-                    {(false, false, true), (TimeSpan.FromHours(17), TimeSpan.FromHours(22))}
-                };
+                    {
+                      {(true, false, false), (TimeSpan.FromHours(8), TimeSpan.FromHours(13))},
+                      {(true, true, false), (TimeSpan.FromHours(8), TimeSpan.FromHours(17))},
+                      {(true, true, true), (TimeSpan.FromHours(8), TimeSpan.FromHours(22))},
+                      {(false, true, false), (TimeSpan.FromHours(13), TimeSpan.FromHours(17))},
+                      {(false, true, true), (TimeSpan.FromHours(13), TimeSpan.FromHours(22))},
+                      {(false, false, true), (TimeSpan.FromHours(17), TimeSpan.FromHours(22))}
+                    };
 
                     // Get the start and end times from the lookup table
                     if (timesLookup.TryGetValue((item.Morning, item.Afternoon, item.Evening), out var times))
