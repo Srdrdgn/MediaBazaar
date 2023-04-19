@@ -76,9 +76,9 @@ namespace DataLayer
             }
         }
 
-        public List<string> GetAllSickDates()
+        public List<DateTime> GetAllSickDates()
         {
-            List<string> sickdates = new List<string>();
+            List<DateTime> sickdates = new List<DateTime>();
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
                 SqlCommand cmd = new SqlCommand("SELECT DateSick FROM SickEmployee", conn);
@@ -88,7 +88,7 @@ namespace DataLayer
 
                 while (reader.Read())
                 {
-                    sickdates.Add(reader.GetDateTime(0).ToString("yyyy/MM/dd HH:mm:ss.fff"));
+                    sickdates.Add(reader.GetDateTime(0));
                 }
                 reader.Close();
             }
