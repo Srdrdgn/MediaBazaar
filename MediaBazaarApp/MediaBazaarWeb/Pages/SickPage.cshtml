@@ -4,6 +4,8 @@
 @{
 }
 <form method="post">
+    <div class="parent">
+        <div class="div1"> 
     <h1>Sick Page</h1>
     @foreach (var item in Model.AssignedEmployees)
     {
@@ -22,4 +24,7 @@
     {
     <text>You do not have a shift for today.</text>
     }
+        </div>
+        <div class="div2"> <h1>Absence</h1> </div>
+    </div>
 </form>
