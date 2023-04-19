@@ -59,5 +59,10 @@ namespace MediaBazaarApp
             adminformForm.Show();
             this.Hide();
         }
+
+        private void panelDesktopSM_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
