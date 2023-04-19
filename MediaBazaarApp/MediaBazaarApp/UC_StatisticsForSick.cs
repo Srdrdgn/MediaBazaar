@@ -39,15 +39,41 @@ namespace MediaBazaarApp
 
         private void RefreshAmountDepChart()
         {
-            string[] sickemployees = managerSick.GetAllSickDates().ToArray();
-            sickEmployeesChart.labels = sickemployees;
+            DateTime[] sickDates = managerSick.GetAllSickDates().ToArray();
+            DateTime[] distinctDates = GetMonths();
 
-            for (int i = 0; i < sickemployees.Length; i++)
+            string[] monthNames = new string[distinctDates.Length];
+            for (int i = 0; i < distinctDates.Length; i++)
             {
-                sickEmployeesChart.Data[i] = managerSick.GetNumEmployeesPerDate(sickemployees[i]);
+                monthNames[i] = distinctDates[i].ToString("MMMM");
             }
+            sickEmployeesChart.labels = monthNames;
+
+            double[] numEmployeesSick = new double[distinctDates.Length];
+            foreach (DateTime sickDate in sickDates)
+            {
+                DateTime monthYear = new DateTime(sickDate.Year, sickDate.Month, 1);
+                int index = Array.IndexOf(distinctDates, monthYear);
+                numEmployeesSick[index]++;
+            }
+            sickEmployeesChart.Data = numEmployeesSick;
+
             sickEmployeesChart.createChart(winChartSickEmployees);
             groupBoxChart.Text = sickEmployeesChart.getName();
         }
+
+        private DateTime[] GetMonths()
+        {
+            List<DateTime> distinctDates = new List<DateTime>();
+            for (int i = 1; i <= 12; i++)
+            {
+                DateTime monthYear = new DateTime(DateTime.Now.Year, i, 1);
+                distinctDates.Add(monthYear);
+            }
+
+            return distinctDates.ToArray();
+        }
+
+
     }
 }

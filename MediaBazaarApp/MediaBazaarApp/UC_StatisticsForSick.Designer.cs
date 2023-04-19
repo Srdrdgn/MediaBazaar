@@ -28,41 +28,46 @@
         /// </summary>
         private void InitializeComponent()
         {
-            winChartSickEmployees = new ChartDirector.WinChartViewer();
-            groupBoxChart = new GroupBox();
-            ((System.ComponentModel.ISupportInitialize)winChartSickEmployees).BeginInit();
-            groupBoxChart.SuspendLayout();
-            SuspendLayout();
+            this.winChartSickEmployees = new ChartDirector.WinChartViewer();
+            this.groupBoxChart = new System.Windows.Forms.GroupBox();
+            ((System.ComponentModel.ISupportInitialize)(this.winChartSickEmployees)).BeginInit();
+            this.groupBoxChart.SuspendLayout();
+            this.SuspendLayout();
             // 
             // winChartSickEmployees
             // 
-            winChartSickEmployees.Location = new Point(47, 42);
-            winChartSickEmployees.Name = "winChartSickEmployees";
-            winChartSickEmployees.Size = new Size(470, 304);
-            winChartSickEmployees.TabIndex = 0;
-            winChartSickEmployees.TabStop = false;
+            this.winChartSickEmployees.Location = new System.Drawing.Point(41, 32);
+            this.winChartSickEmployees.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.winChartSickEmployees.Name = "winChartSickEmployees";
+            this.winChartSickEmployees.Size = new System.Drawing.Size(815, 394);
+            this.winChartSickEmployees.TabIndex = 0;
+            this.winChartSickEmployees.TabStop = false;
             // 
             // groupBoxChart
             // 
-            groupBoxChart.Controls.Add(winChartSickEmployees);
-            groupBoxChart.Location = new Point(3, 3);
-            groupBoxChart.Name = "groupBoxChart";
-            groupBoxChart.Size = new Size(591, 403);
-            groupBoxChart.TabIndex = 1;
-            groupBoxChart.TabStop = false;
-            groupBoxChart.Text = "groupBoxChart";
+            this.groupBoxChart.Controls.Add(this.winChartSickEmployees);
+            this.groupBoxChart.Location = new System.Drawing.Point(3, 2);
+            this.groupBoxChart.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.groupBoxChart.Name = "groupBoxChart";
+            this.groupBoxChart.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.groupBoxChart.Size = new System.Drawing.Size(889, 466);
+            this.groupBoxChart.TabIndex = 1;
+            this.groupBoxChart.TabStop = false;
+            this.groupBoxChart.Text = "groupBoxChart";
             // 
             // UC_StatisticsForSick
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(202, 240, 248);
-            Controls.Add(groupBoxChart);
-            Name = "UC_StatisticsForSick";
-            Size = new Size(620, 432);
-            ((System.ComponentModel.ISupportInitialize)winChartSickEmployees).EndInit();
-            groupBoxChart.ResumeLayout(false);
-            ResumeLayout(false);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
+            this.Controls.Add(this.groupBoxChart);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.Name = "UC_StatisticsForSick";
+            this.Size = new System.Drawing.Size(913, 480);
+            ((System.ComponentModel.ISupportInitialize)(this.winChartSickEmployees)).EndInit();
+            this.groupBoxChart.ResumeLayout(false);
+            this.ResumeLayout(false);
+
         }
 
         #endregion
