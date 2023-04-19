@@ -78,6 +78,12 @@ namespace MediaBazaarApp
             adminformForm.Show();
             this.Hide();
         }
+
+        private void btnAbsentRequests_Click(object sender, EventArgs e)
+        {
+            UC_AbsentRequest uc = new UC_AbsentRequest();
+            addUserControl(uc);
+        }
     }
 
 

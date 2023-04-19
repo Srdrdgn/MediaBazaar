@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
+            this.btnAbsentRequests = new System.Windows.Forms.Button();
             this.btnESbackToForm = new System.Windows.Forms.Button();
             this.btnEditEmployee = new System.Windows.Forms.Button();
             this.btnViewEmployee = new System.Windows.Forms.Button();
@@ -43,6 +44,7 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.SystemColors.Highlight;
+            this.panel1.Controls.Add(this.btnAbsentRequests);
             this.panel1.Controls.Add(this.btnESbackToForm);
             this.panel1.Controls.Add(this.btnEditEmployee);
             this.panel1.Controls.Add(this.btnViewEmployee);
@@ -53,6 +55,23 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(138, 811);
             this.panel1.TabIndex = 0;
+            // 
+            // btnAbsentRequests
+            // 
+            this.btnAbsentRequests.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAbsentRequests.FlatAppearance.BorderSize = 0;
+            this.btnAbsentRequests.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAbsentRequests.Font = new System.Drawing.Font("Franklin Gothic Demi", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnAbsentRequests.ForeColor = System.Drawing.Color.White;
+            this.btnAbsentRequests.Location = new System.Drawing.Point(-4, 254);
+            this.btnAbsentRequests.Margin = new System.Windows.Forms.Padding(2);
+            this.btnAbsentRequests.Name = "btnAbsentRequests";
+            this.btnAbsentRequests.Size = new System.Drawing.Size(142, 46);
+            this.btnAbsentRequests.TabIndex = 5;
+            this.btnAbsentRequests.Text = "Absent Requests";
+            this.btnAbsentRequests.TextImageRelation = System.Windows.Forms.TextImageRelation.TextAboveImage;
+            this.btnAbsentRequests.UseVisualStyleBackColor = true;
+            this.btnAbsentRequests.Click += new System.EventHandler(this.btnAbsentRequests_Click);
             // 
             // btnESbackToForm
             // 
@@ -76,10 +95,10 @@
             this.btnEditEmployee.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnEditEmployee.Font = new System.Drawing.Font("Franklin Gothic Demi", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnEditEmployee.ForeColor = System.Drawing.Color.White;
-            this.btnEditEmployee.Location = new System.Drawing.Point(2, 204);
+            this.btnEditEmployee.Location = new System.Drawing.Point(-4, 204);
             this.btnEditEmployee.Margin = new System.Windows.Forms.Padding(2);
             this.btnEditEmployee.Name = "btnEditEmployee";
-            this.btnEditEmployee.Size = new System.Drawing.Size(134, 46);
+            this.btnEditEmployee.Size = new System.Drawing.Size(147, 46);
             this.btnEditEmployee.TabIndex = 4;
             this.btnEditEmployee.Text = "Edit/Update";
             this.btnEditEmployee.UseVisualStyleBackColor = true;
@@ -92,10 +111,10 @@
             this.btnViewEmployee.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnViewEmployee.Font = new System.Drawing.Font("Franklin Gothic Demi", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.btnViewEmployee.ForeColor = System.Drawing.Color.White;
-            this.btnViewEmployee.Location = new System.Drawing.Point(-4, 146);
+            this.btnViewEmployee.Location = new System.Drawing.Point(2, 146);
             this.btnViewEmployee.Margin = new System.Windows.Forms.Padding(2);
             this.btnViewEmployee.Name = "btnViewEmployee";
-            this.btnViewEmployee.Size = new System.Drawing.Size(142, 46);
+            this.btnViewEmployee.Size = new System.Drawing.Size(122, 46);
             this.btnViewEmployee.TabIndex = 3;
             this.btnViewEmployee.Text = "View";
             this.btnViewEmployee.UseVisualStyleBackColor = true;
@@ -111,7 +130,7 @@
             this.btnAddEmployee.Location = new System.Drawing.Point(4, 95);
             this.btnAddEmployee.Margin = new System.Windows.Forms.Padding(2);
             this.btnAddEmployee.Name = "btnAddEmployee";
-            this.btnAddEmployee.Size = new System.Drawing.Size(134, 46);
+            this.btnAddEmployee.Size = new System.Drawing.Size(120, 46);
             this.btnAddEmployee.TabIndex = 2;
             this.btnAddEmployee.Text = "Add";
             this.btnAddEmployee.UseVisualStyleBackColor = true;
@@ -179,5 +198,6 @@
         private Button btnAddEmployee;
         private Button btnESbackToForm;
         private Panel panelDesktopES;
+        private Button btnAbsentRequests;
     }
 }
