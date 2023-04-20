@@ -19,8 +19,20 @@ namespace MediaBazaarWeb.Pages
         IShiftAssigning iShiftAssigning = new DALShiftAssigning();
         ManagementShift managerShift;
 
+        IAbsent iAbsent = new AbsentDAL();
+        ManagementAbsent managementAbsent;
+
         public List<Schedule> AssignedEmployees { get; set; }
         public int checkforshifttoday = 0;
+
+        [BindProperty]
+        public DateTime StartDate { get; set; }
+
+        [BindProperty]
+        public DateTime EndDate { get; set; }
+
+        [BindProperty]
+        public string Reason { get; set; }
 
         public void OnGet()
         {
@@ -39,7 +51,22 @@ namespace MediaBazaarWeb.Pages
             Schedule schedule = new(scheduleValue, null, null, false, false, false);
             managerShift.DeleteShift(schedule);
 
-            return RedirectToPage("/Profile");
+            return RedirectToPage("/SickPage");
+        }
+
+        public IActionResult OnPostAbsence(int scheduleValue)
+        {
+            managementAbsent = new(iAbsent);
+            int id = Convert.ToInt32(User.FindFirst("id").Value);
+            DateOnly startDate = DateOnly.FromDateTime(StartDate);
+            string startdate = startDate.ToString("yyyy-MM-dd");
+
+            DateOnly endDate = DateOnly.FromDateTime(EndDate);
+            string enddate = endDate.ToString("yyyy-MM-dd");
+
+            Absent absent = new(0, new(id, null, null), startdate, enddate, Reason);
+            managementAbsent.AddAbsent(absent);
+            return RedirectToPage("/SickPage");
         }
     }
 }
