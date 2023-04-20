@@ -52,7 +52,7 @@ namespace LogicLayer.Management
             }
         }
 
-        public bool UpdateEmployeeDetails(int id, long phone, long emergencyContact, string address, string zipcode, string city, string state, string country)
+        public bool UpdateEmployeeDetails(int id, string phone, string emergencyContact, string address, string zipcode, string city, string state, string country)
         {
             if (employeeDAL.UpdateEmployeeDetails(id, phone, emergencyContact, address, zipcode, city, state, country))
             {

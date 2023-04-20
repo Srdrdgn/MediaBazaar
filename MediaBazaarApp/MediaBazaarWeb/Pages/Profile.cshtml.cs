@@ -21,9 +21,9 @@ namespace MediaBazaarWeb.Pages
         public Employee employee { get; set; }
 
         [BindProperty, Required]
-        public long Phone { get; set; }
+        public string Phone { get; set; }
         [BindProperty, Required]
-        public long EmergencyContact { get; set; }
+        public string EmergencyContact { get; set; }
         [BindProperty, Required]
         public string Address { get; set; }
         [BindProperty, Required]

@@ -40,7 +40,7 @@ namespace LogicLayer
         [DisplayName("Citizen service number")]
         public long BSN { get; set; }
         [DisplayName("Phone number")]
-        public long Phone { get; set; }
+        public string Phone { get; set; }
         [DisplayName("Salary")]
         public int Salary { get; set; }
         [DisplayName("Status of employment")]
@@ -49,7 +49,7 @@ namespace LogicLayer
         [DisplayName("IBAN number")]
         public string EmployeeIBAN { get; set; }
         [DisplayName("Emergency contact phone number")]
-        public long emergencyCont { get; set; }
+        public string emergencyCont { get; set; }
         [DisplayName("Type of user")]
         public EnumTypeOfUser EnumUserType { get; set; }
         [DisplayName("Department")]
