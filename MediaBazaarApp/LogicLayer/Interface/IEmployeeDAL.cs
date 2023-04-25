@@ -12,7 +12,7 @@ namespace LogicLayer.Interface
         public Employee GetEmployeeByEmail(string email);
         public void CreateEmployee(string email, string password, string passwordSalt, string empName, long phone, int salary, long bsn, long emerCont, string iban, string adress, string country, string state, string city, string zipcode, DateTime? HireDate, string status, string department, int workLoad, bool isManager);
         public void UpdateEmployee(Employee employee);
-        public bool UpdateEmployeeDetails(int id, long phone, long emergencyContact, string address, string zipcode, string city, string state, string country);
+        public bool UpdateEmployeeDetails(int id, string phone, string emergencyContact, string address, string zipcode, string city, string state, string country);
         public void UpdateEmpStatus(Employee employee);
         public void DeleteEmployee(Employee employee);
         public void UpdatePassword(string email, string password, string passwordSalt);

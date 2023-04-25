@@ -37,7 +37,7 @@ namespace DataLayer
                     employee.employeeId = dr.GetInt32("id");
                     employee.name = dr.GetString("employeeName");
                     employee.employeeEmail = dr.GetString("email");
-                    employee.Phone = dr.GetInt64("phone");
+                    employee.Phone = dr.GetString("phone");
                     employee.Salary = dr.GetInt32("salary");
                     employee.BSN = dr.GetInt64("BSN");
                     employee.employeePassword = dr.GetString("EmployeePassword");
@@ -45,7 +45,7 @@ namespace DataLayer
                     employee.EmployeeStatus = dr.IsDBNull("employeeStatus") ? "Hired" : dr.GetString("employeeStatus");
                     employee.EmployeeIBAN = dr.IsDBNull("BankAccount") ? null : dr.GetString("BankAccount");
                     employee.HireDate = dr.IsDBNull("HiredDate") ? null : dr.GetDateTime("HiredDate");
-                    employee.emergencyCont = dr.IsDBNull("emergencyContact") ? 00000000 : dr.GetInt64("emergencyContact");
+                    employee.emergencyCont = dr.IsDBNull("emergencyContact") ? null : dr.GetString("emergencyContact");
                     employee.Address = dr.IsDBNull("Adress") ? null : dr.GetString("Adress");
                     employee.City = dr.IsDBNull("City") ? null : dr.GetString("City");
                     employee.State = dr.IsDBNull("State") ? null : dr.GetString("State");
@@ -79,7 +79,7 @@ namespace DataLayer
                     employee.employeeId = dr.GetInt32("id");
                     employee.name = dr.GetString("employeeName");
                     employee.employeeEmail = dr.GetString("email");
-                    employee.Phone = dr.GetInt64("phone");
+                    employee.Phone = dr.GetString("phone");
                     employee.Salary = dr.GetInt32("salary");
                     employee.BSN = dr.GetInt64("BSN");
                     employee.employeePassword = dr.GetString("EmployeePassword");
@@ -87,7 +87,7 @@ namespace DataLayer
                     employee.EmployeeStatus = dr.IsDBNull("employeeStatus") ? "Hired" : dr.GetString("employeeStatus");
                     employee.EmployeeIBAN = dr.IsDBNull("BankAccount") ? null : dr.GetString("BankAccount");
                     employee.HireDate = dr.IsDBNull("HiredDate") ? null : dr.GetDateTime("HiredDate");
-                    employee.emergencyCont = dr.IsDBNull("emergencyContact") ? 00000000 : dr.GetInt64("emergencyContact");
+                    employee.emergencyCont = dr.IsDBNull("emergencyContact") ? null : dr.GetString("emergencyContact");
                     employee.Address = dr.IsDBNull("Adress") ? null : dr.GetString("Adress");
                     employee.City = dr.IsDBNull("City") ? null : dr.GetString("City");
                     employee.State = dr.IsDBNull("State") ? null : dr.GetString("State");
@@ -122,7 +122,7 @@ namespace DataLayer
                     employee.employeeId = dr.GetInt32("id");
                     employee.name = dr.GetString("employeeName");
                     employee.employeeEmail = dr.GetString("email");
-                    employee.Phone = dr.GetInt64("phone");
+                    employee.Phone = dr.GetString("phone");
                     employee.Salary = dr.GetInt32("salary");
                     employee.BSN = dr.GetInt64("BSN");
                     employee.employeePassword = dr.GetString("EmployeePassword");
@@ -130,7 +130,7 @@ namespace DataLayer
                     employee.EmployeeStatus = dr.IsDBNull("employeeStatus") ? "Hired" : dr.GetString("employeeStatus");
                     employee.EmployeeIBAN = dr.IsDBNull("BankAccount") ? null : dr.GetString("BankAccount");
                     employee.HireDate = dr.IsDBNull("HiredDate") ? null : dr.GetDateTime("HiredDate");
-                    employee.emergencyCont = dr.IsDBNull("emergencyContact") ? 00000000 : dr.GetInt64("emergencyContact");
+                    employee.emergencyCont = dr.IsDBNull("emergencyContact") ? null : dr.GetString("emergencyContact");
                     employee.Address = dr.IsDBNull("Adress") ? null : dr.GetString("Adress");
                     employee.City = dr.IsDBNull("City") ? null : dr.GetString("City");
                     employee.State = dr.IsDBNull("State") ? null : dr.GetString("State");
@@ -207,7 +207,7 @@ namespace DataLayer
             }
         }
 
-        public bool UpdateEmployeeDetails(int id, long phone, long emergencyContact, string address, string zipcode, string city, string state, string country)
+        public bool UpdateEmployeeDetails(int id, string phone, string emergencyContact, string address, string zipcode, string city, string state, string country)
         {
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
