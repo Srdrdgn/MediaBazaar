@@ -60,8 +60,6 @@ namespace MediaBazaarApp
 
                     if (cKCalendar.Checked)
                     {
-
-
                         SelectionRange selectionRange = monthCalendar.SelectionRange;
                         foreach (DateTime day in EachDay(selectionRange.Start, selectionRange.End))
                         {
