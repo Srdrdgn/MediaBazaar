@@ -38,6 +38,9 @@ namespace MediaBazaarWeb.Pages
         {
             managerShift = new ManagementShift(iShiftAssigning);
             AssignedEmployees = managerShift.AssignedEmployees();
+
+            StartDate = DateTime.Now.Date;
+            EndDate = DateTime.Now.Date;
         }
 
         public IActionResult OnPost(int scheduleValue) 

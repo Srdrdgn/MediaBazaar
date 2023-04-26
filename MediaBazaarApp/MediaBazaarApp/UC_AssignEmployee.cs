@@ -42,36 +42,64 @@ namespace MediaBazaarApp
 
         private void btnCreate_Click(object sender, EventArgs e)
         {
+            ManagementShift managementShift = new(_iShiftAssigning);
+            var stateuniqueshift = true;
+
             if (lBListOfEmployees.SelectedItem != null)
             {
+                Employee employee = (Employee)lBListOfEmployees.SelectedItem;
+                List<Schedule> AssignedEmployees = managementShift.AssignedEmployees().Where(x => x.Employee.Id == employee.employeeId).ToList();
+
+
                 if (cKMorning.Checked != false || cKAfternoon.Checked != false || cKEvening.Checked != false)
                 {
-                    Employee employee = (Employee)lBListOfEmployees.SelectedItem;
                     string dateselected = "";
                     bool morning = cKMorning.Checked;
                     bool afternoon = cKAfternoon.Checked;
                     bool evening = cKEvening.Checked;
 
-                    ManagementShift managementShift = new(_iShiftAssigning);
-
                     if (cKCalendar.Checked)
                     {
+
+
                         SelectionRange selectionRange = monthCalendar.SelectionRange;
                         foreach (DateTime day in EachDay(selectionRange.Start, selectionRange.End))
                         {
                             dateselected = day.ToString("yyyy-MM-dd");
                             Schedule schedule = new Schedule(null, employee, dateselected, morning, afternoon, evening);
-                            managementShift.AddToShift(schedule);
+
+                            if (AssignedEmployees.Any(o => o.Date == day.ToString("MM/dd/yyyy")))
+                            {
+                                MessageBox.Show($"This employee is already assigned on this date: {day.ToString("dd/MM/yyyy")}!");
+                            }
+                            else
+                            {
+                                managementShift.AddToShift(schedule);
+                                MessageBox.Show($"Successfully added to shift {employee.Name} on date {day.ToString("dd/MM/yyyy")}");
+                            }
                         }
                     }
                     else
                     {
                         dateselected = dTAssignSchedule.Value.ToString("yyyy-MM-dd");
                         Schedule schedule = new Schedule(null, employee, dateselected, morning, afternoon, evening);
-                        managementShift.AddToShift(schedule);
+                        foreach (var item in managementShift.AssignedEmployees())
+                        {
+                            if (item.Employee.Id == employee.employeeId && item.Date == dTAssignSchedule.Value.ToString("MM/dd/yyyy"))
+                            {
+                                stateuniqueshift = false;
+                            }
+                        }
+                        if (stateuniqueshift)
+                        {
+                            managementShift.AddToShift(schedule);
+                            MessageBox.Show($"Successfully added to shift {employee.Name} on date {dTAssignSchedule.Value.ToString("dd/MM/yyyy")}");
+                        }
+                        else
+                        {
+                            MessageBox.Show($"This employee is already assigned on this date: {dTAssignSchedule.Value.ToString("dd/MM/yyyy")}!");
+                        }
                     }
-
-                    MessageBox.Show($"Successfully added to shift {employee.Name}");
                 }
                 else
                 {
@@ -80,7 +108,7 @@ namespace MediaBazaarApp
             }
             else
             {
-                MessageBox.Show("You did not selected any employees!");
+                MessageBox.Show("You have not selected any employees!");
             }
         }
 
