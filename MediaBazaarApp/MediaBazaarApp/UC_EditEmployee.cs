@@ -85,7 +85,7 @@ namespace MediaBazaarApp
                     cbxEditEmpDepartment.Text != String.Empty &&
                     tbxEditEmpWorkLoad.Text != String.Empty)
                 {
-                    employeeEditSelected.emergencyCont = Convert.ToInt64(tbxUpdateEmerCont.Text);
+                    employeeEditSelected.emergencyCont = tbxUpdateEmerCont.Text;
                     employeeEditSelected.Address = tbxUpdateEmpAdress.Text;
                     employeeEditSelected.BSN = Convert.ToInt64(tbxUpdateEmpBSN.Text);
                     employeeEditSelected.City = tbxUpdateEmpCity.Text;
@@ -110,7 +110,7 @@ namespace MediaBazaarApp
                     employeeEditSelected.Salary = Convert.ToInt32(tbxUpdateEmpSalary.Text);
                     employeeEditSelected.State = tbxUpdateEmpState.Text;
                     employeeEditSelected.Zipcode = tbxUpdateEmpZip.Text;
-                    employeeEditSelected.Phone = Convert.ToInt64(tbxUpdatePhone.Text);
+                    employeeEditSelected.Phone = tbxUpdatePhone.Text;
                     employeeEditSelected.EmpDepartment = cbxEditEmpDepartment.Text;
                     employeeEditSelected.WorkLoad = Convert.ToInt32(tbxEditEmpWorkLoad.Text);
                     employeeEditSelected.isManager = cbisManager.Checked;

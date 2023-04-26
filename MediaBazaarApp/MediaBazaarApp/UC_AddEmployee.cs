@@ -168,8 +168,8 @@ namespace MediaBazaarApp
                     var hash = PasswordTools.HashPasword(tbxPassword.Text, out var salt);
 
                     employeeManager.CreateEmployee(tbxEmpMail.Text, hash, Convert.ToHexString(salt), tbxEmpName.Text,
-                        Convert.ToInt64(tbxEmpPhone.Text),Convert.ToInt32(tbxEmpSalary.Text), Convert.ToInt64(tbxEmpBSN.Text),
-                        Convert.ToInt64(tbxEmpEmerCont.Text), tbxEmpIban.Text, tbxEmpAdress.Text, tbxEmpCountry.Text,
+                        tbxEmpPhone.Text, Convert.ToInt32(tbxEmpSalary.Text), Convert.ToInt64(tbxEmpBSN.Text),
+                        tbxEmpEmerCont.Text, tbxEmpIban.Text, tbxEmpAdress.Text, tbxEmpCountry.Text,
                         tbxEmpState.Text, tbxEmpCity.Text, tbxEmpZip.Text, dtpEmpHiredate.Value, "Hired", cbxDepartment.Text,
                         Convert.ToInt32(tbxWorkload.Text),
                         cbisManager.Checked);

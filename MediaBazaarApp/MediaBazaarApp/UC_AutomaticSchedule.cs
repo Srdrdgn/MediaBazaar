@@ -1,0 +1,147 @@
+﻿using DataLayer;
+using LogicLayer;
+using LogicLayer.Container;
+using LogicLayer.Interface;
+using LogicLayer.Management;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace MediaBazaarApp
+{
+    public partial class UC_AutomaticSchedule : UserControl
+    {
+        IEmployeeDAL _employeeDAL = new DALEmployeeAdministration();
+        EmployeeManager employeeManager;
+        IShiftAssigning _shiftAssigning = new DALShiftAssigning();
+        ManagementShift shiftManager;
+        private NumericUpDown[,] numericUpDownArray = new NumericUpDown[7,3];
+
+
+        public UC_AutomaticSchedule()
+        {
+            InitializeComponent();
+            employeeManager = new EmployeeManager(_employeeDAL);
+            shiftManager = new ManagementShift(_shiftAssigning, _employeeDAL);
+        }
+
+
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            int numWeeks = (int)numericWeeks.Value;
+            string selectedDate = DTscheduleFrom.Value.ToString("yyyy-MM-dd");
+            int numEmployees = GetNumEmployeesForSlotAndShift(0, 0);
+
+            for (int week = 0; week < numWeeks; week++)
+            {
+                for (int shift = 0; shift < 7; shift++)
+                {
+                    for (int slot = 0; slot < 3; slot++)
+                    {
+                        bool isMorning = slot == 0;
+                        bool isAfternoon = slot == 1;
+                        bool isEvening = slot == 2;
+
+                        List<Schedule> schedules = shiftManager.AutoSchedule(selectedDate, isMorning, isAfternoon, isEvening, numEmployees);
+                        foreach (Schedule newShift in schedules)
+                        {
+                            shiftManager.AddToShift(newShift);
+                        }
+                        return;
+                        MessageBox.Show($"Successfully assigned {numEmployees} employees to the selected shifts for the selected date!");
+                    }
+                }
+            }
+            MessageBox.Show("The employees got assigned to the selected shifts for the selected dates successfully!");
+        }
+
+
+
+
+
+        private int GetNumEmployeesForSlotAndShift(int slot, int shift)
+        {
+            string controlName = string.Format("numericUpDown{0}{0}", slot, shift);
+            NumericUpDown numericUpDown = FindNumericUpDownControl(this, "Monday", "Morning");
+
+            if (numericUpDown != null)
+            {
+                int numEmployees = (int)numericUpDown.Value;
+                return numEmployees;
+            }
+            else
+            {
+                throw new InvalidOperationException($"NumericUpDown control with name '{controlName}' not found.");
+            }
+        }
+
+        private NumericUpDown FindNumericUpDownControl(Control control, string dayOfWeek, string timeOfDay)
+        {
+            foreach (Control c in control.Controls)
+            {
+                if (c is NumericUpDown numericUpDown)
+                {
+                    if (c.Name.ToString() == $"numeric{dayOfWeek}{timeOfDay}");
+                    {
+                        return numericUpDown;
+                    }
+
+                }
+                else if (c.HasChildren)
+                {
+                    NumericUpDown result = FindNumericUpDownControl(c, dayOfWeek, timeOfDay);
+                    if (result != null)
+                        return result;
+                }
+            }
+            return null;
+        }
+
+
+
+
+
+        private void numericNumberOfEmployees_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void UC_AutomaticSchedule_Load(object sender, EventArgs e)
+        {
+            numericUpDownArray[0, 0] = numericMondayMorning;
+            numericUpDownArray[0, 1] = numericMondayAfternoon;
+            numericUpDownArray[0, 2] = numericMondayEvening;
+            numericUpDownArray[1, 0] = numericTuesdayMorning;
+            numericUpDownArray[1, 1] = numericTuesdayAfternoon;
+            numericUpDownArray[1, 2] = numericTuesdayEvening;
+            numericUpDownArray[2, 0] = numericWednesdayMorning;
+            numericUpDownArray[2, 1] = numericWednesdayAfternoon;
+            numericUpDownArray[2, 2] = numericWednesdayEvening;
+            numericUpDownArray[3, 0] = numericThursdayMorning;
+            numericUpDownArray[3, 1] = numericThursdayAfternoon;
+            numericUpDownArray[3, 2] = numericThursdayEvening;
+            numericUpDownArray[4, 0] = numericFridayMorning;
+            numericUpDownArray[4, 1] = numericFridayAfternoon;
+            numericUpDownArray[4, 2] = numericFridayEvening;
+            numericUpDownArray[5, 0] = numericSaturdayMorning;
+            numericUpDownArray[5, 1] = numericSaturdayAfternoon;
+            numericUpDownArray[5, 2] = numericSaturdayEvening;
+            numericUpDownArray[6, 0] = numericSundayMorning;
+            numericUpDownArray[6, 1] = numericSundayAfternoon;
+            numericUpDownArray[6, 2] = numericSundayEvening;
+
+        }
+
+        private void numericSundayEvening_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+    }
+}

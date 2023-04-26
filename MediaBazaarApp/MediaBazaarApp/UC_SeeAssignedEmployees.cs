@@ -19,11 +19,13 @@ namespace MediaBazaarApp
     {
         IShiftAssigning shiftAssigning = new DALShiftAssigning();
         ManagementShift managementShift;
+        IEmployeeDAL employeeDAL = new DALEmployeeAdministration();
+
 
         public UC_SeeAssignedEmployees()
         {
             InitializeComponent();
-            managementShift = new(shiftAssigning);
+            managementShift = new(shiftAssigning, employeeDAL);
             RefreshListBox();
             lBAssignedEmployees.ClearSelected();
         }

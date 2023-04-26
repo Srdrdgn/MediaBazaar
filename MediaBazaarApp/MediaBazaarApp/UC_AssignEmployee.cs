@@ -52,7 +52,7 @@ namespace MediaBazaarApp
                     bool afternoon = cKAfternoon.Checked;
                     bool evening = cKEvening.Checked;
 
-                    ManagementShift managementShift = new(_iShiftAssigning);
+                    ManagementShift managementShift = new(_iShiftAssigning, _iEmployee);
 
                     if (cKCalendar.Checked)
                     {
@@ -96,6 +96,63 @@ namespace MediaBazaarApp
                 monthCalendar.Visible = false;
                 dTAssignSchedule.Visible = true;
             }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            UC_AutoSchedule auto = new UC_AutoSchedule();
+            this.Hide();
+            auto.Show();
+        }
+
+        private void btnCreate_Click_1(object sender, EventArgs e)
+        {
+
+            if (lBListOfEmployees.SelectedItem != null)
+            {
+                if (cKMorning.Checked != false || cKAfternoon.Checked != false || cKEvening.Checked != false)
+                {
+                    Employee employee = (Employee)lBListOfEmployees.SelectedItem;
+                    string dateselected = "";
+                    bool morning = cKMorning.Checked;
+                    bool afternoon = cKAfternoon.Checked;
+                    bool evening = cKEvening.Checked;
+
+                    ManagementShift managementShift = new(_iShiftAssigning, _iEmployee);
+
+                    if (cKCalendar.Checked)
+                    {
+                        SelectionRange selectionRange = monthCalendar.SelectionRange;
+                        foreach (DateTime day in EachDay(selectionRange.Start, selectionRange.End))
+                        {
+                            dateselected = day.ToString("yyyy-MM-dd");
+                            Schedule schedule = new Schedule(null, employee, dateselected, morning, afternoon, evening);
+                            managementShift.AddToShift(schedule);
+                        }
+                    }
+                    else
+                    {
+                        dateselected = dTAssignSchedule.Value.ToString("yyyy-MM-dd");
+                        Schedule schedule = new Schedule(null, employee, dateselected, morning, afternoon, evening);
+                        managementShift.AddToShift(schedule);
+                    }
+
+                    MessageBox.Show($"Successfully added to shift {employee.Name}");
+                }
+                else
+                {
+                    MessageBox.Show("You did not selected any shifts!");
+                }
+            }
+            else
+            {
+                MessageBox.Show("You did not selected any employees!");
+            }
+        }
+
+        private void UC_AssignEmployee_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

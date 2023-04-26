@@ -11,11 +11,15 @@ namespace LogicLayer.Management
     public class ManagementShift : IShiftAssigning
     {
         private IShiftAssigning shiftAssigning;
+        private IEmployeeDAL _employeeDAL;
 
-        public ManagementShift(IShiftAssigning _shiftAssigning)
+
+        public ManagementShift(IShiftAssigning _shiftAssigning, IEmployeeDAL employeeDAL)
         {
             shiftAssigning = _shiftAssigning;
+            _employeeDAL = employeeDAL;
         }
+
 
         public void AddToShift(Schedule schedule)
         {
@@ -65,6 +69,56 @@ namespace LogicLayer.Management
             }
         }
 
+        //public bool AutoSchedule(string date, bool morning, bool afternoon, bool evening)
+        //{
+
+        //    try
+        //    {
+        //        EmployeeManager employeeManager = new EmployeeManager(_employeeDAL);
+        //        List<Employee> employees = new List<Employee>();
+
+        //        employees = employeeManager.GetLeastWorkingEmployees();
+
+        //        foreach (Employee e in employees)
+        //        {
+        //            Schedule newShift = new Schedule(null, e, date, morning, afternoon, evening);
+        //            shiftAssigning.AddToShift(newShift);
+        //        }
+        //        return true;
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw new Exception(ex.Message);
+        //    }
+
+        //}
+
+
+        public List<Schedule> AutoSchedule(string selectedDate, bool isMorning, bool isAfternoon, bool isEvening, int numEmployees)
+        {
+            List<Schedule> schedules = new List<Schedule>();
+
+            try
+            {
+                EmployeeManager employeeManager = new EmployeeManager(_employeeDAL);
+                List<Employee> employees = new List<Employee>();
+
+                employees = employeeManager.GetLeastWorkingEmployees();
+
+                for (int i = 0; i < numEmployees; i++)
+                {
+                    Employee e = employees[i % employees.Count]; 
+                    Schedule newShift = new Schedule(null, e, selectedDate, isMorning, isAfternoon, isEvening);
+                    schedules.Add(newShift);
+                }
+
+                return schedules;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
 
     }
 }

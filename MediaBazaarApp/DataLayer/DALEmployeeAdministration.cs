@@ -37,7 +37,7 @@ namespace DataLayer
                     employee.employeeId = dr.GetInt32("id");
                     employee.name = dr.GetString("employeeName");
                     employee.employeeEmail = dr.GetString("email");
-                    employee.Phone = dr.GetInt64("phone");
+                    employee.Phone = dr.GetString("phone");
                     employee.Salary = dr.GetInt32("salary");
                     employee.BSN = dr.GetInt64("BSN");
                     employee.employeePassword = dr.GetString("EmployeePassword");
@@ -45,7 +45,7 @@ namespace DataLayer
                     employee.EmployeeStatus = dr.IsDBNull("employeeStatus") ? "Hired" : dr.GetString("employeeStatus");
                     employee.EmployeeIBAN = dr.IsDBNull("BankAccount") ? null : dr.GetString("BankAccount");
                     employee.HireDate = dr.IsDBNull("HiredDate") ? null : dr.GetDateTime("HiredDate");
-                    employee.emergencyCont = dr.IsDBNull("emergencyContact") ? 00000000 : dr.GetInt64("emergencyContact");
+                    employee.emergencyCont = dr.IsDBNull("emergencyContact") ? null : dr.GetString("emergencyContact");
                     employee.Address = dr.IsDBNull("Adress") ? null : dr.GetString("Adress");
                     employee.City = dr.IsDBNull("City") ? null : dr.GetString("City");
                     employee.State = dr.IsDBNull("State") ? null : dr.GetString("State");
@@ -79,7 +79,7 @@ namespace DataLayer
                     employee.employeeId = dr.GetInt32("id");
                     employee.name = dr.GetString("employeeName");
                     employee.employeeEmail = dr.GetString("email");
-                    employee.Phone = dr.GetInt64("phone");
+                    employee.Phone = dr.GetString("phone");
                     employee.Salary = dr.GetInt32("salary");
                     employee.BSN = dr.GetInt64("BSN");
                     employee.employeePassword = dr.GetString("EmployeePassword");
@@ -87,7 +87,7 @@ namespace DataLayer
                     employee.EmployeeStatus = dr.IsDBNull("employeeStatus") ? "Hired" : dr.GetString("employeeStatus");
                     employee.EmployeeIBAN = dr.IsDBNull("BankAccount") ? null : dr.GetString("BankAccount");
                     employee.HireDate = dr.IsDBNull("HiredDate") ? null : dr.GetDateTime("HiredDate");
-                    employee.emergencyCont = dr.IsDBNull("emergencyContact") ? 00000000 : dr.GetInt64("emergencyContact");
+                    employee.emergencyCont = dr.IsDBNull("emergencyContact") ? null : dr.GetString("emergencyContact");
                     employee.Address = dr.IsDBNull("Adress") ? null : dr.GetString("Adress");
                     employee.City = dr.IsDBNull("City") ? null : dr.GetString("City");
                     employee.State = dr.IsDBNull("State") ? null : dr.GetString("State");
@@ -122,7 +122,7 @@ namespace DataLayer
                     employee.employeeId = dr.GetInt32("id");
                     employee.name = dr.GetString("employeeName");
                     employee.employeeEmail = dr.GetString("email");
-                    employee.Phone = dr.GetInt64("phone");
+                    employee.Phone = dr.GetString("phone");
                     employee.Salary = dr.GetInt32("salary");
                     employee.BSN = dr.GetInt64("BSN");
                     employee.employeePassword = dr.GetString("EmployeePassword");
@@ -130,7 +130,7 @@ namespace DataLayer
                     employee.EmployeeStatus = dr.IsDBNull("employeeStatus") ? "Hired" : dr.GetString("employeeStatus");
                     employee.EmployeeIBAN = dr.IsDBNull("BankAccount") ? null : dr.GetString("BankAccount");
                     employee.HireDate = dr.IsDBNull("HiredDate") ? null : dr.GetDateTime("HiredDate");
-                    employee.emergencyCont = dr.IsDBNull("emergencyContact") ? 00000000 : dr.GetInt64("emergencyContact");
+                    employee.emergencyCont = dr.IsDBNull("emergencyContact") ? null : dr.GetString("emergencyContact");
                     employee.Address = dr.IsDBNull("Adress") ? null : dr.GetString("Adress");
                     employee.City = dr.IsDBNull("City") ? null : dr.GetString("City");
                     employee.State = dr.IsDBNull("State") ? null : dr.GetString("State");
@@ -144,7 +144,7 @@ namespace DataLayer
             }
         }
 
-        public void CreateEmployee(string email, string password, string passwordSalt, string empName, long phone, int salary, long bsn, long emerCont, string iban, string adress, string country, string state, string city, string zipcode, DateTime? HireDate, string status, string department, int workLoad, bool isManager)
+        public void CreateEmployee(string email, string password, string passwordSalt, string empName, string phone, int salary, long bsn, string emerCont, string iban, string adress, string country, string state, string city, string zipcode, DateTime? HireDate, string status, string department, int workLoad, bool isManager)
         {
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
@@ -207,7 +207,7 @@ namespace DataLayer
             }
         }
 
-        public bool UpdateEmployeeDetails(int id, long phone, long emergencyContact, string address, string zipcode, string city, string state, string country)
+        public bool UpdateEmployeeDetails(int id, string phone, string emergencyContact, string address, string zipcode, string city, string state, string country)
         {
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
@@ -277,6 +277,104 @@ namespace DataLayer
                 conn.Open();
                 cmd.ExecuteNonQuery();
             }
+        }
+
+        public List<Employee> GetLeastWorkingEmployees()
+        {
+          using(SqlConnection conn = DataBaseConnection.CreateConnection())
+            {
+                List<int> employeeIDs = new List<int>();
+                try
+                {
+                    conn.Open();
+                    string sql = "SELECT Employee.id, COUNT(Schedule.employeeid) AS COUNT FROM Employee LEFT JOIN Schedule ON Schedule.employeeid = Employee.id GROUP BY Employee.id ORDER BY COUNT ASC";
+                    SqlCommand cmd = new SqlCommand(sql, conn);
+
+                    SqlDataReader rd = cmd.ExecuteReader();
+
+                    while(rd.Read())
+                    {
+                        employeeIDs.Add(rd.GetInt32("id"));
+                    }
+
+                }
+                catch(Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    conn.Close();
+                }
+                return GetEmployees(employeeIDs);
+            }
+        }
+        public List<Employee> GetEmployees(List<int> IDs)
+        {
+            if (IDs == null || IDs.Count == 0) throw new ArgumentNullException();
+
+            List<Employee> employees = new List<Employee>();
+
+            foreach (int i in IDs)
+            {
+                employees.Add(GetEmployee(i));
+            }
+
+            return employees;
+        
+        }
+
+
+        public Employee GetEmployee(int id)
+        {
+            using(SqlConnection conn = DataBaseConnection.CreateConnection())
+            {
+                Employee employee = new Employee();
+                try
+                {
+                    conn.Open();
+                    string sql = "SELECT * FROM Employee WHERE id=@id";
+                    SqlCommand cmd = new SqlCommand(sql, conn);
+
+                    cmd.Parameters.AddWithValue("@id", id);
+
+                    SqlDataReader dr = cmd.ExecuteReader();
+                    if (dr.Read())
+                    {
+                        employee = new Employee();
+                        employee.employeeId = dr.GetInt32("id");
+                        employee.name = dr.GetString("employeeName");
+                        employee.employeeEmail = dr.GetString("email");
+                        employee.Phone = dr.GetString("phone");
+                        employee.Salary = dr.GetInt32("salary");
+                        employee.BSN = dr.GetInt64("BSN");
+                        employee.employeePassword = dr.GetString("EmployeePassword");
+                        employee.employeePasswordSalt = dr.GetString("employeePasswordSalt");
+                        employee.EmployeeStatus = dr.IsDBNull("employeeStatus") ? "Hired" : dr.GetString("employeeStatus");
+                        employee.EmployeeIBAN = dr.IsDBNull("BankAccount") ? null : dr.GetString("BankAccount");
+                        employee.HireDate = dr.IsDBNull("HiredDate") ? null : dr.GetDateTime("HiredDate");
+                        employee.emergencyCont = dr.IsDBNull("emergencyContact") ? null : dr.GetString("emergencyContact");
+                        employee.Address = dr.IsDBNull("Adress") ? null : dr.GetString("Adress");
+                        employee.City = dr.IsDBNull("City") ? null : dr.GetString("City");
+                        employee.State = dr.IsDBNull("State") ? null : dr.GetString("State");
+                        employee.Country = dr.IsDBNull("Country") ? null : dr.GetString("Country");
+                        employee.Zipcode = dr.IsDBNull("Zipcode") ? null : dr.GetString("Zipcode");
+                        employee.EmpDepartment = dr.IsDBNull("Department") ? null : dr.GetString("Department");
+                        employee.WorkLoad = dr.IsDBNull("WorkLoad") ? 0 : dr.GetInt32("WorkLoad");
+                        employee.isManager = dr.GetBoolean("isManager");
+                    }
+                    return employee;
+                }
+                catch(Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    conn.Close();
+                }
+            }
+
         }
         //public List<Employee> GetEmployeesByDepartment()
         //{
