@@ -16,7 +16,7 @@
             {
                 Model.checkforshifttoday++;
                 <input type="hidden" name="scheduleValue" value=@item.Id />
-                <input type="submit" value="Submit Sickness"></input>
+                        <input type="submit" class="btn btn-primary" value="Submit Sickness"></input>
             }
         }
     }
@@ -25,6 +25,17 @@
     <text>You do not have a shift for today.</text>
     }
         </div>
-        <div class="div2"> <h1>Absence</h1> </div>
+        <div class="div2"> 
+            <h1>Absence</h1> <div class="form-group">
+                <label>Start Leave</label>
+                <input asp-for="StartDate" type="date" class="form-control" />
+                <label>End Leave</label>
+                <input asp-for="EndDate" type="date" class="form-control" />
+                <label>Reason</label>
+                <textarea asp-for="Reason" class="form-control"></textarea>
+            </div>
+            <br/>
+            <button type="submit" class="btn btn-primary" asp-page-handler="Absence">Save</button>
+        </div>
     </div>
 </form>
