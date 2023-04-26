@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.AccessControl;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -17,9 +18,9 @@ namespace LogicLayer.Management
             this.employeeDAL = employeeDAL;
         }
 
-        public EmployeeManager()
-        {
-        }
+        //public EmployeeManager()
+        //{
+        //}
 
         public List<Employee> GetAllEmployees()
         {
@@ -80,6 +81,24 @@ namespace LogicLayer.Management
         public void UpdatePassword(string email, string password, string passwordSalt)
         {
             employeeDAL.UpdatePassword(email, password, passwordSalt);
+        }
+
+        public List<Employee> GetLeastWorkingEmployees()
+        {
+            //List<Employee> employee = employeeDAL.GetLeastWorkingEmployees();
+            //return employee;
+
+            return employeeDAL.GetLeastWorkingEmployees();
+        }
+        public List<Employee> GetEmployees(List<int> IDs)
+        {
+            List<Employee> employees = employeeDAL.GetEmployees(IDs);
+            return employees;
+        }
+        public Employee GetEmployee(int id)
+        {
+            Employee employee = employeeDAL.GetEmployee(id);
+            return employee;
         }
 
     }

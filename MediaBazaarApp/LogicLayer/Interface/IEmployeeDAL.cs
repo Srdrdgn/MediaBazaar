@@ -17,5 +17,10 @@ namespace LogicLayer.Interface
         public void DeleteEmployee(Employee employee);
         public void UpdatePassword(string email, string password, string passwordSalt);
         public List<Employee> GetAllEmployeesNoManager();
+        public List<Employee> GetLeastWorkingEmployees();
+        public List<Employee> GetEmployees(List<int> IDs);
+        public Employee GetEmployee(int id);
+        //public Employee GetActiveEmployees(string employeeStatus);
+
     }
 }
