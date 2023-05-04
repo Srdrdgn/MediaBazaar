@@ -30,7 +30,8 @@
         {
             this.btnReject = new System.Windows.Forms.Button();
             this.btnAccept = new System.Windows.Forms.Button();
-            this.lbxAbsenceRequests = new System.Windows.Forms.ListBox();
+            this.dgvAbsenceRequests = new System.Windows.Forms.DataGridView();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAbsenceRequests)).BeginInit();
             this.SuspendLayout();
             // 
             // btnReject
@@ -40,13 +41,14 @@
             this.btnReject.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReject.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.999999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.btnReject.ForeColor = System.Drawing.Color.White;
-            this.btnReject.Location = new System.Drawing.Point(475, 329);
-            this.btnReject.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.btnReject.Location = new System.Drawing.Point(891, 439);
+            this.btnReject.Margin = new System.Windows.Forms.Padding(2, 4, 2, 4);
             this.btnReject.Name = "btnReject";
-            this.btnReject.Size = new System.Drawing.Size(121, 35);
+            this.btnReject.Size = new System.Drawing.Size(138, 47);
             this.btnReject.TabIndex = 223;
             this.btnReject.Text = "Reject";
             this.btnReject.UseVisualStyleBackColor = false;
+            this.btnReject.Click += new System.EventHandler(this.btnReject_Click);
             // 
             // btnAccept
             // 
@@ -55,34 +57,39 @@
             this.btnAccept.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAccept.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.999999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.btnAccept.ForeColor = System.Drawing.Color.White;
-            this.btnAccept.Location = new System.Drawing.Point(156, 329);
-            this.btnAccept.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.btnAccept.Location = new System.Drawing.Point(336, 439);
+            this.btnAccept.Margin = new System.Windows.Forms.Padding(2, 4, 2, 4);
             this.btnAccept.Name = "btnAccept";
-            this.btnAccept.Size = new System.Drawing.Size(121, 35);
+            this.btnAccept.Size = new System.Drawing.Size(138, 47);
             this.btnAccept.TabIndex = 222;
             this.btnAccept.Text = "Accept";
             this.btnAccept.UseVisualStyleBackColor = false;
+            this.btnAccept.Click += new System.EventHandler(this.btnAccept_Click);
             // 
-            // lbxAbsenceRequests
+            // dgvAbsenceRequests
             // 
-            this.lbxAbsenceRequests.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.lbxAbsenceRequests.FormattingEnabled = true;
-            this.lbxAbsenceRequests.ItemHeight = 15;
-            this.lbxAbsenceRequests.Location = new System.Drawing.Point(94, 58);
-            this.lbxAbsenceRequests.Name = "lbxAbsenceRequests";
-            this.lbxAbsenceRequests.Size = new System.Drawing.Size(575, 229);
-            this.lbxAbsenceRequests.TabIndex = 221;
+            this.dgvAbsenceRequests.BackgroundColor = System.Drawing.Color.White;
+            this.dgvAbsenceRequests.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvAbsenceRequests.Location = new System.Drawing.Point(203, 83);
+            this.dgvAbsenceRequests.Name = "dgvAbsenceRequests";
+            this.dgvAbsenceRequests.RowHeadersWidth = 51;
+            this.dgvAbsenceRequests.RowTemplate.Height = 29;
+            this.dgvAbsenceRequests.Size = new System.Drawing.Size(943, 311);
+            this.dgvAbsenceRequests.TabIndex = 224;
             // 
             // UC_AbsentRequest
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
+            this.Controls.Add(this.dgvAbsenceRequests);
             this.Controls.Add(this.btnReject);
             this.Controls.Add(this.btnAccept);
-            this.Controls.Add(this.lbxAbsenceRequests);
+            this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "UC_AbsentRequest";
-            this.Size = new System.Drawing.Size(762, 422);
+            this.Size = new System.Drawing.Size(1337, 563);
+            this.Load += new System.EventHandler(this.UC_AbsentRequest_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAbsenceRequests)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -91,6 +98,6 @@
 
         private Button btnReject;
         private Button btnAccept;
-        private ListBox lbxAbsenceRequests;
+        private DataGridView dgvAbsenceRequests;
     }
 }

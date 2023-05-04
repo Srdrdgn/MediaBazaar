@@ -67,9 +67,9 @@ namespace MediaBazaarWeb.Pages
             DateOnly endDate = DateOnly.FromDateTime(EndDate);
             string enddate = endDate.ToString("yyyy-MM-dd");
 
-            Absent absent = new(0, new(id, null, null), startdate, enddate, Reason);
+            Absent absent = new(0, new(id, null, null), Convert.ToDateTime(startdate), Convert.ToDateTime(enddate), Reason);
             managementAbsent.AddAbsent(absent);
-            return RedirectToPage("/SickPage");
+            return RedirectToPage("/SickPage");//TODO: Add success message, saying "Your request was submited"
         }
     }
 }

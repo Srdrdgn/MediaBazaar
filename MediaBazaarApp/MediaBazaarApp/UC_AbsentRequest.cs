@@ -1,4 +1,9 @@
-﻿using System;
+﻿using DataLayer;
+using LogicLayer;
+using LogicLayer.Container;
+using LogicLayer.Interface;
+using LogicLayer.Management;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +17,33 @@ namespace MediaBazaarApp
 {
     public partial class UC_AbsentRequest : UserControl
     {
+        IEmployeeDAL employeeDAL = new DALEmployeeAdministration();
+        IAbsent absentDAL = new AbsentDAL();
+        public EmployeeManager employeeManager;
+        public ManagementAbsent managementAbsent;
+        public Absent absent = new Absent();
         public UC_AbsentRequest()
         {
             InitializeComponent();
+            employeeManager = new EmployeeManager(employeeDAL);
+            managementAbsent = new ManagementAbsent(absentDAL);
+        }
+
+        private void UC_AbsentRequest_Load(object sender, EventArgs e)
+        {
+            dgvAbsenceRequests.DataSource = managementAbsent.GetAbsentRequest();
+            
+        }
+
+        private void btnAccept_Click(object sender, EventArgs e)
+        {
+            managementAbsent.AcceptAbsenceRequest(absent);
+            
+        }
+
+        private void btnReject_Click(object sender, EventArgs e)
+        {
+            managementAbsent.RejectAbsenceRequest(absent);//TODO: add selecting from Data Grid View
         }
     }
 }

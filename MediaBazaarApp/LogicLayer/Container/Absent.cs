@@ -8,19 +8,23 @@ namespace LogicLayer.Container
 {
     public class Absent
     {
-        public int Id { get; }
-        public Employee Employee { get; }
-        public string StartDate { get; }
-        public string EndDate { get; }
-        public string Reason { get; }
+        public int Id { get; set; }
+        public Employee Employee { get; set; }
+        public DateTime StartDate { get; set;  }
+        public DateTime EndDate { get; set;  }
+        public string Reason { get;  set; }
 
-        public Absent(int id, Employee employee, string startDate, string endDate, string reason)
+        public Absent(int id, Employee employee, DateTime startDate, DateTime endDate, string reason)
         {
             Id = id;
             Employee = employee;
             StartDate = startDate;
             EndDate = endDate;
             Reason = reason;
+        }
+
+        public Absent()
+        {
         }
     }
 }
