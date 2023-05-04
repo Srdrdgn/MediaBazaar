@@ -21,5 +21,17 @@ namespace LogicLayer.Management
         {
             _iabsent.AddAbsent(absent);
         }
+        public List<Absent> GetAbsentRequest()
+        {
+            return _iabsent.GetAbsentRequest();
+        }
+        public void AcceptAbsenceRequest(Absent absent)
+        {
+            _iabsent.AcceptAbsenceRequest(absent);
+        }
+        public void RejectAbsenceRequest(Absent absent)
+        {
+            _iabsent.RejectAbsenceRequest(absent);
+        }
     }
 }

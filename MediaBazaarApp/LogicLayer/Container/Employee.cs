@@ -10,9 +10,9 @@ namespace LogicLayer
     public class Employee
     {
 
-        private int id;
-        private string nameS;
-        private string email;
+        //private int id;
+        //private string nameS;
+        //private string email;
         [DisplayName("Identification number")]
         public int employeeId { get; set; }
         [DisplayName("Name")]
@@ -64,15 +64,15 @@ namespace LogicLayer
 
         public Employee(int _id, string _name, string _email)
         {
-            id = _id;
+            employeeId = _id;
             name = _name;
-            email = _email;
+            employeeEmail = _email;
         }
 
         public int Id
         {
-            get { return id; }
-            set { id = value; }
+            get { return employeeId; }
+            set { employeeId = value; }
         }
 
         public string Name
@@ -97,29 +97,29 @@ namespace LogicLayer
         }
 
 
-        public EnumTypeOfUser SetType(string type)
-        {
-            EnumTypeOfUser setType = EnumTypeOfUser.EMPLOYEE;
+        //public EnumTypeOfUser SetType(string type)
+        //{
+        //    EnumTypeOfUser setType = EnumTypeOfUser.EMPLOYEE;
 
-            switch (type)
-            {
-                case "EMPLOYEE":
-                    setType = EnumTypeOfUser.EMPLOYEE;
-                    break;
-                case "HR":
-                    setType = EnumTypeOfUser.HR;
-                    break;
-                case "STOREMANAGER":
-                    setType = EnumTypeOfUser.STOREMANAGER;
-                    break;
-                case "WAREHOUSEMANAGER":
-                    setType = EnumTypeOfUser.WAREHOUSEMANAGER;
-                    break;
-                case "ADMIN":
-                    setType = EnumTypeOfUser.ADMIN;
-                    break;
-            }
-            return setType;
-        }
+        //    switch (type)
+        //    {
+        //        case "EMPLOYEE":
+        //            setType = EnumTypeOfUser.EMPLOYEE;
+        //            break;
+        //        case "HR":
+        //            setType = EnumTypeOfUser.HR;
+        //            break;
+        //        case "STOREMANAGER":
+        //            setType = EnumTypeOfUser.STOREMANAGER;
+        //            break;
+        //        case "WAREHOUSEMANAGER":
+        //            setType = EnumTypeOfUser.WAREHOUSEMANAGER;
+        //            break;
+        //        case "ADMIN":
+        //            setType = EnumTypeOfUser.ADMIN;
+        //            break;
+        //    }
+        //    return setType;
+        //}
     }
 }
