@@ -37,13 +37,29 @@ namespace MediaBazaarApp
 
         private void btnAccept_Click(object sender, EventArgs e)
         {
-            managementAbsent.AcceptAbsenceRequest(absent);
+            if (absent == null)
+            {
+                MessageBox.Show("Please select an order from the list");
+            }
+            else
+            {
+                managementAbsent.AcceptAbsenceRequest(absent);
+            }
+            
             
         }
 
         private void btnReject_Click(object sender, EventArgs e)
         {
-            managementAbsent.RejectAbsenceRequest(absent);//TODO: add selecting from Data Grid View
+            if (absent == null)
+            {
+                MessageBox.Show("Please select an order from the list");
+            }
+            else
+            {
+                managementAbsent.RejectAbsenceRequest(absent);//TODO: add selecting from Data Grid View
+            }
+            
         }
     }
 }
