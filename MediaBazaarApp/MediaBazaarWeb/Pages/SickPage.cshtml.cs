@@ -70,8 +70,15 @@ namespace MediaBazaarWeb.Pages
             string enddate = endDate.ToString("yyyy-MM-dd");
 
             Absent absent = new(0, new(id, null, null), Convert.ToDateTime(startdate), Convert.ToDateTime(enddate), Reason);
-            managementAbsent.AddAbsent(absent);
-            return RedirectToPage("/SickPage");//TODO: Add success message, saying "Your request was submited"
+            bool success = managementAbsent.AddAbsent(absent);
+
+            if (success)
+            {
+                TempData["Message"] = "You have submitted your absence";//TODO: check why it doesn't show the message
+                return RedirectToPage("/SickPage");
+            }
+            return Page();
+            //TODO: Add success message, saying "Your request was submited"
         }
     }
 }

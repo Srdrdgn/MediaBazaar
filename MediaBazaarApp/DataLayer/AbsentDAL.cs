@@ -14,7 +14,7 @@ namespace DataLayer
 {
     public class AbsentDAL : IAbsent
     {
-        public void AddAbsent(Absent absent)
+        public bool AddAbsent(Absent absent)
         {
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
@@ -26,8 +26,17 @@ namespace DataLayer
                 cmd.Parameters.AddWithValue("@reason", absent.Reason);
 
                 conn.Open();
-                cmd.ExecuteNonQuery();
+                
+
+                int rowsAffected = cmd.ExecuteNonQuery();
+
+                if (rowsAffected > 0)
+                {
+                    return true;
+                }
             }
+            return false;
+        
         }
         public List<Absent> GetAbsentRequest()
         {

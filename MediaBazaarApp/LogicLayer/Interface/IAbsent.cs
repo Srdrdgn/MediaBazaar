@@ -9,7 +9,7 @@ namespace LogicLayer.Interface
 {
     public interface IAbsent
     {
-        public void AddAbsent(Absent absent);
+        public bool AddAbsent(Absent absent);
         public List<Absent> GetAbsentRequest();
         public void AcceptAbsenceRequest(Absent absent);
         public void RejectAbsenceRequest(Absent absent);
