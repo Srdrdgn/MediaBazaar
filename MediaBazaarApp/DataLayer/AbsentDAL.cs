@@ -64,18 +64,18 @@ namespace DataLayer
                 return absentRequests;
             }
         }
-        public void AcceptAbsenceRequest(Absent absent)
+        public void AcceptAbsenceRequest(DateTime startDate, DateTime endDate, string reason)
         {
             try
             {
                 using (SqlConnection conn = DataBaseConnection.CreateConnection())
                 {
-                    string sql = "UPDATE absent SET (employeeID=@employeeID, stardate=@startDate, endDate=@endDate, reason=@reason) WHERE id=@id;";
+                    string sql = "INSERT INTO absent(startDate, endDate, reason) VALUES(@startDate, @endDate, @reason)";
                     SqlCommand cmd = new SqlCommand(sql, conn);
-                    cmd.Parameters.AddWithValue("@employeeID", absent.Employee.Id);
-                    cmd.Parameters.AddWithValue("@startDate", absent.StartDate);
-                    cmd.Parameters.AddWithValue("@endDate", absent.EndDate);
-                    cmd.Parameters.AddWithValue("@reason", absent.Reason);
+                    //cmd.Parameters.AddWithValue("@employeeID", employeeID); 
+                    cmd.Parameters.AddWithValue("@startDate", startDate);
+                    cmd.Parameters.AddWithValue("@endDate", endDate);
+                    cmd.Parameters.AddWithValue("@reason", reason);
 
                     conn.Open();
                     cmd.ExecuteNonQuery();
@@ -86,7 +86,7 @@ namespace DataLayer
                 throw new ArgumentException("Couldn't accept the request, try again", ex.Message);
             }
         }
-        public void RejectAbsenceRequest(Absent absent)
+        public void RejectAbsenceRequest(int id)
         {
             try
             {
@@ -95,7 +95,7 @@ namespace DataLayer
                     string sql = @"DELETE FROM absent WHERE id = @id";
                     SqlCommand cmd = new SqlCommand(sql, conn);
 
-                    cmd.Parameters.AddWithValue("@id", absent.Id);
+                    cmd.Parameters.AddWithValue("@id", id);
 
                     conn.Open();
                     cmd.ExecuteNonQuery();

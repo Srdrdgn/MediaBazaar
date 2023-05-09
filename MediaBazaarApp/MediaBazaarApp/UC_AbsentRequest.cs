@@ -9,6 +9,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -34,6 +35,13 @@ namespace MediaBazaarApp
             dgvAbsenceRequests.DataSource = managementAbsent.GetAbsentRequest();
             
         }
+        private void RefreshDataGrid()
+        {
+            dgvAbsenceRequests.DataSource = managementAbsent.GetAbsentRequest();
+            //dgvEmployees.Columns["EmployeePassword"].Visible = false;
+            dgvAbsenceRequests.Update();
+            dgvAbsenceRequests.Refresh();
+        }
 
         private void btnAccept_Click(object sender, EventArgs e)
         {
@@ -43,7 +51,9 @@ namespace MediaBazaarApp
             }
             else
             {
-                managementAbsent.AcceptAbsenceRequest(absent);
+                managementAbsent.AcceptAbsenceRequest((DateTime)dgvAbsenceRequests.CurrentRow.Cells["startDate"].Value, (DateTime)dgvAbsenceRequests.CurrentRow.Cells["endDate"].Value, (string)dgvAbsenceRequests.CurrentRow.Cells["reason"].Value);
+                MessageBox.Show("The absence was approved"); //TODO: NULL on the DAL employeeID
+                                RefreshDataGrid();
             }
             
             
@@ -57,7 +67,9 @@ namespace MediaBazaarApp
             }
             else
             {
-                managementAbsent.RejectAbsenceRequest(absent);//TODO: add selecting from Data Grid View
+                managementAbsent.RejectAbsenceRequest((int)dgvAbsenceRequests.CurrentRow.Cells["id"].Value);
+                MessageBox.Show("The absence was rejected");
+                RefreshDataGrid();
             }
             
         }

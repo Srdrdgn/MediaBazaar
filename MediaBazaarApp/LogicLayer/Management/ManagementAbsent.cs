@@ -26,13 +26,13 @@ namespace LogicLayer.Management
         {
             return _iabsent.GetAbsentRequest();
         }
-        public void AcceptAbsenceRequest(Absent absent)
+        public void AcceptAbsenceRequest(DateTime startDate, DateTime endDate, string reason)
         {
-            _iabsent.AcceptAbsenceRequest(absent);
+            _iabsent.AcceptAbsenceRequest(startDate, endDate, reason);
         }
-        public void RejectAbsenceRequest(Absent absent)
+        public void RejectAbsenceRequest(int id)
         {
-            _iabsent.RejectAbsenceRequest(absent);
+            _iabsent.RejectAbsenceRequest(id);
         }
     }
 }
