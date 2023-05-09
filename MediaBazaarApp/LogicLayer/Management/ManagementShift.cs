@@ -96,8 +96,6 @@ namespace LogicLayer.Management
 
         public bool AutoSchedule(string selectedDate, bool isMorning, bool isAfternoon, bool isEvening, int numEmployees)
         {
-            List<Schedule> schedules = new List<Schedule>();
-
             try
             {
                 EmployeeManager employeeManager = new EmployeeManager(_employeeDAL);
@@ -109,26 +107,9 @@ namespace LogicLayer.Management
 
                 foreach (Employee employee in employees)
                 {
-                    if (isMorning)
-                    {
-                        Schedule newShift = new Schedule(null, employee, selectedDate, true, false, false);
-                        shiftAssigning.AddToShift(newShift);
-                        shiftCount++;
-                    }
-
-                    if (isAfternoon)
-                    {
-                        Schedule newShift = new Schedule(null, employee, selectedDate, false, true, false);
-                        shiftAssigning.AddToShift(newShift);
-                        shiftCount++;
-                    }
-
-                    if (isEvening)
-                    {
-                        Schedule newShift = new Schedule(null, employee, selectedDate, false, false, true);
-                        shiftAssigning.AddToShift(newShift);
-                        shiftCount++;
-                    }
+                    Schedule newShift = new Schedule(null, employee, selectedDate, isMorning, isAfternoon, isEvening);
+                    shiftAssigning.AddToShift(newShift);
+                    shiftCount++;
 
                     if (shiftCount >= numEmployees)
                     {
@@ -136,14 +117,12 @@ namespace LogicLayer.Management
                     }
                 }
 
-                return true;
+                return shiftCount > 0;
             }
             catch (Exception ex)
             {
                 throw new Exception(ex.Message);
             }
         }
-
-
     }
 }

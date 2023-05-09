@@ -37,21 +37,38 @@ namespace MediaBazaarApp
             int numberOfWeeks = (int)numericWeeks.Value;
             string startDate = DTscheduleFrom.Value.ToString("yyyy-MM-dd");
 
-            for (int dayOfWeek = 0; dayOfWeek < 7; dayOfWeek++)
-            {
-                for (int slot = 0; slot < 3; slot++)
-                {
-                    for (int shift = 0; shift < GetNumEmployeesForSlotAndShift(slot, dayOfWeek); shift++)
-                    {
-                        bool isMorning = slot == 0;
-                        bool isAfternoon = slot == 1;
-                        bool isEvening = slot == 2;
+            DateTime date = DateTime.Parse(startDate);
+            int daysUntilMonday = ((int)date.DayOfWeek - 1 + 7) % 7;
+            DateTime firstMonday = date.AddDays(-daysUntilMonday);
 
-                        shiftManager.AutoSchedule(startDate, isMorning, isAfternoon, isEvening, 1);
+            for (int week = 0; week < numberOfWeeks; week++)
+            {
+                for (int dayOfWeek = 0; dayOfWeek < 7; dayOfWeek++)
+                {
+                    for (int slot = 0; slot < 3; slot++)
+                    {
+                        for (int shift = 0; shift < GetNumEmployeesForSlotAndShift(slot, dayOfWeek); shift++)
+                        {
+                            bool isMorning = slot == 0;
+                            bool isAfternoon = slot == 1;
+                            bool isEvening = slot == 2;
+
+                            int numberAllowed = GetNumEmployeesForSlotAndShift(slot, dayOfWeek);
+
+                            string dateString = firstMonday.AddDays(dayOfWeek).ToString("yyyy-MM-dd");
+
+                            if (shiftManager.AutoSchedule(dateString, isMorning, isAfternoon, isEvening, numberAllowed))
+                            {
+                                break;
+                            }
+                        }
                     }
                 }
+
+                firstMonday = firstMonday.AddDays(7);
             }
-            MessageBox.Show("DONE!");
+
+            MessageBox.Show("The employees got assigned to the selected shifts for the selected dates successfully!");
         }
 
 
@@ -84,14 +101,13 @@ namespace MediaBazaarApp
         //    MessageBox.Show("The employees got assigned to the selected shifts for the selected dates successfully!");
         //}
 
-
-
-
-
         private int GetNumEmployeesForSlotAndShift(int slot, int shift)
         {
             string controlName = string.Format("numericUpDown{0}{0}", slot, shift);
-            NumericUpDown numericUpDown = FindNumericUpDownControl(this, "Monday", "Morning");
+            string[] timeOfDayLookup = new string[] { "Morning", "Evening", "Afternoon" };
+            string[] dayOfWeekLookup = new string[] { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" };
+
+            NumericUpDown numericUpDown = FindNumericUpDownControl(this, dayOfWeekLookup[shift], timeOfDayLookup[slot]);
 
             if (numericUpDown != null)
             {

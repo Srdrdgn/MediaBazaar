@@ -64,7 +64,7 @@ namespace MediaBazaarApp
             addUserControl(uc);
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void btnAssignAutomatic_Click(object sender, EventArgs e)
         {
             UC_AutomaticSchedule uc = new UC_AutomaticSchedule();
             addUserControl(uc);
