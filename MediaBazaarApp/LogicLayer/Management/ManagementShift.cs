@@ -94,7 +94,7 @@ namespace LogicLayer.Management
         //}
 
 
-        public List<Schedule> AutoSchedule(string selectedDate, bool isMorning, bool isAfternoon, bool isEvening, int numEmployees)
+        public bool AutoSchedule(string selectedDate, bool isMorning, bool isAfternoon, bool isEvening, int numEmployees)
         {
             List<Schedule> schedules = new List<Schedule>();
 
@@ -105,20 +105,45 @@ namespace LogicLayer.Management
 
                 employees = employeeManager.GetLeastWorkingEmployees();
 
-                for (int i = 0; i < numEmployees; i++)
+                int shiftCount = 0;
+
+                foreach (Employee employee in employees)
                 {
-                    Employee e = employees[i % employees.Count]; 
-                    Schedule newShift = new Schedule(null, e, selectedDate, isMorning, isAfternoon, isEvening);
-                    schedules.Add(newShift);
+                    if (isMorning)
+                    {
+                        Schedule newShift = new Schedule(null, employee, selectedDate, true, false, false);
+                        shiftAssigning.AddToShift(newShift);
+                        shiftCount++;
+                    }
+
+                    if (isAfternoon)
+                    {
+                        Schedule newShift = new Schedule(null, employee, selectedDate, false, true, false);
+                        shiftAssigning.AddToShift(newShift);
+                        shiftCount++;
+                    }
+
+                    if (isEvening)
+                    {
+                        Schedule newShift = new Schedule(null, employee, selectedDate, false, false, true);
+                        shiftAssigning.AddToShift(newShift);
+                        shiftCount++;
+                    }
+
+                    if (shiftCount >= numEmployees)
+                    {
+                        break;
+                    }
                 }
 
-                return schedules;
+                return true;
             }
             catch (Exception ex)
             {
                 throw new Exception(ex.Message);
             }
         }
+
 
     }
 }

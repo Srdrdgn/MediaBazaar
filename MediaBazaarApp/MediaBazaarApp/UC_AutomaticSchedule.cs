@@ -32,35 +32,57 @@ namespace MediaBazaarApp
         }
 
 
-
         private void button1_Click(object sender, EventArgs e)
         {
-            int numWeeks = (int)numericWeeks.Value;
-            string selectedDate = DTscheduleFrom.Value.ToString("yyyy-MM-dd");
-            int numEmployees = GetNumEmployeesForSlotAndShift(0, 0);
+            int numberOfWeeks = (int)numericWeeks.Value;
+            string startDate = DTscheduleFrom.Value.ToString("yyyy-MM-dd");
 
-            for (int week = 0; week < numWeeks; week++)
+            for (int dayOfWeek = 0; dayOfWeek < 7; dayOfWeek++)
             {
-                for (int shift = 0; shift < 7; shift++)
+                for (int slot = 0; slot < 3; slot++)
                 {
-                    for (int slot = 0; slot < 3; slot++)
+                    for (int shift = 0; shift < GetNumEmployeesForSlotAndShift(slot, dayOfWeek); shift++)
                     {
                         bool isMorning = slot == 0;
                         bool isAfternoon = slot == 1;
                         bool isEvening = slot == 2;
 
-                        List<Schedule> schedules = shiftManager.AutoSchedule(selectedDate, isMorning, isAfternoon, isEvening, numEmployees);
-                        foreach (Schedule newShift in schedules)
-                        {
-                            shiftManager.AddToShift(newShift);
-                        }
-                        return;
-                        MessageBox.Show($"Successfully assigned {numEmployees} employees to the selected shifts for the selected date!");
+                        shiftManager.AutoSchedule(startDate, isMorning, isAfternoon, isEvening, 1);
                     }
                 }
             }
-            MessageBox.Show("The employees got assigned to the selected shifts for the selected dates successfully!");
+            MessageBox.Show("DONE!");
         }
+
+
+        //private void button1_Click(object sender, EventArgs e)
+        //{
+        //    int numWeeks = (int)numericWeeks.Value;
+        //    string selectedDate = DTscheduleFrom.Value.ToString("yyyy-MM-dd");
+        //    int numEmployees = GetNumEmployeesForSlotAndShift(0, 0);
+
+        //    for (int week = 0; week < numWeeks; week++)
+        //    {
+        //        for (int shift = 0; shift < 7; shift++)
+        //        {
+        //            for (int slot = 0; slot < 3; slot++)
+        //            {
+        //                bool isMorning = slot == 0;
+        //                bool isAfternoon = slot == 1;
+        //                bool isEvening = slot == 2;
+
+        //                List<Schedule> schedules = shiftManager.AutoSchedule(selectedDate, isMorning, isAfternoon, isEvening, numEmployees);
+        //                foreach (Schedule newShift in schedules)
+        //                {
+        //                    shiftManager.AddToShift(newShift);
+        //                }
+        //                return;
+        //                MessageBox.Show($"Successfully assigned {numEmployees} employees to the selected shifts for the selected date!");
+        //            }
+        //        }
+        //    }
+        //    MessageBox.Show("The employees got assigned to the selected shifts for the selected dates successfully!");
+        //}
 
 
 
@@ -88,7 +110,7 @@ namespace MediaBazaarApp
             {
                 if (c is NumericUpDown numericUpDown)
                 {
-                    if (c.Name.ToString() == $"numeric{dayOfWeek}{timeOfDay}");
+                    if (c.Name.ToString() == $"numeric{dayOfWeek}{timeOfDay}")
                     {
                         return numericUpDown;
                     }

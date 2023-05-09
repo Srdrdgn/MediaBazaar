@@ -42,7 +42,7 @@ namespace MediaBazaarApp
 
         private void btnCreate_Click(object sender, EventArgs e)
         {
-            ManagementShift managementShift = new(_iShiftAssigning);
+            ManagementShift managementShift = new(_iShiftAssigning, _iEmployee);
             var stateuniqueshift = true;
 
             if (lBListOfEmployees.SelectedItem != null)
@@ -58,7 +58,6 @@ namespace MediaBazaarApp
                     bool afternoon = cKAfternoon.Checked;
                     bool evening = cKEvening.Checked;
 
-                    ManagementShift managementShift = new(_iShiftAssigning, _iEmployee);
 
                     if (cKCalendar.Checked)
                     {
