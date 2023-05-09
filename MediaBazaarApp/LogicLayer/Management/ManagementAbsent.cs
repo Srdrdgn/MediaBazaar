@@ -17,9 +17,10 @@ namespace LogicLayer.Management
             _iabsent = iabsent;
         }
 
-        public void AddAbsent(Absent absent)
+        public bool AddAbsent(Absent absent)
         {
-            _iabsent.AddAbsent(absent);
+            bool result = _iabsent.AddAbsent(absent);
+            return result;
         }
         public List<Absent> GetAbsentRequest()
         {
