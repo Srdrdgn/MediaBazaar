@@ -41,6 +41,16 @@ namespace MediaBazaarApp
             int daysUntilMonday = ((int)date.DayOfWeek - 1 + 7) % 7;
             DateTime firstMonday = date.AddDays(-daysUntilMonday);
 
+            // create method that adds all values from controls
+            // get amount of employees from database
+            // ıf not error
+
+
+
+
+
+
+
             for (int week = 0; week < numberOfWeeks; week++)
             {
                 for (int dayOfWeek = 0; dayOfWeek < 7; dayOfWeek++)
@@ -55,10 +65,19 @@ namespace MediaBazaarApp
 
                             int numberAllowed = GetNumEmployeesForSlotAndShift(slot, dayOfWeek);
 
-                            string dateString = firstMonday.AddDays(dayOfWeek).ToString("yyyy-MM-dd");
-
-                            if (shiftManager.AutoSchedule(dateString, isMorning, isAfternoon, isEvening, numberAllowed))
+                            if (numberAllowed <= employeeManager.GetAllEmployees().Count)
                             {
+                                string dateString = firstMonday.AddDays(dayOfWeek).ToString("yyyy-MM-dd");
+
+                                if (shiftManager.AutoSchedule(dateString, isMorning, isAfternoon, isEvening, numberAllowed))
+                                {
+                                    MessageBox.Show("The employees got assigned to the selected shifts for the selected dates successfully!");
+                                    break;
+                                }
+                            }
+                            else
+                            {
+                                MessageBox.Show("error");
                                 break;
                             }
                         }
@@ -68,7 +87,6 @@ namespace MediaBazaarApp
                 firstMonday = firstMonday.AddDays(7);
             }
 
-            MessageBox.Show("The employees got assigned to the selected shifts for the selected dates successfully!");
         }
 
 
@@ -116,7 +134,7 @@ namespace MediaBazaarApp
             }
             else
             {
-                throw new InvalidOperationException($"NumericUpDown control with name '{controlName}' not found.");
+                throw new InvalidOperationException($"'{controlName}' not found.");
             }
         }
 
