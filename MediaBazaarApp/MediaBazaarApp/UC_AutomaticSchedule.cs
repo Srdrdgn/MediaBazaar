@@ -41,15 +41,6 @@ namespace MediaBazaarApp
             int daysUntilMonday = ((int)date.DayOfWeek - 1 + 7) % 7;
             DateTime firstMonday = date.AddDays(-daysUntilMonday);
 
-            // create method that adds all values from controls
-            // get amount of employees from database
-            // ıf not error
-
-
-
-
-
-
 
             for (int week = 0; week < numberOfWeeks; week++)
             {
