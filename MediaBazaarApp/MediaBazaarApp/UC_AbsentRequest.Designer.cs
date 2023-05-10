@@ -41,10 +41,10 @@
             this.btnReject.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReject.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.999999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.btnReject.ForeColor = System.Drawing.Color.White;
-            this.btnReject.Location = new System.Drawing.Point(891, 439);
-            this.btnReject.Margin = new System.Windows.Forms.Padding(2, 4, 2, 4);
+            this.btnReject.Location = new System.Drawing.Point(780, 329);
+            this.btnReject.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.btnReject.Name = "btnReject";
-            this.btnReject.Size = new System.Drawing.Size(138, 47);
+            this.btnReject.Size = new System.Drawing.Size(121, 35);
             this.btnReject.TabIndex = 223;
             this.btnReject.Text = "Reject";
             this.btnReject.UseVisualStyleBackColor = false;
@@ -57,10 +57,10 @@
             this.btnAccept.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAccept.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.999999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.btnAccept.ForeColor = System.Drawing.Color.White;
-            this.btnAccept.Location = new System.Drawing.Point(336, 439);
-            this.btnAccept.Margin = new System.Windows.Forms.Padding(2, 4, 2, 4);
+            this.btnAccept.Location = new System.Drawing.Point(294, 329);
+            this.btnAccept.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.btnAccept.Name = "btnAccept";
-            this.btnAccept.Size = new System.Drawing.Size(138, 47);
+            this.btnAccept.Size = new System.Drawing.Size(121, 35);
             this.btnAccept.TabIndex = 222;
             this.btnAccept.Text = "Accept";
             this.btnAccept.UseVisualStyleBackColor = false;
@@ -68,26 +68,30 @@
             // 
             // dgvAbsenceRequests
             // 
+            this.dgvAbsenceRequests.AllowUserToAddRows = false;
+            this.dgvAbsenceRequests.AllowUserToDeleteRows = false;
             this.dgvAbsenceRequests.BackgroundColor = System.Drawing.Color.White;
             this.dgvAbsenceRequests.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvAbsenceRequests.Location = new System.Drawing.Point(203, 83);
+            this.dgvAbsenceRequests.Location = new System.Drawing.Point(199, 58);
+            this.dgvAbsenceRequests.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvAbsenceRequests.Name = "dgvAbsenceRequests";
+            this.dgvAbsenceRequests.ReadOnly = true;
             this.dgvAbsenceRequests.RowHeadersWidth = 51;
             this.dgvAbsenceRequests.RowTemplate.Height = 29;
-            this.dgvAbsenceRequests.Size = new System.Drawing.Size(943, 311);
+            this.dgvAbsenceRequests.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvAbsenceRequests.Size = new System.Drawing.Size(850, 233);
             this.dgvAbsenceRequests.TabIndex = 224;
             // 
             // UC_AbsentRequest
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.Controls.Add(this.dgvAbsenceRequests);
             this.Controls.Add(this.btnReject);
             this.Controls.Add(this.btnAccept);
-            this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "UC_AbsentRequest";
-            this.Size = new System.Drawing.Size(1337, 563);
+            this.Size = new System.Drawing.Size(1170, 422);
             this.Load += new System.EventHandler(this.UC_AbsentRequest_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvAbsenceRequests)).EndInit();
             this.ResumeLayout(false);

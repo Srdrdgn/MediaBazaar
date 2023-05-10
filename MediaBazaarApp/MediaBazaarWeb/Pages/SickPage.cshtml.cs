@@ -33,6 +33,8 @@ namespace MediaBazaarWeb.Pages
 
         [BindProperty]
         public string Reason { get; set; }
+        [BindProperty]
+        public string status { get; set; }
 
         public void OnGet()
         {
@@ -67,7 +69,7 @@ namespace MediaBazaarWeb.Pages
             DateOnly endDate = DateOnly.FromDateTime(EndDate);
             string enddate = endDate.ToString("yyyy-MM-dd");
 
-            Absent absent = new(0, new(id, null, null), Convert.ToDateTime(startdate), Convert.ToDateTime(enddate), Reason);
+            Absent absent = new(0, new(id, null, null), Convert.ToDateTime(startdate), Convert.ToDateTime(enddate), Reason, status);
             bool success = managementAbsent.AddAbsent(absent);
 
             if (success)
@@ -76,7 +78,6 @@ namespace MediaBazaarWeb.Pages
                 return RedirectToPage("/SickPage");
             }
             return Page();
-            //TODO: Add success message, saying "Your request was submited"
         }
     }
 }

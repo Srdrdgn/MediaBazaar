@@ -11,7 +11,7 @@ namespace LogicLayer.Interface
     {
         public bool AddAbsent(Absent absent);
         public List<Absent> GetAbsentRequest();
-        public void AcceptAbsenceRequest( DateTime startDate, DateTime endDate, string reason);
+        public void AcceptAbsenceRequest(int employeeID, DateTime startDate, DateTime endDate, string reason);
         public void RejectAbsenceRequest(int id);
     }
 }

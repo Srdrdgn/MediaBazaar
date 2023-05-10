@@ -22,6 +22,7 @@ namespace MediaBazaarApp
         IAbsent absentDAL = new AbsentDAL();
         public EmployeeManager employeeManager;
         public ManagementAbsent managementAbsent;
+       
         public Absent absent = new Absent();
         public UC_AbsentRequest()
         {
@@ -32,8 +33,13 @@ namespace MediaBazaarApp
 
         private void UC_AbsentRequest_Load(object sender, EventArgs e)
         {
-            dgvAbsenceRequests.DataSource = managementAbsent.GetAbsentRequest();
-            
+            dgvAbsenceRequests.DataSource = managementAbsent.GetAbsentRequest();//lbAbsentRequests
+            List<Absent> absent = managementAbsent.GetAbsentRequest();
+            //foreach (Absent a in absent)
+            //{
+            //    lbAbsentRequests.Items.Add(a);
+            //}
+
         }
         private void RefreshDataGrid()
         {
@@ -42,7 +48,15 @@ namespace MediaBazaarApp
             dgvAbsenceRequests.Update();
             dgvAbsenceRequests.Refresh();
         }
-
+        public static List<DateTime> EachDay(DateTime start, DateTime end, int interval = 1)
+        {
+            List<DateTime> dates = new List<DateTime>();
+            for (DateTime date = start; date <= end; date = date.AddDays(interval))
+            {
+                dates.Add(date);
+            }
+            return dates;
+        }
         private void btnAccept_Click(object sender, EventArgs e)
         {
             if (absent == null)
@@ -51,9 +65,32 @@ namespace MediaBazaarApp
             }
             else
             {
-                managementAbsent.AcceptAbsenceRequest((DateTime)dgvAbsenceRequests.CurrentRow.Cells["startDate"].Value, (DateTime)dgvAbsenceRequests.CurrentRow.Cells["endDate"].Value, (string)dgvAbsenceRequests.CurrentRow.Cells["reason"].Value);
+                //TODO: add status to absent and make it changeable (pending, accepted, rejected), 
+
+                managementAbsent.AcceptAbsenceRequest((int)dgvAbsenceRequests.CurrentRow.Cells["Id"].Value, (DateTime)dgvAbsenceRequests.CurrentRow.Cells["startDate"].Value, (DateTime)dgvAbsenceRequests.CurrentRow.Cells["endDate"].Value, (string)dgvAbsenceRequests.CurrentRow.Cells["reason"].Value);
                 MessageBox.Show("The absence was approved"); //TODO: NULL on the DAL employeeID
-                                RefreshDataGrid();
+                RefreshDataGrid();
+
+                //Absent absent = (Absent)lbAbsentRequests.SelectedItem;
+                //List<Absent> AssignedEmployees = managementAbsent.GetAbsentRequest().Where(x => x.Employee.Id == absent.Employee.employeeId).ToList();
+                //foreach (DateTime day in EachDay(absent.StartDate, absent.EndDate))
+                //{
+
+                //    absent = new Absent(null, absent.Employee, day, day, null);
+
+
+                //    if (AssignedEmployees.Any(o => o.Date == day.ToString("MM/dd/yyyy")))
+                //    {
+                //        MessageBox.Show($"This employee is already assigned on this date: {day.ToString("dd/MM/yyyy")}!");
+                //    }
+                //    else
+                //    {
+                //        managementShift.AddToShift(schedule);
+                //        //MessageBox.Show($"Successfully added to shift {employee.Name} on date {day.ToString("dd/MM/yyyy")}");
+                //    }
+                //}
+                //TODO: Remove employee from absent days, managementShift.DeleteShift on the sheduled dates
+
             }
             
             
@@ -68,7 +105,7 @@ namespace MediaBazaarApp
             else
             {
                 managementAbsent.RejectAbsenceRequest((int)dgvAbsenceRequests.CurrentRow.Cells["id"].Value);
-                MessageBox.Show("The absence was rejected");
+                MessageBox.Show("The absence was rejected");//TODO: send mail to the employee regarding the absence
                 RefreshDataGrid();
             }
             
