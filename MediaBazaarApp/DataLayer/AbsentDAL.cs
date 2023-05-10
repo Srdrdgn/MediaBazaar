@@ -18,12 +18,13 @@ namespace DataLayer
         {
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
-                string sql = "insert into absent (employeeID, startDate, endDate, reason) values (@employeeID, @startDate, @endDate, @reason);";
+                string sql = "insert into Absent (employeeID, startDate, endDate, reason, status) values (@employeeID, @startDate, @endDate, @reason, @status);";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@employeeID", absent.Employee.Id);
                 cmd.Parameters.AddWithValue("@startDate", absent.StartDate);
                 cmd.Parameters.AddWithValue("@endDate", absent.EndDate);
                 cmd.Parameters.AddWithValue("@reason", absent.Reason);
+                cmd.Parameters.AddWithValue("@status", "Pending");
 
                 conn.Open();
                 
@@ -56,26 +57,28 @@ namespace DataLayer
                     _absentRequest = new Absent();
                     _absentRequest.Id = dr.GetInt32("id");
                     //_absentRequest.Employee.employeeId = dr.GetInt32("employeeID");
-                    _absentRequest.StartDate = dr.GetDateTime("startDate");//GetDateTime
+                    _absentRequest.StartDate = dr.GetDateTime("startDate");
                     _absentRequest.EndDate = dr.GetDateTime("endDate");
                     _absentRequest.Reason = dr.GetString("reason");
+                    _absentRequest.status = dr.GetString("status");
                     absentRequests.Add(_absentRequest);
                 }
                 return absentRequests;
             }
         }
-        public void AcceptAbsenceRequest(DateTime startDate, DateTime endDate, string reason)
+        public void AcceptAbsenceRequest(int employeeID, DateTime startDate, DateTime endDate, string reason)
         {
             try
             {
                 using (SqlConnection conn = DataBaseConnection.CreateConnection())
                 {
-                    string sql = "INSERT INTO absent(startDate, endDate, reason) VALUES(@startDate, @endDate, @reason)";
+                    string sql = "UPDATE absent SET startDate=@startDate, endDate=@endDate, reason=@reason, status=@status WHERE id=@id";
                     SqlCommand cmd = new SqlCommand(sql, conn);
-                    //cmd.Parameters.AddWithValue("@employeeID", employeeID); 
+                    cmd.Parameters.AddWithValue("@id", employeeID); 
                     cmd.Parameters.AddWithValue("@startDate", startDate);
                     cmd.Parameters.AddWithValue("@endDate", endDate);
                     cmd.Parameters.AddWithValue("@reason", reason);
+                    cmd.Parameters.AddWithValue("@status", "Accepted");
 
                     conn.Open();
                     cmd.ExecuteNonQuery();

@@ -26,9 +26,9 @@ namespace LogicLayer.Management
         {
             return _iabsent.GetAbsentRequest();
         }
-        public void AcceptAbsenceRequest(DateTime startDate, DateTime endDate, string reason)
+        public void AcceptAbsenceRequest(int employeeID, DateTime startDate, DateTime endDate, string reason)
         {
-            _iabsent.AcceptAbsenceRequest(startDate, endDate, reason);
+            _iabsent.AcceptAbsenceRequest(employeeID, startDate, endDate, reason);
         }
         public void RejectAbsenceRequest(int id)
         {
