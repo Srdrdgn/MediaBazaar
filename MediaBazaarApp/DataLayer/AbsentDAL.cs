@@ -66,14 +66,16 @@ namespace DataLayer
                 return absentRequests;
             }
         }
-        public List<Absent> GetAbsenceDatesbyEmployee()
+
+        public List<Absent> GetAbsenceDatesbyEmployee(Employee employee)
         {
             List<Absent> absentRequests = new List<Absent>();
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
-                string sql = "SELECT starDate, endDate FROM Absent ORDER BY employeeID";
+                string sql = "SELECT id, employeeID, startDate, endDate, status FROM Absent where employeeID=@id and status='Accepted' ORDER BY employeeID";
 
                 SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@id", employee.employeeId);
                 conn.Open();
 
                 Absent _absentRequest = new Absent();
@@ -86,13 +88,14 @@ namespace DataLayer
                     _absentRequest.Employee.employeeId = dr.GetInt32("employeeID");
                     _absentRequest.StartDate = dr.GetDateTime("startDate");
                     _absentRequest.EndDate = dr.GetDateTime("endDate");
-                    _absentRequest.Reason = dr.GetString("reason");
                     _absentRequest.status = dr.GetString("status");
                     absentRequests.Add(_absentRequest);
                 }
                 return absentRequests;
             }
         }
+
+
         public void AcceptAbsenceRequest(int employeeID, DateTime startDate, DateTime endDate, string reason)
         {
             try

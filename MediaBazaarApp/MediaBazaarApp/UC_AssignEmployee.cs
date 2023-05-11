@@ -3,6 +3,7 @@ using LogicLayer;
 using LogicLayer.Container;
 using LogicLayer.Interface;
 using LogicLayer.Management;
+using Syncfusion.Windows.Forms.Chart;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -19,6 +20,7 @@ namespace MediaBazaarApp
     {
         IEmployeeDAL _iEmployee = new DALEmployeeAdministration();
         IShiftAssigning _iShiftAssigning = new DALShiftAssigning();
+        IAbsent _iAbsent = new AbsentDAL();
         private Employee employee = new Employee();
 
         public UC_AssignEmployee()
@@ -40,16 +42,35 @@ namespace MediaBazaarApp
             return dates;
         }
 
-        private void btnCreate_Click(object sender, EventArgs e)
+        private void cKCalendar_CheckedChanged_1(object sender, EventArgs e)
+        {
+            if (cKCalendar.Checked)
+            {
+                monthCalendar.Visible = true;
+                dTAssignSchedule.Visible = false;
+            }
+            else
+            {
+                monthCalendar.Visible = false;
+                dTAssignSchedule.Visible = true;
+            }
+        }
+
+        private void btnCreate_Click_1(object sender, EventArgs e)
         {
             ManagementShift managementShift = new(_iShiftAssigning);
+            ManagementAbsent managementAbsent = new(_iAbsent);
             var stateuniqueshift = true;
+            Nullable<DateTime> nextDay = null;
+            Nullable<DateTime> forcheckingDay = null;
 
             if (lBListOfEmployees.SelectedItem != null)
             {
                 Employee employee = (Employee)lBListOfEmployees.SelectedItem;
                 List<Schedule> AssignedEmployees = managementShift.AssignedEmployees().Where(x => x.Employee.Id == employee.employeeId).ToList();
-
+                List<DateTime> AbsentAcceptDays = new();
+                List<DateTime> NormalDays = new();
+                List<DateTime> AvailableDaysToSchedule = new();
 
                 if (cKMorning.Checked != false || cKAfternoon.Checked != false || cKEvening.Checked != false)
                 {
@@ -72,9 +93,29 @@ namespace MediaBazaarApp
                             }
                             else
                             {
-                                managementShift.AddToShift(schedule);
-                                MessageBox.Show($"Successfully added to shift {employee.Name} on date {day.ToString("dd/MM/yyyy")}");
+                                NormalDays.Add(day);
                             }
+                        }
+
+                        foreach (var item in managementAbsent.GetAbsenceDatesbyEmployee(employee))
+                        {
+                            foreach (DateTime absentday in EachDay(item.StartDate, item.EndDate))
+                            {
+                                AbsentAcceptDays.Add(absentday);
+                            }
+                        }
+
+                        AvailableDaysToSchedule = NormalDays.Except(AbsentAcceptDays).ToList();
+                        foreach (var item in AbsentAcceptDays)
+                        {
+                            MessageBox.Show($"This employee is absent on this date: {item.ToString("dd/MM/yyyy")}!");
+                        }
+                        foreach (var item in AvailableDaysToSchedule)
+                        {
+                            string dateselectedschedulerange = item.ToString("yyyy-MM-dd");
+                            Schedule schedule = new Schedule(null, employee, dateselectedschedulerange, morning, afternoon, evening);
+                            managementShift.AddToShift(schedule);
+                            MessageBox.Show($"Successfully added to shift {employee.Name} on date {item.ToString("dd/MM/yyyy")}");
                         }
                     }
                     else
@@ -107,20 +148,6 @@ namespace MediaBazaarApp
             else
             {
                 MessageBox.Show("You have not selected any employees!");
-            }
-        }
-
-        private void cKCalendar_CheckedChanged(object sender, EventArgs e)
-        {
-            if (cKCalendar.Checked)
-            {
-                monthCalendar.Visible = true;
-                dTAssignSchedule.Visible = false;
-            }
-            else
-            {
-                monthCalendar.Visible = false;
-                dTAssignSchedule.Visible = true;
             }
         }
     }

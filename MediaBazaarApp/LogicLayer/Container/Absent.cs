@@ -9,7 +9,7 @@ namespace LogicLayer.Container
     public class Absent
     {
         public int? Id { get; set; }
-        public Employee Employee { get; set; }
+        public Employee Employee { get; set; } = new();
         public DateTime StartDate { get; set;  }
         public DateTime EndDate { get; set;  }
         public string? Reason { get;  set; }
