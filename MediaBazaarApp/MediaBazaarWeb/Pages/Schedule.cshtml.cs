@@ -21,9 +21,12 @@ namespace MediaBazaarWeb.Pages
         IShiftAssigning iShiftAssigning = new DALShiftAssigning();
         ManagementShift managerShift;
 
+        IEmployeeDAL managerEmployee = new DALEmployeeAdministration();
+      
+
         public void OnGet()
         {
-            managerShift = new ManagementShift(iShiftAssigning);
+            managerShift = new ManagementShift(iShiftAssigning, managerEmployee);
             List<Event> Events = new();
 
             foreach (var item in managerShift.AssignedEmployees())

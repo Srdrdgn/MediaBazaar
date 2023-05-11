@@ -79,6 +79,7 @@ namespace MediaBazaarApp
                     bool afternoon = cKAfternoon.Checked;
                     bool evening = cKEvening.Checked;
 
+
                     if (cKCalendar.Checked)
                     {
                         SelectionRange selectionRange = monthCalendar.SelectionRange;

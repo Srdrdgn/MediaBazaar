@@ -15,6 +15,10 @@ namespace LogicLayer.Container
         public bool Morning { get; private set; }
         public bool Afternoon { get; private set; }
         public bool Evening { get; private set; }
+        public object Id1 { get; }
+        public List<Employee> LeastWorkingEmployee { get; }
+        public DateTime CurrentDate { get; }
+       
 
         public Schedule(int? _id, Employee _employee, string _date, bool _morning, bool _afternoon, bool _evening)
         {
@@ -25,6 +29,8 @@ namespace LogicLayer.Container
             Evening = _evening;
             Id = _id;
         }
+
+        
 
         public override string ToString()
         {

@@ -46,47 +46,42 @@
             // 
             // txtEditCategory
             // 
-            this.txtEditCategory.Location = new System.Drawing.Point(746, 466);
-            this.txtEditCategory.Margin = new System.Windows.Forms.Padding(2);
+            this.txtEditCategory.Location = new System.Drawing.Point(1212, 746);
             this.txtEditCategory.Name = "txtEditCategory";
-            this.txtEditCategory.Size = new System.Drawing.Size(193, 27);
+            this.txtEditCategory.Size = new System.Drawing.Size(311, 39);
             this.txtEditCategory.TabIndex = 19;
             // 
             // txtEditStocks
             // 
-            this.txtEditStocks.Location = new System.Drawing.Point(746, 374);
-            this.txtEditStocks.Margin = new System.Windows.Forms.Padding(2);
+            this.txtEditStocks.Location = new System.Drawing.Point(1212, 598);
             this.txtEditStocks.Name = "txtEditStocks";
-            this.txtEditStocks.Size = new System.Drawing.Size(193, 27);
+            this.txtEditStocks.Size = new System.Drawing.Size(311, 39);
             this.txtEditStocks.TabIndex = 18;
             // 
             // label4
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label4.Location = new System.Drawing.Point(615, 464);
-            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label4.Location = new System.Drawing.Point(999, 742);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(108, 26);
+            this.label4.Size = new System.Drawing.Size(166, 39);
             this.label4.TabIndex = 17;
             this.label4.Text = "Category";
             // 
             // txtEditPrice
             // 
-            this.txtEditPrice.Location = new System.Drawing.Point(343, 466);
-            this.txtEditPrice.Margin = new System.Windows.Forms.Padding(2);
+            this.txtEditPrice.Location = new System.Drawing.Point(557, 746);
             this.txtEditPrice.Name = "txtEditPrice";
-            this.txtEditPrice.Size = new System.Drawing.Size(193, 27);
+            this.txtEditPrice.Size = new System.Drawing.Size(311, 39);
             this.txtEditPrice.TabIndex = 16;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label3.Location = new System.Drawing.Point(226, 462);
-            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label3.Location = new System.Drawing.Point(367, 739);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(67, 26);
+            this.label3.Size = new System.Drawing.Size(102, 39);
             this.label3.TabIndex = 15;
             this.label3.Text = "Price";
             // 
@@ -94,10 +89,9 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label2.Location = new System.Drawing.Point(615, 372);
-            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label2.Location = new System.Drawing.Point(999, 595);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(72, 26);
+            this.label2.Size = new System.Drawing.Size(110, 39);
             this.label2.TabIndex = 14;
             this.label2.Text = "Stock";
             // 
@@ -106,10 +100,9 @@
             this.btnEditProduct.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(130)))), ((int)(((byte)(130)))));
             this.btnEditProduct.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.btnEditProduct.ForeColor = System.Drawing.Color.White;
-            this.btnEditProduct.Location = new System.Drawing.Point(394, 539);
-            this.btnEditProduct.Margin = new System.Windows.Forms.Padding(2);
+            this.btnEditProduct.Location = new System.Drawing.Point(640, 862);
             this.btnEditProduct.Name = "btnEditProduct";
-            this.btnEditProduct.Size = new System.Drawing.Size(387, 45);
+            this.btnEditProduct.Size = new System.Drawing.Size(629, 72);
             this.btnEditProduct.TabIndex = 13;
             this.btnEditProduct.Text = "Update";
             this.btnEditProduct.UseVisualStyleBackColor = false;
@@ -117,20 +110,18 @@
             // 
             // txtEditProductName
             // 
-            this.txtEditProductName.Location = new System.Drawing.Point(343, 376);
-            this.txtEditProductName.Margin = new System.Windows.Forms.Padding(2);
+            this.txtEditProductName.Location = new System.Drawing.Point(557, 602);
             this.txtEditProductName.Name = "txtEditProductName";
-            this.txtEditProductName.Size = new System.Drawing.Size(193, 27);
+            this.txtEditProductName.Size = new System.Drawing.Size(311, 39);
             this.txtEditProductName.TabIndex = 12;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.125F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label1.Location = new System.Drawing.Point(226, 374);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Location = new System.Drawing.Point(367, 598);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(75, 26);
+            this.label1.Size = new System.Drawing.Size(114, 39);
             this.label1.TabIndex = 11;
             this.label1.Text = "Name";
             // 
@@ -141,10 +132,9 @@
             this.btnEditProductFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnEditProductFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.999999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.btnEditProductFilter.ForeColor = System.Drawing.Color.White;
-            this.btnEditProductFilter.Location = new System.Drawing.Point(715, 38);
-            this.btnEditProductFilter.Margin = new System.Windows.Forms.Padding(2);
+            this.btnEditProductFilter.Location = new System.Drawing.Point(1162, 61);
             this.btnEditProductFilter.Name = "btnEditProductFilter";
-            this.btnEditProductFilter.Size = new System.Drawing.Size(121, 34);
+            this.btnEditProductFilter.Size = new System.Drawing.Size(197, 54);
             this.btnEditProductFilter.TabIndex = 181;
             this.btnEditProductFilter.Text = "Filter";
             this.btnEditProductFilter.UseVisualStyleBackColor = false;
@@ -152,19 +142,19 @@
             // 
             // txtEditProductSearch
             // 
-            this.txtEditProductSearch.Location = new System.Drawing.Point(451, 40);
-            this.txtEditProductSearch.Margin = new System.Windows.Forms.Padding(4);
+            this.txtEditProductSearch.Location = new System.Drawing.Point(733, 64);
+            this.txtEditProductSearch.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.txtEditProductSearch.Name = "txtEditProductSearch";
-            this.txtEditProductSearch.Size = new System.Drawing.Size(240, 27);
+            this.txtEditProductSearch.Size = new System.Drawing.Size(388, 39);
             this.txtEditProductSearch.TabIndex = 180;
             // 
             // panel12
             // 
             this.panel12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(130)))), ((int)(((byte)(130)))));
-            this.panel12.Location = new System.Drawing.Point(451, 69);
-            this.panel12.Margin = new System.Windows.Forms.Padding(4);
+            this.panel12.Location = new System.Drawing.Point(733, 110);
+            this.panel12.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.panel12.Name = "panel12";
-            this.panel12.Size = new System.Drawing.Size(240, 2);
+            this.panel12.Size = new System.Drawing.Size(390, 3);
             this.panel12.TabIndex = 179;
             // 
             // label6
@@ -172,27 +162,25 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.label6.ForeColor = System.Drawing.Color.Black;
-            this.label6.Location = new System.Drawing.Point(362, 41);
-            this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label6.Location = new System.Drawing.Point(588, 66);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(94, 26);
+            this.label6.Size = new System.Drawing.Size(144, 39);
             this.label6.TabIndex = 178;
             this.label6.Text = "Search:";
             // 
             // lbEditProduct
             // 
             this.lbEditProduct.FormattingEnabled = true;
-            this.lbEditProduct.ItemHeight = 20;
-            this.lbEditProduct.Location = new System.Drawing.Point(151, 106);
-            this.lbEditProduct.Margin = new System.Windows.Forms.Padding(2);
+            this.lbEditProduct.ItemHeight = 32;
+            this.lbEditProduct.Location = new System.Drawing.Point(245, 170);
             this.lbEditProduct.Name = "lbEditProduct";
-            this.lbEditProduct.Size = new System.Drawing.Size(902, 224);
+            this.lbEditProduct.Size = new System.Drawing.Size(1463, 356);
             this.lbEditProduct.TabIndex = 182;
             this.lbEditProduct.SelectedIndexChanged += new System.EventHandler(this.lbEditProduct_SelectedIndexChanged);
             // 
             // UC_EditProduct
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(13F, 32F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.Controls.Add(this.lbEditProduct);
@@ -209,9 +197,8 @@
             this.Controls.Add(this.btnEditProduct);
             this.Controls.Add(this.txtEditProductName);
             this.Controls.Add(this.label1);
-            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "UC_EditProduct";
-            this.Size = new System.Drawing.Size(1160, 614);
+            this.Size = new System.Drawing.Size(1885, 982);
             this.Load += new System.EventHandler(this.UC_EditProduct_Load);
             this.ResumeLayout(false);
             this.PerformLayout();

@@ -27,14 +27,22 @@ namespace MediaBazaarApp
          
         private void btnSubmitProduct_Click(object sender, EventArgs e)
         {
-            string productName = txtProductName.Text;
-            int stocks = Convert.ToInt32(txtStocks.Text);
-            Decimal price = Convert.ToDecimal(txtPrice.Text);
-            string category = txtCategory.Text;
+            try
+            {
+                string productName = txtProductName.Text;
+                int stocks = Convert.ToInt32(txtStocks.Text);
+                Decimal price = Convert.ToDecimal(txtPrice.Text);
+                string category = txtCategory.Text;
 
-            manager.createProduct(productName, stocks, price, category);
+                manager.createProduct(productName, stocks, price, category);
 
-            MessageBox.Show("The product has added to the system !");
+                MessageBox.Show("The product has added to the system !");
+            }
+            catch
+            {
+                MessageBox.Show("Please careful about the format !");
+            }
+           
         }
 
         private void UC_AddProduct_Load(object sender, EventArgs e)

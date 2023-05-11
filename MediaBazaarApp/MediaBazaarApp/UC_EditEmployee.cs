@@ -85,7 +85,7 @@ namespace MediaBazaarApp
                     cbxEditEmpDepartment.Text != String.Empty &&
                     tbxEditEmpWorkLoad.Text != String.Empty)
                 {
-                    employeeEditSelected.emergencyCont =tbxUpdateEmerCont.Text;
+                    employeeEditSelected.emergencyCont = tbxUpdateEmerCont.Text;
                     employeeEditSelected.Address = tbxUpdateEmpAdress.Text;
                     employeeEditSelected.BSN = Convert.ToInt64(tbxUpdateEmpBSN.Text);
                     employeeEditSelected.City = tbxUpdateEmpCity.Text;

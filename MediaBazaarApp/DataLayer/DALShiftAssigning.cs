@@ -21,7 +21,9 @@ namespace DataLayer
         {
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
-                string sql = "insert into schedule (employeeid, date, morning, afternoon, evening) values (@employeeid, @date, @morning, @afternoon, @evening);";
+                conn.Open();
+
+                string sql = "insert into Schedule (employeeid, date, morning, afternoon, evening) values (@employeeid, @date, @morning, @afternoon, @evening);";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@employeeid", schedule.Employee.employeeId);
                 cmd.Parameters.AddWithValue("@date", schedule.Date);
@@ -29,7 +31,6 @@ namespace DataLayer
                 cmd.Parameters.AddWithValue("@afternoon", schedule.Afternoon);
                 cmd.Parameters.AddWithValue("@evening", schedule.Evening);
 
-                conn.Open();
                 cmd.ExecuteNonQuery();
             }
         }
