@@ -36,11 +36,14 @@ namespace MediaBazaarApp
         {
             int numberOfWeeks = (int)numericWeeks.Value;
             string startDate = DTscheduleFrom.Value.ToString("yyyy-MM-dd");
+            bool isSuccess = false;
+
 
             DateTime date = DateTime.Parse(startDate);
             int daysUntilMonday = ((int)date.DayOfWeek - 1 + 7) % 7;
             DateTime firstMonday = date.AddDays(-daysUntilMonday);
 
+            int scheduledCount = 0;
 
             for (int week = 0; week < numberOfWeeks; week++)
             {
@@ -62,7 +65,8 @@ namespace MediaBazaarApp
 
                                 if (shiftManager.AutoSchedule(dateString, isMorning, isAfternoon, isEvening, numberAllowed))
                                 {
-                                    MessageBox.Show("The employees got assigned to the selected shifts for the selected dates successfully!");
+                                    scheduledCount++;
+                                    isSuccess = true;
                                     break;
                                 }
                             }
@@ -73,6 +77,14 @@ namespace MediaBazaarApp
                             }
                         }
                     }
+                }
+                if (isSuccess)
+                {
+                    MessageBox.Show($"Employees got assigned to the selected shifts successfully!");
+                }
+                else
+                {
+                    MessageBox.Show($"No employees got assigned");
                 }
 
                 firstMonday = firstMonday.AddDays(7);
