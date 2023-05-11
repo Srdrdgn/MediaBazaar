@@ -20,6 +20,10 @@ namespace LogicLayer.Management
             _employeeDAL = employeeDAL;
         }
 
+        public ManagementShift(IShiftAssigning _shiftAssigning)
+        {
+            shiftAssigning = _shiftAssigning;
+        }
 
         public void AddToShift(Schedule schedule)
         {
@@ -101,7 +105,7 @@ namespace LogicLayer.Management
                 EmployeeManager employeeManager = new EmployeeManager(_employeeDAL);
                 List<Employee> employees = new List<Employee>();
 
-                employees = employeeManager.GetLeastWorkingEmployees();
+                //employees = employeeManager.GetLeastWorkingEmployees();
 
                 int shiftCount = 0;
 
