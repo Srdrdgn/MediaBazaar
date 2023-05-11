@@ -36,6 +36,12 @@
             </div>
             <br/>
             <button type="submit" class="btn btn-primary" asp-page-handler="Absence">Save</button>
+            @if (TempData.ContainsKey("Message"))
+            {
+                <div class="alert alert-success">
+                    <strong>Success!</strong> @TempData["Message"]
+                </div>
+            }
         </div>
     </div>
 </form>
