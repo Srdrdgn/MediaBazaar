@@ -83,23 +83,20 @@ namespace LogicLayer.Management
             employeeDAL.UpdatePassword(email, password, passwordSalt);
         }
 
-        //public List<Employee> GetLeastWorkingEmployees()
-        //{
-        //    //List<Employee> employee = employeeDAL.GetLeastWorkingEmployees();
-        //    //return employee;
-
-        //    return employeeDAL.GetLeastWorkingEmployees();
-        //}
-        //public List<Employee> GetEmployees(List<int> IDs)
-        //{
-        //    List<Employee> employees = employeeDAL.GetEmployees(IDs);
-        //    return employees;
-        //}
-        //public Employee GetEmployee(int id)
-        //{
-        //    Employee employee = employeeDAL.GetEmployee(id);
-        //    return employee;
-        //}
+        public List<Employee> GetLeastWorkingEmployees()
+        {
+            return employeeDAL.GetLeastWorkingEmployees();
+        }
+        public List<Employee> GetEmployees(List<int> IDs)
+        {
+            List<Employee> employees = employeeDAL.GetEmployees(IDs);
+            return employees;
+        }
+        public Employee GetEmployee(int id)
+        {
+            Employee employee = employeeDAL.GetEmployee(id);
+            return employee;
+        }
 
     }
 }

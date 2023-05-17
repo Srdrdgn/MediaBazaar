@@ -105,7 +105,7 @@ namespace LogicLayer.Management
                 EmployeeManager employeeManager = new EmployeeManager(_employeeDAL);
                 List<Employee> employees = new List<Employee>();
 
-                //employees = employeeManager.GetLeastWorkingEmployees();
+                employees = employeeManager.GetLeastWorkingEmployees();
 
                 int shiftCount = 0;
 
