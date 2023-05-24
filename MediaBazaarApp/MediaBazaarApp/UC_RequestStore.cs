@@ -75,7 +75,7 @@ namespace MediaBazaarApp
 
             UpdateCartListBox();
             tbQuantity.Clear();*/
-            Product product = (Product)lbxProducts.SelectedItem; // Cast the selected item to Product
+            /*Product product = (Product)lbxProducts.SelectedItem; // Cast the selected item to Product
             int quantity = int.Parse(tbQuantity.Text);
 
             if (product != null)
@@ -92,6 +92,38 @@ namespace MediaBazaarApp
 
                 UpdateCartListBox();
                 tbQuantity.Clear();
+            }*/
+            Product product = (Product)lbxProducts.SelectedItem;
+            int quantity;
+
+            if (int.TryParse(tbQuantity.Text, out quantity))
+            {
+                if (quantity > 0)
+                {
+                    if (product != null)
+                    {
+                        string productName = product.ProductName;
+                        if (cartItems.ContainsKey(productName))
+                        {
+                            cartItems[productName] += quantity;
+                        }
+                        else
+                        {
+                            cartItems.Add(productName, quantity);
+                        }
+
+                        UpdateCartListBox();
+                        tbQuantity.Clear();
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Please enter a valid quantity greater than 0.");
+                }
+            }
+            else
+            {
+                MessageBox.Show("Please enter a valid numeric quantity.");
             }
         }
 
