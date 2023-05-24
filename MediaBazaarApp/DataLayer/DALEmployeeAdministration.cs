@@ -287,7 +287,7 @@ namespace DataLayer
                 try
                 {
                     conn.Open();
-                    string sql = "SELECT Employee.id, COUNT(Schedule.employeeid) AS COUNT FROM Employee LEFT JOIN Schedule ON Schedule.employeeid = Employee.id GROUP BY Employee.id ORDER BY COUNT ASC";
+                    string sql = "SELECT Employee.id, COUNT(Schedule.employeeid) AS COUNT FROM Employee LEFT JOIN Schedule ON Schedule.employeeid = Employee.id WHERE Employee.IsManager = 0 AND Employee.employeeStatus = 'Active' GROUP BY Employee.id ORDER BY COUNT ASC";
                     SqlCommand cmd = new SqlCommand(sql, conn);
 
                     SqlDataReader rd = cmd.ExecuteReader();
