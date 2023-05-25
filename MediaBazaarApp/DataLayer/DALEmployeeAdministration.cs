@@ -288,12 +288,13 @@ namespace DataLayer
                 try
                 {
                     conn.Open();
-                    string sql = "SELECT Employee.id, COUNT(Schedule.employeeid) AS COUNT FROM Employee " +
+                    string sql = " SELECT Employee.id, COUNT(Schedule.employeeid) AS COUNT " +
+                        "FROM Employee " +
                         "LEFT JOIN Schedule ON Schedule.employeeid = Employee.id " +
                         "LEFT JOIN Absent ON Absent.employeeid = Employee.id " +
                         "WHERE Employee.IsManager = 0 " +
-                        "AND Employee.employeeStatus = 'Active' " +
-                        "AND Absent.status IN ('Rejected', 'Pending')" +
+                        "AND Employee.employeeStatus = 'Active'" +
+                        " AND (Absent.status IS NULL OR Absent.status IN ('Rejected', 'Pending'))" +
                         "GROUP BY Employee.id " +
                         "ORDER BY COUNT ASC;";
                     
