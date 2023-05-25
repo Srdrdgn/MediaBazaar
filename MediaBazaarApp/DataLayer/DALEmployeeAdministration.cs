@@ -10,6 +10,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Net;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace DataLayer
@@ -287,11 +288,15 @@ namespace DataLayer
                 try
                 {
                     conn.Open();
-                    string sql = "SELECT Employee.id, COUNT(Schedule.employeeid) AS COUNT FROM Employee" +
-                        " LEFT JOIN Schedule ON Schedule.employeeid = Employee.id " +
+                    string sql = "SELECT Employee.id, COUNT(Schedule.employeeid) AS COUNT FROM Employee " +
+                        "LEFT JOIN Schedule ON Schedule.employeeid = Employee.id " +
                         "LEFT JOIN Absent ON Absent.employeeid = Employee.id " +
-                        "WHERE Employee.IsManager = 0 AND Employee.employeeStatus = 'Active' AND Absent.status = 'Accepted' " +
-                        "GROUP BY Employee.id ORDER BY COUNT ASC;";
+                        "WHERE Employee.IsManager = 0 " +
+                        "AND Employee.employeeStatus = 'Active' " +
+                        "AND Absent.status IN ('Rejected', 'Pending')" +
+                        "GROUP BY Employee.id " +
+                        "ORDER BY COUNT ASC;";
+                    
                     SqlCommand cmd = new SqlCommand(sql, conn);
 
                     SqlDataReader rd = cmd.ExecuteReader();
