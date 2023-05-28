@@ -104,7 +104,14 @@ namespace MediaBazaarApp
                         {
                             foreach (DateTime absentday in EachDay(item.StartDate, item.EndDate))
                             {
-                                AbsentAcceptDays.Add(absentday);
+                                foreach (DateTime days in EachDay(selectionRange.Start, selectionRange.End))
+                                {
+                                    if (absentday == days)
+                                    {
+                                        AbsentAcceptDays.Add(absentday);
+                                        break;
+                                    }
+                                }
                             }
                         }
 
