@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -71,6 +72,7 @@ namespace MediaBazaarApp
                 List<DateTime> AbsentAcceptDays = new();
                 List<DateTime> NormalDays = new();
                 List<DateTime> AvailableDaysToSchedule = new();
+                string AvailbaleDayToSchedule = null;
 
                 if (cKMorning.Checked != false || cKAfternoon.Checked != false || cKEvening.Checked != false)
                 {
@@ -123,21 +125,29 @@ namespace MediaBazaarApp
                     {
                         dateselected = dTAssignSchedule.Value.ToString("yyyy-MM-dd");
                         Schedule schedule = new Schedule(null, employee, dateselected, morning, afternoon, evening);
-                        foreach (var item in managementShift.AssignedEmployees())
+
+                        foreach (var item in managementAbsent.GetAbsenceDatesbyEmployee(employee))
                         {
-                            if (item.Employee.Id == employee.employeeId && item.Date == dTAssignSchedule.Value.ToString("MM/dd/yyyy"))
+                            foreach (DateTime absentday in EachDay(item.StartDate, item.EndDate))
                             {
-                                stateuniqueshift = false;
+                                AbsentAcceptDays.Add(absentday);
                             }
                         }
-                        if (stateuniqueshift)
+
+                        AvailbaleDayToSchedule = dateselected;
+
+                        if (AbsentAcceptDays.Contains(Convert.ToDateTime(AvailbaleDayToSchedule)))
                         {
-                            managementShift.AddToShift(schedule);
-                            MessageBox.Show($"Successfully added to shift {employee.Name} on date {dTAssignSchedule.Value.ToString("dd/MM/yyyy")}");
+                            DateTime date = DateTime.ParseExact(AvailbaleDayToSchedule, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+                            MessageBox.Show($"This employee is absent on this date: {date.ToString("dd/MM/yyyy")}!");
                         }
-                        else
+
+                        if (!AbsentAcceptDays.Contains(Convert.ToDateTime(AvailbaleDayToSchedule)))
                         {
-                            MessageBox.Show($"This employee is already assigned on this date: {dTAssignSchedule.Value.ToString("dd/MM/yyyy")}!");
+                            string dateselectedschedulerange = AvailbaleDayToSchedule;
+                            Schedule anotherschedule = new Schedule(null, employee, dateselectedschedulerange, morning, afternoon, evening);
+                            managementShift.AddToShift(anotherschedule);
+                            MessageBox.Show($"Successfully added to shift {employee.Name} on date {dTAssignSchedule.Value.ToString("dd/MM/yyyy")}");
                         }
                     }
                 }
