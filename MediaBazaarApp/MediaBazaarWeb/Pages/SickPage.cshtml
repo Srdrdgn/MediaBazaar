@@ -6,7 +6,7 @@
 <form method="post">
     <div class="parent">
         <div class="div1"> 
-    <h1>Sick Page</h1>
+    <h1>Sick Leave</h1>
     @foreach (var item in Model.AssignedEmployees)
     {
         if (item.Employee.Id == Convert.ToInt32(User.FindFirst("id").Value))
@@ -16,7 +16,7 @@
             {
                 Model.checkforshifttoday++;
                 <input type="hidden" name="scheduleValue" value=@item.Id />
-                        <input type="submit" class="btn btn-primary" value="Submit Sickness"></input>
+                        <input type="submit" class="btn btn-primary" value="Submit"></input>
             }
         }
     }
@@ -26,7 +26,7 @@
     }
         </div>
         <div class="div2"> 
-            <h1>Absence</h1> <div class="form-group">
+            <h1>Absence to Leave</h1> <div class="form-group">
                 <label>Start Leave</label>
                 <input asp-for="StartDate" type="date" class="form-control" />
                 <label>End Leave</label>
