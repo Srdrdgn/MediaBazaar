@@ -37,9 +37,9 @@ namespace LogicLayer.Container
 
         public void createChart(WinChartViewer viewer)
         {
-            XYChart c = new XYChart(500, 450);
+            XYChart c = new XYChart(800, 750);
 
-            c.setPlotArea(45, 40, 380, 260, 0xffffff, 0xffffff, 0xaaaaaa);
+            c.setPlotArea(45, 40, 680, 260, 0xffffff, 0xffffff, 0xaaaaaa);
 
 
             c.addTitle("Sick Employees");
@@ -48,7 +48,6 @@ namespace LogicLayer.Container
 
             c.addBarLayer(data, 0x00ff00).set3D();
             c.xAxis().setLabels(labels);
-
             c.setBackground(Chart.Transparent);
 
             BarLayer layer = c.addBarLayer2(Chart.Side);
