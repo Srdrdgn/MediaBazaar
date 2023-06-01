@@ -64,14 +64,19 @@ namespace MediaBazaarWeb.Pages
         public IActionResult OnPostAbsence(int scheduleValue)
         {
             managementAbsent = new(iAbsent);
+            EmployeeManager employeeManager = new(iEmployee);
+
+
+
             int id = Convert.ToInt32(User.FindFirst("id").Value);
+            Employee employee = employeeManager.GetEmployee(id);
             DateOnly startDate = DateOnly.FromDateTime(StartDate);
             string startdate = startDate.ToString("yyyy-MM-dd");
 
             DateOnly endDate = DateOnly.FromDateTime(EndDate);
             string enddate = endDate.ToString("yyyy-MM-dd");
 
-            Absent absent = new(0, new(id, null, null), Convert.ToDateTime(startdate), Convert.ToDateTime(enddate), Reason, status);
+            Absent absent = new(0, Convert.ToDateTime(startdate), Convert.ToDateTime(enddate), Reason, status, employee);
             bool success = managementAbsent.AddAbsent(absent);
 
             if (success)

@@ -11,6 +11,13 @@ namespace LogicLayer.Container
 {
     public class EmailHandler : IEmailHandler
     {
+        private IEmailHandler _emailHandler;
+        public EmailHandler(IEmailHandler emailHandler)
+        {
+            _emailHandler = emailHandler;
+        }
+
+
         public bool SendMail(string emailTo, string subject, string body)
         {
             MailMessage message = new MailMessage();
