@@ -20,8 +20,10 @@ namespace MediaBazaarApp
     {
         IEmployeeDAL employeeDAL = new DALEmployeeAdministration();
         IAbsent absentDAL = new AbsentDAL();
+        IEmailHandler mailHandler/* = new EmailHandler()*/;
         public EmployeeManager employeeManager;
         public ManagementAbsent managementAbsent;
+        public EmailHandler emailHandler;
        
         public Absent absent = new Absent();
         public UC_AbsentRequest()
@@ -29,16 +31,18 @@ namespace MediaBazaarApp
             InitializeComponent();
             employeeManager = new EmployeeManager(employeeDAL);
             managementAbsent = new ManagementAbsent(absentDAL);
+            mailHandler = new EmailHandler(mailHandler);
         }
 
         private void UC_AbsentRequest_Load(object sender, EventArgs e)
         {
-            dgvAbsenceRequests.DataSource = managementAbsent.GetAbsentRequest();//lbAbsentRequests
-            List<Absent> absent = managementAbsent.GetAbsentRequest();
-            //foreach (Absent a in absent)
-            //{
-            //    lbAbsentRequests.Items.Add(a);
-            //}
+            dgvAbsenceRequests.DataSource = managementAbsent.GetAbsentRequest();
+            //lbAbsentRequests
+            //List<Absent> absent = managementAbsent.GetAbsentRequest();
+            ////foreach (Absent a in absent)
+            ////{
+            ////    lbAbsentRequests.Items.Add(a);
+            ////}
 
         }
         private void RefreshDataGrid()
@@ -61,39 +65,23 @@ namespace MediaBazaarApp
         {
             if (absent == null)
             {
-                MessageBox.Show("Please select an order from the list");
+                MessageBox.Show("Please select an Absence Request from the list");
             }
             else
             {
-                //TODO: add status to absent and make it changeable (pending, accepted, rejected), 
 
                 managementAbsent.AcceptAbsenceRequest((int)dgvAbsenceRequests.CurrentRow.Cells["Id"].Value, (DateTime)dgvAbsenceRequests.CurrentRow.Cells["startDate"].Value, (DateTime)dgvAbsenceRequests.CurrentRow.Cells["endDate"].Value, (string)dgvAbsenceRequests.CurrentRow.Cells["reason"].Value);
                 MessageBox.Show("The absence was approved"); //TODO: NULL on the DAL employeeID
                 RefreshDataGrid();
-
-                //Absent absent = (Absent)lbAbsentRequests.SelectedItem;
-                //List<Absent> AssignedEmployees = managementAbsent.GetAbsentRequest().Where(x => x.Employee.Id == absent.Employee.employeeId).ToList();
-                //foreach (DateTime day in EachDay(absent.StartDate, absent.EndDate))
-                //{
-
-                //    absent = new Absent(null, absent.Employee, day, day, null);
-
-
-                //    if (AssignedEmployees.Any(o => o.Date == day.ToString("MM/dd/yyyy")))
-                //    {
-                //        MessageBox.Show($"This employee is already assigned on this date: {day.ToString("dd/MM/yyyy")}!");
-                //    }
-                //    else
-                //    {
-                //        managementShift.AddToShift(schedule);
-                //        //MessageBox.Show($"Successfully added to shift {employee.Name} on date {day.ToString("dd/MM/yyyy")}");
-                //    }
-                //}
-                //TODO: Remove employee from absent days, managementShift.DeleteShift on the sheduled dates
+                ////emailHandler.SendMail((int)dgvAbsenceRequests.CurrentRow.Cells["Id"].Value, "Your Absence was accepted",
+                ////    $"Dear {tbxEmpName.Text}, " +
+                ////               $"Welcome to MediaBazaar! \n";
+                ////+$"These are your login details: Email: {tbxEmpMail.Text} Password: Passw0rd \n" +
+                ////$"please use it on our website: website here";);
 
             }
-            
-            
+
+
         }
 
         private void btnReject_Click(object sender, EventArgs e)

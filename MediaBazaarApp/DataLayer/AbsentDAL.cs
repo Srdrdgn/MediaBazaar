@@ -41,26 +41,32 @@ namespace DataLayer
         }
         public List<Absent> GetAbsentRequest()
         {
-            List<Absent> absentRequests = new List<Absent>();
+            
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
-                string sql = "SELECT * FROM Absent ORDER BY id";
+                string sql = @"SELECT [Absent].id, Employee.employeeName, Employee.email, startDate, endDate, reason, status FROM Absent 
+                               INNER JOIN Employee ON Employee.id = Absent.employeeID  ";
 
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 conn.Open();
 
-                Absent _absentRequest = new Absent();
+                
+                List<Absent> absentRequests = new List<Absent>();
                 SqlDataReader dr = cmd.ExecuteReader();
 
                 while (dr.Read())
                 {
-                    _absentRequest = new Absent();
-                    _absentRequest.Id = dr.GetInt32("id");
+                    Employee employee;
+                    //_absentRequest = new Absent();
+                    //_absentRequest.Id = dr.GetInt32("id");
                     //_absentRequest.Employee.employeeId = dr.GetInt32("employeeID");
-                    _absentRequest.StartDate = dr.GetDateTime("startDate");
-                    _absentRequest.EndDate = dr.GetDateTime("endDate");
-                    _absentRequest.Reason = dr.GetString("reason");
-                    _absentRequest.status = dr.GetString("status");
+                    //_absentRequest.Employee.employeeEmail = dr.GetString("email");
+                    //_absentRequest.StartDate = dr.GetDateTime("startDate");
+                    //_absentRequest.EndDate = dr.GetDateTime("endDate");
+                    //_absentRequest.Reason = dr.GetString("reason");
+                    //_absentRequest.status = dr.GetString("status");
+                    employee = new Employee(dr[1].ToString(), dr[2].ToString());
+                    Absent _absentRequest = new Absent(Convert.ToInt32(dr[0]), Convert.ToDateTime(dr[3]), Convert.ToDateTime(dr[4]), dr[5].ToString(), dr[6].ToString(), employee);
                     absentRequests.Add(_absentRequest);
                 }
                 return absentRequests;
