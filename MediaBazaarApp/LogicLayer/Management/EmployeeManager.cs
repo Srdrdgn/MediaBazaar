@@ -31,7 +31,10 @@ namespace LogicLayer.Management
         {
             return employeeDAL.GetAllEmployeesNoManager();
         }
-
+        public Employee[] GetAllHRManagers()
+        {
+            return employeeDAL.GetAllHRManagers();
+        }
         public Employee GetEmployeeByEmail(string email)
         {
             return employeeDAL.GetEmployeeByEmail(email);

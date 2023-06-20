@@ -15,11 +15,13 @@ namespace MediaBazaarWeb.Pages
     {
         ISickEmployeeDAL iSickEmployeeDAL = new SickEmployeeDAL();
         ManagerSickEmployee managerSickEmployee;
-
         IShiftAssigning iShiftAssigning = new DALShiftAssigning();
+        IEmployeeDAL EmployeeDAL = new DALEmployeeAdministration();
         ManagementShift managerShift;
-
-        IEmployeeDAL iEmployee = new DALEmployeeAdministration();
+        EmailHandler emailSender;
+        IEmailHandler emailHandler;
+        IEmployeeDAL _iEmployee = new DALEmployeeAdministration();
+        EmployeeManager employeeManager;
 
         IAbsent iAbsent = new AbsentDAL();
         ManagementAbsent managementAbsent;
@@ -37,34 +39,48 @@ namespace MediaBazaarWeb.Pages
         public string Reason { get; set; }
         [BindProperty]
         public string status { get; set; }
+        
+        public DateTime todaysDate = DateTime.Now;
+        public SickPageModel()
+        {
+            employeeManager = new EmployeeManager(_iEmployee);
+            emailSender = new EmailHandler(emailHandler);
+        }
 
         public void OnGet()
         {
-            managerShift = new ManagementShift(iShiftAssigning, iEmployee);
+            managerShift = new ManagementShift(iShiftAssigning, _iEmployee);
             AssignedEmployees = managerShift.AssignedEmployees();
-
+            
             StartDate = DateTime.Now.Date;
             EndDate = DateTime.Now.Date;
         }
 
-        public IActionResult OnPost(int scheduleValue) 
+        public IActionResult OnPost(int scheduleValue, Employee[] employees) 
         {
-            managerShift = new ManagementShift(iShiftAssigning, iEmployee);
+            managerShift = new ManagementShift(iShiftAssigning, _iEmployee);
             managerSickEmployee = new(iSickEmployeeDAL);
-            var idUser = User.FindFirst("id").Value;
-            Employee employee = new(Convert.ToInt32(idUser), null, null);
+            int userID = Convert.ToInt32(User.FindFirst("id").Value);
+            Employee employee = employeeManager.GetEmployee(userID);
             managerSickEmployee.AddSick(employee, DateTime.Now);
 
             Schedule schedule = new(scheduleValue, null, null, false, false, false);
-            managerShift.DeleteShift(schedule);
+            
+            employees = employeeManager.GetAllHRManagers();
 
+            emailSender.SendMailtoHR(employees, "Rescheduling Needed",
+                $"Dear HR Manager,\n\n" +
+                $"The employee {employee.Name} (ID: {employee.employeeId}) from the {employee.EmpDepartment.ToLower()} department called in sick.\n" +
+                $"Please schedule somebody to cover his/her shift\n\n" +
+                $"Thank you,\nMedia Bazaar");
+            managerShift.DeleteShift(schedule);
             return RedirectToPage("/SickPage");
         }
 
         public IActionResult OnPostAbsence(int scheduleValue)
         {
             managementAbsent = new(iAbsent);
-            EmployeeManager employeeManager = new(iEmployee);
+            EmployeeManager employeeManager = new(_iEmployee);
 
 
 
@@ -81,7 +97,7 @@ namespace MediaBazaarWeb.Pages
 
             if (success)
             {
-                TempData["Message"] = "You have submitted your absence";//TODO: check why it doesn't show the message
+                TempData["Message"] = "You have submitted your absence";
                 return RedirectToPage("/SickPage");
             }
             return Page();

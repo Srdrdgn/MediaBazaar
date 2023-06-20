@@ -102,7 +102,30 @@ namespace DataLayer
                 return employees;
             }
         }
+        public Employee[] GetAllHRManagers()
+        {
+            List<Employee> employees = new List<Employee>();
+            using (SqlConnection conn = DataBaseConnection.CreateConnection())
+            {
+                string sql = "SELECT id, email, isManager FROM Employee Where isManager = 1 ORDER BY id";
 
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                conn.Open();
+
+                Employee employee = new();
+                SqlDataReader dr = cmd.ExecuteReader();
+
+                while (dr.Read())
+                {
+                    employee = new Employee();
+                    employee.employeeId = dr.GetInt32("id");
+                    employee.employeeEmail = dr.GetString("email");
+                    employee.isManager = dr.GetBoolean("isManager");
+                    employees.Add(employee);
+                }
+                return employees.ToArray();
+            }
+        }
         public Employee GetEmployeeByEmail(string email)
         {
             Employee employee = new Employee();
