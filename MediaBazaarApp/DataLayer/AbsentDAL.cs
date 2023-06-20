@@ -110,7 +110,7 @@ namespace DataLayer
                 {
                     string sql = "UPDATE absent SET startDate=@startDate, endDate=@endDate, reason=@reason, status=@status WHERE id=@id";
                     SqlCommand cmd = new SqlCommand(sql, conn);
-                    cmd.Parameters.AddWithValue("@id", employeeID); 
+                    cmd.Parameters.AddWithValue("@id", employeeID);
                     cmd.Parameters.AddWithValue("@startDate", startDate);
                     cmd.Parameters.AddWithValue("@endDate", endDate);
                     cmd.Parameters.AddWithValue("@reason", reason);
@@ -146,5 +146,6 @@ namespace DataLayer
             }
             
         }
+        
     }
 }
