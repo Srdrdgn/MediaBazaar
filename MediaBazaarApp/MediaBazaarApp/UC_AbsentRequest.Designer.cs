@@ -71,16 +71,16 @@
             this.dgvAbsenceRequests.AllowUserToAddRows = false;
             this.dgvAbsenceRequests.AllowUserToDeleteRows = false;
             this.dgvAbsenceRequests.BackgroundColor = System.Drawing.Color.White;
-            this.dgvAbsenceRequests.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvAbsenceRequests.Location = new System.Drawing.Point(199, 58);
+            this.dgvAbsenceRequests.Location = new System.Drawing.Point(158, 58);
             this.dgvAbsenceRequests.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvAbsenceRequests.Name = "dgvAbsenceRequests";
             this.dgvAbsenceRequests.ReadOnly = true;
             this.dgvAbsenceRequests.RowHeadersWidth = 51;
             this.dgvAbsenceRequests.RowTemplate.Height = 29;
             this.dgvAbsenceRequests.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvAbsenceRequests.Size = new System.Drawing.Size(850, 233);
-            this.dgvAbsenceRequests.TabIndex = 224;
+            this.dgvAbsenceRequests.Size = new System.Drawing.Size(874, 233);
+            this.dgvAbsenceRequests.StandardTab = true;
+            this.dgvAbsenceRequests.TabIndex = 350;
             // 
             // UC_AbsentRequest
             // 

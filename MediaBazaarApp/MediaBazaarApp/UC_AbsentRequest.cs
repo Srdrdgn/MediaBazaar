@@ -31,7 +31,7 @@ namespace MediaBazaarApp
             InitializeComponent();
             employeeManager = new EmployeeManager(employeeDAL);
             managementAbsent = new ManagementAbsent(absentDAL);
-            mailHandler = new EmailHandler(mailHandler);
+            emailHandler = new EmailHandler(mailHandler);
         }
 
         private void UC_AbsentRequest_Load(object sender, EventArgs e)
@@ -71,14 +71,15 @@ namespace MediaBazaarApp
             {
 
                 managementAbsent.AcceptAbsenceRequest((int)dgvAbsenceRequests.CurrentRow.Cells["Id"].Value, (DateTime)dgvAbsenceRequests.CurrentRow.Cells["startDate"].Value, (DateTime)dgvAbsenceRequests.CurrentRow.Cells["endDate"].Value, (string)dgvAbsenceRequests.CurrentRow.Cells["reason"].Value);
-                MessageBox.Show("The absence was approved"); //TODO: NULL on the DAL employeeID
+                Employee employee = (Employee)dgvAbsenceRequests.CurrentRow.Cells["Employee"].Value;
+                
+                
+                emailHandler.SendMail(employee.employeeEmail, "Your Absence was accepted",
+                $"Dear employee,\n\n" +
+                $"Your Absence was accepted during the period of  {(DateTime)dgvAbsenceRequests.CurrentRow.Cells["startDate"].Value} to {(DateTime)dgvAbsenceRequests.CurrentRow.Cells["endDate"].Value}\n\n" +
+                $"Thank you,\n Media Bazaar");
+                MessageBox.Show("The absence was approved, an email was sent to the Employee");
                 RefreshDataGrid();
-                ////emailHandler.SendMail((int)dgvAbsenceRequests.CurrentRow.Cells["Id"].Value, "Your Absence was accepted",
-                ////    $"Dear {tbxEmpName.Text}, " +
-                ////               $"Welcome to MediaBazaar! \n";
-                ////+$"These are your login details: Email: {tbxEmpMail.Text} Password: Passw0rd \n" +
-                ////$"please use it on our website: website here";);
-
             }
 
 
@@ -88,12 +89,18 @@ namespace MediaBazaarApp
         {
             if (absent == null)
             {
-                MessageBox.Show("Please select an order from the list");
+                MessageBox.Show("Please select an Absence Request from the list");
             }
             else
             {
                 managementAbsent.RejectAbsenceRequest((int)dgvAbsenceRequests.CurrentRow.Cells["id"].Value);
-                MessageBox.Show("The absence was rejected");//TODO: send mail to the employee regarding the absence
+                Employee employee = (Employee)dgvAbsenceRequests.CurrentRow.Cells["Employee"].Value;
+
+                emailHandler.SendMail(employee.employeeEmail, "Your Absence was Rejected",
+                $"Dear employee,\n\n" +
+                $"Your Absence was denied during the period of  {(DateTime)dgvAbsenceRequests.CurrentRow.Cells["startDate"].Value} to {(DateTime)dgvAbsenceRequests.CurrentRow.Cells["endDate"].Value}\n\n" +
+                $"Thank you,\n Media Bazaar");
+                MessageBox.Show("The absence was rejected, an email was sent to the Employee");
                 RefreshDataGrid();
             }
             
