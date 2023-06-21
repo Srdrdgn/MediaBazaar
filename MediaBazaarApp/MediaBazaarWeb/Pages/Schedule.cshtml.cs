@@ -15,14 +15,9 @@ namespace MediaBazaarWeb.Pages
     [Authorize]
     public class ScheduleModel : PageModel
     {
-        ISickEmployeeDAL iSickEmployeeDAL = new SickEmployeeDAL();
-        ManagerSickEmployee managerSickEmployee;
-
-        IShiftAssigning iShiftAssigning = new DALShiftAssigning();
-        ManagementShift managerShift;
-
-        IEmployeeDAL managerEmployee = new DALEmployeeAdministration();
-      
+        private readonly IShiftAssigning iShiftAssigning = new DALShiftAssigning();
+        private readonly IEmployeeDAL managerEmployee = new DALEmployeeAdministration();
+        private ManagementShift managerShift;
 
         public void OnGet()
         {
@@ -71,7 +66,6 @@ namespace MediaBazaarWeb.Pages
 
                     Events.Add(_event);
                 }
-                string test = JsonConvert.SerializeObject(Events);
 
                 ViewData["Events"] = JsonConvert.SerializeObject(Events);
             }

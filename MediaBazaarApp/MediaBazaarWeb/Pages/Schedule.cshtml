@@ -54,20 +54,11 @@
                         }
                     }
                 },
-                events: @Html.Raw(ViewData["Events"])
-                @if (true)
-                {
-            
-                }
+                events: [@Html.Raw(ViewData["Events"])]
             });
 
             calendar.render();
         });
-
-
-
-
-
 
     </script>
 </head>
