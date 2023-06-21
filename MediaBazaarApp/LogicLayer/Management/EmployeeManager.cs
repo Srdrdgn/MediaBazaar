@@ -81,9 +81,9 @@ namespace LogicLayer.Management
             employeeDAL.DeleteEmployee(employee);
         }
 
-        public void UpdatePassword(string email, string password, string passwordSalt)
+        public bool UpdatePassword(string email, string password, string passwordSalt)
         {
-            employeeDAL.UpdatePassword(email, password, passwordSalt);
+            return employeeDAL.UpdatePassword(email, password, passwordSalt);
         }
 
         public List<Employee> GetLeastWorkingEmployees()

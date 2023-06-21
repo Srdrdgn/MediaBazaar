@@ -287,10 +287,12 @@ namespace DataLayer
             }
         }
 
-        public void UpdatePassword(string email, string password, string salt)
+        public bool UpdatePassword(string email, string password, string salt)
         {
             using (SqlConnection conn = DataBaseConnection.CreateConnection())
             {
+                conn.Open();
+
                 string sql = "UPDATE Employee SET EmployeePassword=@EmployeePassword, employeePasswordSalt=@employeePasswordSalt WHERE email=@email";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
@@ -298,9 +300,15 @@ namespace DataLayer
                 cmd.Parameters.AddWithValue("EmployeePassword", password);
                 cmd.Parameters.AddWithValue("employeePasswordSalt", salt);
 
-                conn.Open();
-                cmd.ExecuteNonQuery();
+                int rowsAffected = cmd.ExecuteNonQuery();
+
+                if (rowsAffected == 1)
+                {
+                    return true;
+                }
             }
+
+            return false;
         }
 
         public List<Employee> GetLeastWorkingEmployees()
