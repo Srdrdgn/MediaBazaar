@@ -21,6 +21,8 @@ namespace MediaBazaarApp
         EmployeeManager employeeManager;
         IShiftAssigning _shiftAssigning = new DALShiftAssigning();
         ManagementShift shiftManager;
+        IAbsent _absentDAL = new AbsentDAL();
+        ManagementAbsent absentManager;
         private NumericUpDown[,] numericUpDownArray = new NumericUpDown[7,3];
 
 
@@ -28,7 +30,8 @@ namespace MediaBazaarApp
         {
             InitializeComponent();
             employeeManager = new EmployeeManager(_employeeDAL);
-            shiftManager = new ManagementShift(_shiftAssigning, _employeeDAL);
+            shiftManager = new ManagementShift(_shiftAssigning, _employeeDAL, _absentDAL);
+            absentManager = new ManagementAbsent(_absentDAL);
         }
 
 
@@ -59,7 +62,7 @@ namespace MediaBazaarApp
 
                             int numberAllowed = GetNumEmployeesForSlotAndShift(slot, dayOfWeek);
 
-                            if (numberAllowed <= employeeManager.GetAllEmployees().Count)
+                            if (numberAllowed <= employeeManager.GetLeastWorkingEmployees().Count)
                             {
                                 string dateString = firstMonday.AddDays(dayOfWeek).ToString("yyyy-MM-dd");
 
@@ -72,7 +75,7 @@ namespace MediaBazaarApp
                             }
                             else
                             {
-                                MessageBox.Show("error");
+                                MessageBox.Show("Error, Not enough workers available to assign!");
                                 break;
                             }
                         }

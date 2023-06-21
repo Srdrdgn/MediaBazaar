@@ -12,7 +12,14 @@ namespace LogicLayer.Management
     {
         private IShiftAssigning shiftAssigning;
         private IEmployeeDAL _employeeDAL;
+        private IAbsent absentDAL;
 
+        public ManagementShift(IShiftAssigning _shiftAssigning, IEmployeeDAL employeeDAL, IAbsent absent)
+        {
+            shiftAssigning = _shiftAssigning;
+            _employeeDAL = employeeDAL;
+            absentDAL = absent;
+        }
 
         public ManagementShift(IShiftAssigning _shiftAssigning, IEmployeeDAL employeeDAL)
         {
@@ -73,6 +80,18 @@ namespace LogicLayer.Management
             }
         }
 
+        public List<Schedule> ReadShiftsByDate(string date)
+        {
+            try
+            {
+                return shiftAssigning.ReadShiftsByDate(date);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
         //public bool AutoSchedule(string date, bool morning, bool afternoon, bool evening)
         //{
 
@@ -111,13 +130,17 @@ namespace LogicLayer.Management
 
                 foreach (Employee employee in employees)
                 {
-                    Schedule newShift = new Schedule(null, employee, selectedDate, isMorning, isAfternoon, isEvening);
-                    shiftAssigning.AddToShift(newShift);
-                    shiftCount++;
-
-                    if (shiftCount >= numEmployees)
+                    if (!IsEmployeeOnAbsentLeave(employee, selectedDate)
+                        && !IsEmployeeScheduled(employee, selectedDate, isMorning, isAfternoon, isEvening))
                     {
-                        break;
+                        Schedule newShift = new Schedule(null, employee, selectedDate, isMorning, isAfternoon, isEvening);
+                        shiftAssigning.AddToShift(newShift);
+                        shiftCount++;
+
+                        if (shiftCount >= numEmployees)
+                        {
+                            break;
+                        }
                     }
                 }
 
@@ -127,6 +150,46 @@ namespace LogicLayer.Management
             {
                 throw new Exception(ex.Message);
             }
+        }
+
+        private bool IsEmployeeOnAbsentLeave(Employee employee, string date)
+        {
+            List<Absent> absentLeaves = absentDAL.GetAbsenceDatesbyEmployee(employee);
+
+            foreach (Absent absentLeave in absentLeaves)
+            {
+                if (absentLeave.Employee.Id == employee.Id
+                    && IsDateWithinRange(date, absentLeave.StartDate, absentLeave.EndDate))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private bool IsEmployeeScheduled(Employee employee, string date, bool isMorning, bool isAfternoon, bool isEvening)
+        {
+            List<Schedule> existingSchedules = ReadShiftsByDate(date);
+
+            foreach (Schedule schedule in existingSchedules)
+            {
+                if (schedule.Employee.Id == employee.Id &&
+                    schedule.Morning == isMorning &&
+                    schedule.Afternoon == isAfternoon &&
+                    schedule.Evening == isEvening)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private bool IsDateWithinRange(string date, DateTime startDate, DateTime endDate)
+        {
+            DateTime currentDate = DateTime.Parse(date);
+            return currentDate >= startDate && currentDate <= endDate;
         }
     }
 }

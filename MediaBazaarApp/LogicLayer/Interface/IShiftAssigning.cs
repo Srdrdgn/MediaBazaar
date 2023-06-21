@@ -14,5 +14,6 @@ namespace LogicLayer.Interface
         public void EditShift(Schedule schedule);
         public void DeleteShift(Schedule schedule);
         public List<Schedule> AssignedEmployees();
+        public List<Schedule> ReadShiftsByDate(string date);
     }
 }
