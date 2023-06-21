@@ -43,21 +43,13 @@ namespace MediaBazaarApp
             return dates;
         }
 
-        private void cKCalendar_CheckedChanged_1(object sender, EventArgs e)
-        {
-            if (cKCalendar.Checked)
-            {
-                monthCalendar.Visible = true;
-                dTAssignSchedule.Visible = false;
-            }
-            else
-            {
-                monthCalendar.Visible = false;
-                dTAssignSchedule.Visible = true;
-            }
-        }
+        
+        
 
-        private void btnCreate_Click_1(object sender, EventArgs e)
+        
+            
+
+        private void btnCreate_Click(object sender, EventArgs e)
         {
             ManagementShift managementShift = new(_iShiftAssigning);
             ManagementAbsent managementAbsent = new(_iAbsent);
@@ -168,5 +160,20 @@ namespace MediaBazaarApp
                 MessageBox.Show("You have not selected any employees!");
             }
         }
+
+        private void cKCalendar_CheckedChanged(object sender, EventArgs e)
+        {
+            if (cKCalendar.Checked)
+            {
+                monthCalendar.Visible = true;
+                dTAssignSchedule.Visible = false;
+            }
+            else
+            {
+                monthCalendar.Visible = false;
+                dTAssignSchedule.Visible = true;
+            }
+        }
     }
 }
+

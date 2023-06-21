@@ -42,9 +42,10 @@
             // cKEvening
             // 
             this.cKEvening.AutoSize = true;
-            this.cKEvening.Location = new System.Drawing.Point(7, 395);
+            this.cKEvening.Location = new System.Drawing.Point(6, 296);
+            this.cKEvening.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cKEvening.Name = "cKEvening";
-            this.cKEvening.Size = new System.Drawing.Size(83, 24);
+            this.cKEvening.Size = new System.Drawing.Size(68, 19);
             this.cKEvening.TabIndex = 16;
             this.cKEvening.Text = "Evening";
             this.cKEvening.UseVisualStyleBackColor = true;
@@ -52,9 +53,10 @@
             // cKAfternoon
             // 
             this.cKAfternoon.AutoSize = true;
-            this.cKAfternoon.Location = new System.Drawing.Point(7, 365);
+            this.cKAfternoon.Location = new System.Drawing.Point(6, 274);
+            this.cKAfternoon.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cKAfternoon.Name = "cKAfternoon";
-            this.cKAfternoon.Size = new System.Drawing.Size(98, 24);
+            this.cKAfternoon.Size = new System.Drawing.Size(80, 19);
             this.cKAfternoon.TabIndex = 15;
             this.cKAfternoon.Text = "Afternoon";
             this.cKAfternoon.UseVisualStyleBackColor = true;
@@ -62,62 +64,68 @@
             // cKMorning
             // 
             this.cKMorning.AutoSize = true;
-            this.cKMorning.Location = new System.Drawing.Point(7, 335);
+            this.cKMorning.Location = new System.Drawing.Point(6, 251);
+            this.cKMorning.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cKMorning.Name = "cKMorning";
-            this.cKMorning.Size = new System.Drawing.Size(87, 24);
+            this.cKMorning.Size = new System.Drawing.Size(72, 19);
             this.cKMorning.TabIndex = 14;
             this.cKMorning.Text = "Morning";
             this.cKMorning.UseVisualStyleBackColor = true;
             // 
             // btnCreate
             // 
-            btnCreate.Location = new Point(7, 219);
-            btnCreate.Name = "btnCreate";
-            btnCreate.Size = new Size(94, 29);
-            btnCreate.TabIndex = 11;
-            btnCreate.Text = "Create";
-            btnCreate.UseVisualStyleBackColor = true;
-            btnCreate.Click += btnCreate_Click_1;
+            this.btnCreate.Location = new System.Drawing.Point(6, 164);
+            this.btnCreate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnCreate.Name = "btnCreate";
+            this.btnCreate.Size = new System.Drawing.Size(82, 22);
+            this.btnCreate.TabIndex = 11;
+            this.btnCreate.Text = "Create";
+            this.btnCreate.UseVisualStyleBackColor = true;
+            this.btnCreate.Click += new System.EventHandler(this.btnCreate_Click);
             // 
             // lBListOfEmployees
             // 
             this.lBListOfEmployees.FormattingEnabled = true;
-            this.lBListOfEmployees.ItemHeight = 20;
-            this.lBListOfEmployees.Location = new System.Drawing.Point(7, 49);
+            this.lBListOfEmployees.ItemHeight = 15;
+            this.lBListOfEmployees.Location = new System.Drawing.Point(6, 37);
+            this.lBListOfEmployees.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.lBListOfEmployees.Name = "lBListOfEmployees";
-            this.lBListOfEmployees.Size = new System.Drawing.Size(825, 164);
+            this.lBListOfEmployees.Size = new System.Drawing.Size(722, 124);
             this.lBListOfEmployees.TabIndex = 10;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(7, 12);
+            this.label1.Location = new System.Drawing.Point(6, 9);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(128, 20);
+            this.label1.Size = new System.Drawing.Size(102, 15);
             this.label1.TabIndex = 9;
             this.label1.Text = "List of Employees:";
             // 
             // dTAssignSchedule
             // 
-            this.dTAssignSchedule.Location = new System.Drawing.Point(614, 294);
+            this.dTAssignSchedule.Location = new System.Drawing.Point(537, 220);
+            this.dTAssignSchedule.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dTAssignSchedule.Name = "dTAssignSchedule";
-            this.dTAssignSchedule.Size = new System.Drawing.Size(218, 27);
+            this.dTAssignSchedule.Size = new System.Drawing.Size(191, 23);
             this.dTAssignSchedule.TabIndex = 17;
             // 
             // cKCalendar
             // 
-            cKCalendar.AutoSize = true;
-            cKCalendar.Location = new Point(241, 263);
-            cKCalendar.Name = "cKCalendar";
-            cKCalendar.Size = new Size(168, 44);
-            cKCalendar.TabIndex = 18;
-            cKCalendar.Text = "    Show Calendar\r\nFor A Range Of Days";
-            cKCalendar.UseVisualStyleBackColor = true;
-            cKCalendar.CheckedChanged += cKCalendar_CheckedChanged_1;
+            this.cKCalendar.AutoSize = true;
+            this.cKCalendar.Location = new System.Drawing.Point(211, 197);
+            this.cKCalendar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cKCalendar.Name = "cKCalendar";
+            this.cKCalendar.Size = new System.Drawing.Size(134, 34);
+            this.cKCalendar.TabIndex = 18;
+            this.cKCalendar.Text = "    Show Calendar\r\nFor A Range Of Days";
+            this.cKCalendar.UseVisualStyleBackColor = true;
+            this.cKCalendar.CheckedChanged += new System.EventHandler(this.cKCalendar_CheckedChanged);
             // 
             // monthCalendar
             // 
-            this.monthCalendar.Location = new System.Drawing.Point(573, 225);
+            this.monthCalendar.Location = new System.Drawing.Point(501, 169);
+            this.monthCalendar.Margin = new System.Windows.Forms.Padding(8, 7, 8, 7);
             this.monthCalendar.MaxSelectionCount = 31;
             this.monthCalendar.Name = "monthCalendar";
             this.monthCalendar.TabIndex = 20;
@@ -125,7 +133,7 @@
             // 
             // UC_AssignEmployee
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.Controls.Add(this.monthCalendar);
@@ -139,7 +147,7 @@
             this.Controls.Add(this.label1);
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "UC_AssignEmployee";
-            this.Size = new System.Drawing.Size(835, 432);
+            this.Size = new System.Drawing.Size(745, 346);
             this.ResumeLayout(false);
             this.PerformLayout();
 

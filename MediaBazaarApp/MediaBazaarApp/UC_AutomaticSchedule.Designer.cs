@@ -216,10 +216,11 @@
             this.panel1.Controls.Add(this.panel4);
             this.panel1.Controls.Add(this.panel3);
             this.panel1.Controls.Add(this.panel2);
-            this.panel1.Location = new System.Drawing.Point(44, 59);
+            this.panel1.Location = new System.Drawing.Point(24, 28);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel1.Name = "panel1";
-            this.panel1.Padding = new System.Windows.Forms.Padding(1);
-            this.panel1.Size = new System.Drawing.Size(1956, 847);
+            this.panel1.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel1.Size = new System.Drawing.Size(1054, 398);
             this.panel1.TabIndex = 2;
             // 
             // panel34
@@ -227,25 +228,28 @@
             this.panel34.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel34.Controls.Add(this.label27);
             this.panel34.Controls.Add(this.numericSundayEvening);
-            this.panel34.Location = new System.Drawing.Point(1707, 634);
+            this.panel34.Location = new System.Drawing.Point(919, 297);
+            this.panel34.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel34.Name = "panel34";
-            this.panel34.Padding = new System.Windows.Forms.Padding(1);
-            this.panel34.Size = new System.Drawing.Size(238, 204);
+            this.panel34.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel34.Size = new System.Drawing.Size(129, 97);
             this.panel34.TabIndex = 6;
             // 
             // label27
             // 
-            this.label27.Location = new System.Drawing.Point(4, 11);
+            this.label27.Location = new System.Drawing.Point(2, 5);
+            this.label27.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label27.Name = "label27";
-            this.label27.Size = new System.Drawing.Size(241, 84);
+            this.label27.Size = new System.Drawing.Size(130, 39);
             this.label27.TabIndex = 26;
             this.label27.Text = "Number of wanted employees for shift";
             // 
             // numericSundayEvening
             // 
-            this.numericSundayEvening.Location = new System.Drawing.Point(43, 112);
+            this.numericSundayEvening.Location = new System.Drawing.Point(23, 52);
+            this.numericSundayEvening.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericSundayEvening.Name = "numericSundayEvening";
-            this.numericSundayEvening.Size = new System.Drawing.Size(163, 39);
+            this.numericSundayEvening.Size = new System.Drawing.Size(88, 23);
             this.numericSundayEvening.TabIndex = 23;
             this.numericSundayEvening.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.numericSundayEvening.ValueChanged += new System.EventHandler(this.numericSundayEvening_ValueChanged);
@@ -255,25 +259,28 @@
             this.panel28.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel28.Controls.Add(this.label28);
             this.panel28.Controls.Add(this.numericSaturdayEvening);
-            this.panel28.Location = new System.Drawing.Point(1468, 634);
+            this.panel28.Location = new System.Drawing.Point(790, 297);
+            this.panel28.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel28.Name = "panel28";
-            this.panel28.Padding = new System.Windows.Forms.Padding(1);
-            this.panel28.Size = new System.Drawing.Size(238, 204);
+            this.panel28.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel28.Size = new System.Drawing.Size(129, 97);
             this.panel28.TabIndex = 6;
             // 
             // label28
             // 
-            this.label28.Location = new System.Drawing.Point(-1, 11);
+            this.label28.Location = new System.Drawing.Point(-1, 5);
+            this.label28.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label28.Name = "label28";
-            this.label28.Size = new System.Drawing.Size(241, 84);
+            this.label28.Size = new System.Drawing.Size(130, 39);
             this.label28.TabIndex = 27;
             this.label28.Text = "Number of wanted employees for shift";
             // 
             // numericSaturdayEvening
             // 
-            this.numericSaturdayEvening.Location = new System.Drawing.Point(25, 112);
+            this.numericSaturdayEvening.Location = new System.Drawing.Point(13, 52);
+            this.numericSaturdayEvening.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericSaturdayEvening.Name = "numericSaturdayEvening";
-            this.numericSaturdayEvening.Size = new System.Drawing.Size(163, 39);
+            this.numericSaturdayEvening.Size = new System.Drawing.Size(88, 23);
             this.numericSaturdayEvening.TabIndex = 22;
             this.numericSaturdayEvening.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -282,25 +289,28 @@
             this.panel35.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel35.Controls.Add(this.label26);
             this.panel35.Controls.Add(this.numericSundayAfternoon);
-            this.panel35.Location = new System.Drawing.Point(1707, 424);
+            this.panel35.Location = new System.Drawing.Point(919, 199);
+            this.panel35.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel35.Name = "panel35";
-            this.panel35.Padding = new System.Windows.Forms.Padding(1);
-            this.panel35.Size = new System.Drawing.Size(238, 204);
+            this.panel35.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel35.Size = new System.Drawing.Size(129, 97);
             this.panel35.TabIndex = 7;
             // 
             // label26
             // 
-            this.label26.Location = new System.Drawing.Point(1, 12);
+            this.label26.Location = new System.Drawing.Point(1, 6);
+            this.label26.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label26.Name = "label26";
-            this.label26.Size = new System.Drawing.Size(241, 84);
+            this.label26.Size = new System.Drawing.Size(130, 39);
             this.label26.TabIndex = 25;
             this.label26.Text = "Number of wanted employees for shift";
             // 
             // numericSundayAfternoon
             // 
-            this.numericSundayAfternoon.Location = new System.Drawing.Point(43, 99);
+            this.numericSundayAfternoon.Location = new System.Drawing.Point(23, 46);
+            this.numericSundayAfternoon.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericSundayAfternoon.Name = "numericSundayAfternoon";
-            this.numericSundayAfternoon.Size = new System.Drawing.Size(163, 39);
+            this.numericSundayAfternoon.Size = new System.Drawing.Size(88, 23);
             this.numericSundayAfternoon.TabIndex = 20;
             this.numericSundayAfternoon.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -309,25 +319,28 @@
             this.panel25.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel25.Controls.Add(this.label29);
             this.panel25.Controls.Add(this.numericFridayEvening);
-            this.panel25.Location = new System.Drawing.Point(1224, 634);
+            this.panel25.Location = new System.Drawing.Point(659, 297);
+            this.panel25.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel25.Name = "panel25";
-            this.panel25.Padding = new System.Windows.Forms.Padding(1);
-            this.panel25.Size = new System.Drawing.Size(238, 204);
+            this.panel25.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel25.Size = new System.Drawing.Size(129, 97);
             this.panel25.TabIndex = 6;
             // 
             // label29
             // 
-            this.label29.Location = new System.Drawing.Point(1, 11);
+            this.label29.Location = new System.Drawing.Point(1, 5);
+            this.label29.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label29.Name = "label29";
-            this.label29.Size = new System.Drawing.Size(241, 84);
+            this.label29.Size = new System.Drawing.Size(130, 39);
             this.label29.TabIndex = 28;
             this.label29.Text = "Number of wanted employees for shift";
             // 
             // numericFridayEvening
             // 
-            this.numericFridayEvening.Location = new System.Drawing.Point(37, 112);
+            this.numericFridayEvening.Location = new System.Drawing.Point(20, 52);
+            this.numericFridayEvening.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericFridayEvening.Name = "numericFridayEvening";
-            this.numericFridayEvening.Size = new System.Drawing.Size(163, 39);
+            this.numericFridayEvening.Size = new System.Drawing.Size(88, 23);
             this.numericFridayEvening.TabIndex = 21;
             this.numericFridayEvening.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -336,25 +349,28 @@
             this.panel36.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel36.Controls.Add(this.label19);
             this.panel36.Controls.Add(this.numericSundayMorning);
-            this.panel36.Location = new System.Drawing.Point(1707, 214);
+            this.panel36.Location = new System.Drawing.Point(919, 100);
+            this.panel36.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel36.Name = "panel36";
-            this.panel36.Padding = new System.Windows.Forms.Padding(1);
-            this.panel36.Size = new System.Drawing.Size(238, 204);
+            this.panel36.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel36.Size = new System.Drawing.Size(129, 97);
             this.panel36.TabIndex = 8;
             // 
             // label19
             // 
-            this.label19.Location = new System.Drawing.Point(1, 14);
+            this.label19.Location = new System.Drawing.Point(1, 7);
+            this.label19.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(241, 84);
+            this.label19.Size = new System.Drawing.Size(130, 39);
             this.label19.TabIndex = 18;
             this.label19.Text = "Number of wanted employees for shift";
             // 
             // numericSundayMorning
             // 
-            this.numericSundayMorning.Location = new System.Drawing.Point(43, 101);
+            this.numericSundayMorning.Location = new System.Drawing.Point(23, 47);
+            this.numericSundayMorning.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericSundayMorning.Name = "numericSundayMorning";
-            this.numericSundayMorning.Size = new System.Drawing.Size(163, 39);
+            this.numericSundayMorning.Size = new System.Drawing.Size(88, 23);
             this.numericSundayMorning.TabIndex = 9;
             this.numericSundayMorning.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -363,25 +379,28 @@
             this.panel29.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel29.Controls.Add(this.label25);
             this.panel29.Controls.Add(this.numericSaturdayAfternoon);
-            this.panel29.Location = new System.Drawing.Point(1468, 424);
+            this.panel29.Location = new System.Drawing.Point(790, 199);
+            this.panel29.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel29.Name = "panel29";
-            this.panel29.Padding = new System.Windows.Forms.Padding(1);
-            this.panel29.Size = new System.Drawing.Size(238, 204);
+            this.panel29.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel29.Size = new System.Drawing.Size(129, 97);
             this.panel29.TabIndex = 7;
             // 
             // label25
             // 
-            this.label25.Location = new System.Drawing.Point(4, 12);
+            this.label25.Location = new System.Drawing.Point(2, 6);
+            this.label25.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label25.Name = "label25";
-            this.label25.Size = new System.Drawing.Size(241, 84);
+            this.label25.Size = new System.Drawing.Size(130, 39);
             this.label25.TabIndex = 24;
             this.label25.Text = "Number of wanted employees for shift";
             // 
             // numericSaturdayAfternoon
             // 
-            this.numericSaturdayAfternoon.Location = new System.Drawing.Point(34, 99);
+            this.numericSaturdayAfternoon.Location = new System.Drawing.Point(18, 46);
+            this.numericSaturdayAfternoon.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericSaturdayAfternoon.Name = "numericSaturdayAfternoon";
-            this.numericSaturdayAfternoon.Size = new System.Drawing.Size(163, 39);
+            this.numericSaturdayAfternoon.Size = new System.Drawing.Size(88, 23);
             this.numericSaturdayAfternoon.TabIndex = 19;
             this.numericSaturdayAfternoon.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -390,25 +409,28 @@
             this.panel22.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel22.Controls.Add(this.label30);
             this.panel22.Controls.Add(this.numericThursdayEvening);
-            this.panel22.Location = new System.Drawing.Point(980, 634);
+            this.panel22.Location = new System.Drawing.Point(528, 297);
+            this.panel22.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel22.Name = "panel22";
-            this.panel22.Padding = new System.Windows.Forms.Padding(1);
-            this.panel22.Size = new System.Drawing.Size(238, 204);
+            this.panel22.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel22.Size = new System.Drawing.Size(129, 97);
             this.panel22.TabIndex = 6;
             // 
             // label30
             // 
-            this.label30.Location = new System.Drawing.Point(7, 11);
+            this.label30.Location = new System.Drawing.Point(4, 5);
+            this.label30.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label30.Name = "label30";
-            this.label30.Size = new System.Drawing.Size(241, 84);
+            this.label30.Size = new System.Drawing.Size(130, 39);
             this.label30.TabIndex = 29;
             this.label30.Text = "Number of wanted employees for shift";
             // 
             // numericThursdayEvening
             // 
-            this.numericThursdayEvening.Location = new System.Drawing.Point(36, 112);
+            this.numericThursdayEvening.Location = new System.Drawing.Point(19, 52);
+            this.numericThursdayEvening.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericThursdayEvening.Name = "numericThursdayEvening";
-            this.numericThursdayEvening.Size = new System.Drawing.Size(163, 39);
+            this.numericThursdayEvening.Size = new System.Drawing.Size(88, 23);
             this.numericThursdayEvening.TabIndex = 17;
             this.numericThursdayEvening.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -420,53 +442,59 @@
             this.panel30.Controls.Add(this.panel31);
             this.panel30.Controls.Add(this.panel32);
             this.panel30.Controls.Add(this.panel33);
-            this.panel30.Location = new System.Drawing.Point(1468, 214);
+            this.panel30.Location = new System.Drawing.Point(790, 100);
+            this.panel30.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel30.Name = "panel30";
-            this.panel30.Padding = new System.Windows.Forms.Padding(1);
-            this.panel30.Size = new System.Drawing.Size(238, 204);
+            this.panel30.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel30.Size = new System.Drawing.Size(129, 97);
             this.panel30.TabIndex = 8;
             // 
             // label18
             // 
-            this.label18.Location = new System.Drawing.Point(-4, 14);
+            this.label18.Location = new System.Drawing.Point(-2, 7);
+            this.label18.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(241, 84);
+            this.label18.Size = new System.Drawing.Size(130, 39);
             this.label18.TabIndex = 17;
             this.label18.Text = "Number of wanted employees for shift";
             // 
             // numericSaturdayMorning
             // 
-            this.numericSaturdayMorning.Location = new System.Drawing.Point(34, 101);
+            this.numericSaturdayMorning.Location = new System.Drawing.Point(18, 47);
+            this.numericSaturdayMorning.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericSaturdayMorning.Name = "numericSaturdayMorning";
-            this.numericSaturdayMorning.Size = new System.Drawing.Size(163, 39);
+            this.numericSaturdayMorning.Size = new System.Drawing.Size(88, 23);
             this.numericSaturdayMorning.TabIndex = 5;
             this.numericSaturdayMorning.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // panel31
             // 
             this.panel31.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel31.Location = new System.Drawing.Point(243, 419);
+            this.panel31.Location = new System.Drawing.Point(131, 196);
+            this.panel31.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel31.Name = "panel31";
-            this.panel31.Padding = new System.Windows.Forms.Padding(1);
-            this.panel31.Size = new System.Drawing.Size(238, 204);
+            this.panel31.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel31.Size = new System.Drawing.Size(129, 97);
             this.panel31.TabIndex = 6;
             // 
             // panel32
             // 
             this.panel32.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel32.Location = new System.Drawing.Point(243, 209);
+            this.panel32.Location = new System.Drawing.Point(131, 98);
+            this.panel32.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel32.Name = "panel32";
-            this.panel32.Padding = new System.Windows.Forms.Padding(1);
-            this.panel32.Size = new System.Drawing.Size(238, 204);
+            this.panel32.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel32.Size = new System.Drawing.Size(129, 97);
             this.panel32.TabIndex = 7;
             // 
             // panel33
             // 
             this.panel33.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel33.Location = new System.Drawing.Point(243, -1);
+            this.panel33.Location = new System.Drawing.Point(131, 0);
+            this.panel33.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel33.Name = "panel33";
-            this.panel33.Padding = new System.Windows.Forms.Padding(1);
-            this.panel33.Size = new System.Drawing.Size(238, 204);
+            this.panel33.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel33.Size = new System.Drawing.Size(129, 97);
             this.panel33.TabIndex = 8;
             // 
             // panel26
@@ -474,25 +502,28 @@
             this.panel26.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel26.Controls.Add(this.label24);
             this.panel26.Controls.Add(this.numericFridayAfternoon);
-            this.panel26.Location = new System.Drawing.Point(1224, 424);
+            this.panel26.Location = new System.Drawing.Point(659, 199);
+            this.panel26.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel26.Name = "panel26";
-            this.panel26.Padding = new System.Windows.Forms.Padding(1);
-            this.panel26.Size = new System.Drawing.Size(238, 204);
+            this.panel26.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel26.Size = new System.Drawing.Size(129, 97);
             this.panel26.TabIndex = 7;
             // 
             // label24
             // 
-            this.label24.Location = new System.Drawing.Point(1, 1);
+            this.label24.Location = new System.Drawing.Point(1, 0);
+            this.label24.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label24.Name = "label24";
-            this.label24.Size = new System.Drawing.Size(241, 84);
+            this.label24.Size = new System.Drawing.Size(130, 39);
             this.label24.TabIndex = 23;
             this.label24.Text = "Number of wanted employees for shift";
             // 
             // numericFridayAfternoon
             // 
-            this.numericFridayAfternoon.Location = new System.Drawing.Point(40, 99);
+            this.numericFridayAfternoon.Location = new System.Drawing.Point(22, 46);
+            this.numericFridayAfternoon.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericFridayAfternoon.Name = "numericFridayAfternoon";
-            this.numericFridayAfternoon.Size = new System.Drawing.Size(163, 39);
+            this.numericFridayAfternoon.Size = new System.Drawing.Size(88, 23);
             this.numericFridayAfternoon.TabIndex = 18;
             this.numericFridayAfternoon.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -501,25 +532,28 @@
             this.panel19.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel19.Controls.Add(this.label31);
             this.panel19.Controls.Add(this.numericWednesdayEvening);
-            this.panel19.Location = new System.Drawing.Point(736, 634);
+            this.panel19.Location = new System.Drawing.Point(396, 297);
+            this.panel19.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel19.Name = "panel19";
-            this.panel19.Padding = new System.Windows.Forms.Padding(1);
-            this.panel19.Size = new System.Drawing.Size(238, 204);
+            this.panel19.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel19.Size = new System.Drawing.Size(129, 97);
             this.panel19.TabIndex = 6;
             // 
             // label31
             // 
-            this.label31.Location = new System.Drawing.Point(4, 11);
+            this.label31.Location = new System.Drawing.Point(2, 5);
+            this.label31.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label31.Name = "label31";
-            this.label31.Size = new System.Drawing.Size(241, 84);
+            this.label31.Size = new System.Drawing.Size(130, 39);
             this.label31.TabIndex = 30;
             this.label31.Text = "Number of wanted employees for shift";
             // 
             // numericWednesdayEvening
             // 
-            this.numericWednesdayEvening.Location = new System.Drawing.Point(37, 112);
+            this.numericWednesdayEvening.Location = new System.Drawing.Point(20, 52);
+            this.numericWednesdayEvening.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericWednesdayEvening.Name = "numericWednesdayEvening";
-            this.numericWednesdayEvening.Size = new System.Drawing.Size(163, 39);
+            this.numericWednesdayEvening.Size = new System.Drawing.Size(88, 23);
             this.numericWednesdayEvening.TabIndex = 16;
             this.numericWednesdayEvening.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -528,25 +562,28 @@
             this.panel27.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel27.Controls.Add(this.label17);
             this.panel27.Controls.Add(this.numericFridayMorning);
-            this.panel27.Location = new System.Drawing.Point(1224, 214);
+            this.panel27.Location = new System.Drawing.Point(659, 100);
+            this.panel27.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel27.Name = "panel27";
-            this.panel27.Padding = new System.Windows.Forms.Padding(1);
-            this.panel27.Size = new System.Drawing.Size(238, 204);
+            this.panel27.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel27.Size = new System.Drawing.Size(129, 97);
             this.panel27.TabIndex = 8;
             // 
             // label17
             // 
-            this.label17.Location = new System.Drawing.Point(4, 14);
+            this.label17.Location = new System.Drawing.Point(2, 7);
+            this.label17.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(241, 84);
+            this.label17.Size = new System.Drawing.Size(130, 39);
             this.label17.TabIndex = 16;
             this.label17.Text = "Number of wanted employees for shift";
             // 
             // numericFridayMorning
             // 
-            this.numericFridayMorning.Location = new System.Drawing.Point(40, 101);
+            this.numericFridayMorning.Location = new System.Drawing.Point(22, 47);
+            this.numericFridayMorning.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericFridayMorning.Name = "numericFridayMorning";
-            this.numericFridayMorning.Size = new System.Drawing.Size(163, 39);
+            this.numericFridayMorning.Size = new System.Drawing.Size(88, 23);
             this.numericFridayMorning.TabIndex = 4;
             this.numericFridayMorning.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -555,25 +592,28 @@
             this.panel23.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel23.Controls.Add(this.label23);
             this.panel23.Controls.Add(this.numericThursdayAfternoon);
-            this.panel23.Location = new System.Drawing.Point(980, 424);
+            this.panel23.Location = new System.Drawing.Point(528, 199);
+            this.panel23.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel23.Name = "panel23";
-            this.panel23.Padding = new System.Windows.Forms.Padding(1);
-            this.panel23.Size = new System.Drawing.Size(238, 204);
+            this.panel23.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel23.Size = new System.Drawing.Size(129, 97);
             this.panel23.TabIndex = 7;
             // 
             // label23
             // 
-            this.label23.Location = new System.Drawing.Point(2, 12);
+            this.label23.Location = new System.Drawing.Point(1, 6);
+            this.label23.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label23.Name = "label23";
-            this.label23.Size = new System.Drawing.Size(241, 84);
+            this.label23.Size = new System.Drawing.Size(130, 39);
             this.label23.TabIndex = 22;
             this.label23.Text = "Number of wanted employees for shift";
             // 
             // numericThursdayAfternoon
             // 
-            this.numericThursdayAfternoon.Location = new System.Drawing.Point(36, 99);
+            this.numericThursdayAfternoon.Location = new System.Drawing.Point(19, 46);
+            this.numericThursdayAfternoon.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericThursdayAfternoon.Name = "numericThursdayAfternoon";
-            this.numericThursdayAfternoon.Size = new System.Drawing.Size(163, 39);
+            this.numericThursdayAfternoon.Size = new System.Drawing.Size(88, 23);
             this.numericThursdayAfternoon.TabIndex = 13;
             this.numericThursdayAfternoon.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -582,25 +622,28 @@
             this.panel16.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel16.Controls.Add(this.label32);
             this.panel16.Controls.Add(this.numericTuesdayEvening);
-            this.panel16.Location = new System.Drawing.Point(492, 634);
+            this.panel16.Location = new System.Drawing.Point(265, 297);
+            this.panel16.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel16.Name = "panel16";
-            this.panel16.Padding = new System.Windows.Forms.Padding(1);
-            this.panel16.Size = new System.Drawing.Size(238, 204);
+            this.panel16.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel16.Size = new System.Drawing.Size(129, 97);
             this.panel16.TabIndex = 6;
             // 
             // label32
             // 
-            this.label32.Location = new System.Drawing.Point(4, 11);
+            this.label32.Location = new System.Drawing.Point(2, 5);
+            this.label32.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label32.Name = "label32";
-            this.label32.Size = new System.Drawing.Size(241, 84);
+            this.label32.Size = new System.Drawing.Size(130, 39);
             this.label32.TabIndex = 31;
             this.label32.Text = "Number of wanted employees for shift";
             // 
             // numericTuesdayEvening
             // 
-            this.numericTuesdayEvening.Location = new System.Drawing.Point(33, 112);
+            this.numericTuesdayEvening.Location = new System.Drawing.Point(18, 52);
+            this.numericTuesdayEvening.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericTuesdayEvening.Name = "numericTuesdayEvening";
-            this.numericTuesdayEvening.Size = new System.Drawing.Size(163, 39);
+            this.numericTuesdayEvening.Size = new System.Drawing.Size(88, 23);
             this.numericTuesdayEvening.TabIndex = 15;
             this.numericTuesdayEvening.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -609,25 +652,28 @@
             this.panel24.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel24.Controls.Add(this.label12);
             this.panel24.Controls.Add(this.numericThursdayMorning);
-            this.panel24.Location = new System.Drawing.Point(980, 214);
+            this.panel24.Location = new System.Drawing.Point(528, 100);
+            this.panel24.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel24.Name = "panel24";
-            this.panel24.Padding = new System.Windows.Forms.Padding(1);
-            this.panel24.Size = new System.Drawing.Size(238, 204);
+            this.panel24.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel24.Size = new System.Drawing.Size(129, 97);
             this.panel24.TabIndex = 8;
             // 
             // label12
             // 
-            this.label12.Location = new System.Drawing.Point(4, 14);
+            this.label12.Location = new System.Drawing.Point(2, 7);
+            this.label12.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(241, 84);
+            this.label12.Size = new System.Drawing.Size(130, 39);
             this.label12.TabIndex = 15;
             this.label12.Text = "Number of wanted employees for shift";
             // 
             // numericThursdayMorning
             // 
-            this.numericThursdayMorning.Location = new System.Drawing.Point(36, 101);
+            this.numericThursdayMorning.Location = new System.Drawing.Point(19, 47);
+            this.numericThursdayMorning.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericThursdayMorning.Name = "numericThursdayMorning";
-            this.numericThursdayMorning.Size = new System.Drawing.Size(163, 39);
+            this.numericThursdayMorning.Size = new System.Drawing.Size(88, 23);
             this.numericThursdayMorning.TabIndex = 3;
             this.numericThursdayMorning.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -636,25 +682,28 @@
             this.panel20.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel20.Controls.Add(this.label22);
             this.panel20.Controls.Add(this.numericWednesdayAfternoon);
-            this.panel20.Location = new System.Drawing.Point(736, 424);
+            this.panel20.Location = new System.Drawing.Point(396, 199);
+            this.panel20.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel20.Name = "panel20";
-            this.panel20.Padding = new System.Windows.Forms.Padding(1);
-            this.panel20.Size = new System.Drawing.Size(238, 204);
+            this.panel20.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel20.Size = new System.Drawing.Size(129, 97);
             this.panel20.TabIndex = 7;
             // 
             // label22
             // 
-            this.label22.Location = new System.Drawing.Point(-1, 12);
+            this.label22.Location = new System.Drawing.Point(-1, 6);
+            this.label22.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(241, 84);
+            this.label22.Size = new System.Drawing.Size(130, 39);
             this.label22.TabIndex = 21;
             this.label22.Text = "Number of wanted employees for shift";
             // 
             // numericWednesdayAfternoon
             // 
-            this.numericWednesdayAfternoon.Location = new System.Drawing.Point(37, 99);
+            this.numericWednesdayAfternoon.Location = new System.Drawing.Point(20, 46);
+            this.numericWednesdayAfternoon.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericWednesdayAfternoon.Name = "numericWednesdayAfternoon";
-            this.numericWednesdayAfternoon.Size = new System.Drawing.Size(163, 39);
+            this.numericWednesdayAfternoon.Size = new System.Drawing.Size(88, 23);
             this.numericWednesdayAfternoon.TabIndex = 12;
             this.numericWednesdayAfternoon.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -663,25 +712,28 @@
             this.panel13.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel13.Controls.Add(this.label33);
             this.panel13.Controls.Add(this.numericMondayEvening);
-            this.panel13.Location = new System.Drawing.Point(248, 634);
+            this.panel13.Location = new System.Drawing.Point(134, 297);
+            this.panel13.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel13.Name = "panel13";
-            this.panel13.Padding = new System.Windows.Forms.Padding(1);
-            this.panel13.Size = new System.Drawing.Size(238, 204);
+            this.panel13.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel13.Size = new System.Drawing.Size(129, 97);
             this.panel13.TabIndex = 6;
             // 
             // label33
             // 
-            this.label33.Location = new System.Drawing.Point(4, 11);
+            this.label33.Location = new System.Drawing.Point(2, 5);
+            this.label33.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label33.Name = "label33";
-            this.label33.Size = new System.Drawing.Size(241, 84);
+            this.label33.Size = new System.Drawing.Size(130, 39);
             this.label33.TabIndex = 32;
             this.label33.Text = "Number of wanted employees for shift";
             // 
             // numericMondayEvening
             // 
-            this.numericMondayEvening.Location = new System.Drawing.Point(30, 112);
+            this.numericMondayEvening.Location = new System.Drawing.Point(16, 52);
+            this.numericMondayEvening.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericMondayEvening.Name = "numericMondayEvening";
-            this.numericMondayEvening.Size = new System.Drawing.Size(163, 39);
+            this.numericMondayEvening.Size = new System.Drawing.Size(88, 23);
             this.numericMondayEvening.TabIndex = 14;
             this.numericMondayEvening.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -690,25 +742,28 @@
             this.panel21.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel21.Controls.Add(this.label11);
             this.panel21.Controls.Add(this.numericWednesdayMorning);
-            this.panel21.Location = new System.Drawing.Point(736, 214);
+            this.panel21.Location = new System.Drawing.Point(396, 100);
+            this.panel21.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel21.Name = "panel21";
-            this.panel21.Padding = new System.Windows.Forms.Padding(1);
-            this.panel21.Size = new System.Drawing.Size(238, 204);
+            this.panel21.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel21.Size = new System.Drawing.Size(129, 97);
             this.panel21.TabIndex = 8;
             // 
             // label11
             // 
-            this.label11.Location = new System.Drawing.Point(-1, 14);
+            this.label11.Location = new System.Drawing.Point(-1, 7);
+            this.label11.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(241, 84);
+            this.label11.Size = new System.Drawing.Size(130, 39);
             this.label11.TabIndex = 14;
             this.label11.Text = "Number of wanted employees for shift";
             // 
             // numericWednesdayMorning
             // 
-            this.numericWednesdayMorning.Location = new System.Drawing.Point(37, 101);
+            this.numericWednesdayMorning.Location = new System.Drawing.Point(20, 47);
+            this.numericWednesdayMorning.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericWednesdayMorning.Name = "numericWednesdayMorning";
-            this.numericWednesdayMorning.Size = new System.Drawing.Size(163, 39);
+            this.numericWednesdayMorning.Size = new System.Drawing.Size(88, 23);
             this.numericWednesdayMorning.TabIndex = 2;
             this.numericWednesdayMorning.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -717,25 +772,28 @@
             this.panel17.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel17.Controls.Add(this.label21);
             this.panel17.Controls.Add(this.numericTuesdayAfternoon);
-            this.panel17.Location = new System.Drawing.Point(492, 424);
+            this.panel17.Location = new System.Drawing.Point(265, 199);
+            this.panel17.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel17.Name = "panel17";
-            this.panel17.Padding = new System.Windows.Forms.Padding(1);
-            this.panel17.Size = new System.Drawing.Size(238, 204);
+            this.panel17.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel17.Size = new System.Drawing.Size(129, 97);
             this.panel17.TabIndex = 7;
             // 
             // label21
             // 
-            this.label21.Location = new System.Drawing.Point(7, 12);
+            this.label21.Location = new System.Drawing.Point(4, 6);
+            this.label21.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(241, 84);
+            this.label21.Size = new System.Drawing.Size(130, 39);
             this.label21.TabIndex = 20;
             this.label21.Text = "Number of wanted employees for shift";
             // 
             // numericTuesdayAfternoon
             // 
-            this.numericTuesdayAfternoon.Location = new System.Drawing.Point(33, 99);
+            this.numericTuesdayAfternoon.Location = new System.Drawing.Point(18, 46);
+            this.numericTuesdayAfternoon.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericTuesdayAfternoon.Name = "numericTuesdayAfternoon";
-            this.numericTuesdayAfternoon.Size = new System.Drawing.Size(163, 39);
+            this.numericTuesdayAfternoon.Size = new System.Drawing.Size(88, 23);
             this.numericTuesdayAfternoon.TabIndex = 11;
             this.numericTuesdayAfternoon.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -743,19 +801,21 @@
             // 
             this.panel12.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel12.Controls.Add(this.label5);
-            this.panel12.Location = new System.Drawing.Point(4, 634);
+            this.panel12.Location = new System.Drawing.Point(2, 297);
+            this.panel12.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel12.Name = "panel12";
-            this.panel12.Padding = new System.Windows.Forms.Padding(1);
-            this.panel12.Size = new System.Drawing.Size(238, 204);
+            this.panel12.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel12.Size = new System.Drawing.Size(129, 97);
             this.panel12.TabIndex = 4;
             // 
             // label5
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Segoe UI Black", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label5.Location = new System.Drawing.Point(44, 82);
+            this.label5.Location = new System.Drawing.Point(24, 38);
+            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(146, 45);
+            this.label5.Size = new System.Drawing.Size(72, 21);
             this.label5.TabIndex = 11;
             this.label5.Text = "Evening";
             // 
@@ -764,25 +824,28 @@
             this.panel18.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel18.Controls.Add(this.label7);
             this.panel18.Controls.Add(this.numericTuesdayMorning);
-            this.panel18.Location = new System.Drawing.Point(492, 214);
+            this.panel18.Location = new System.Drawing.Point(265, 100);
+            this.panel18.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel18.Name = "panel18";
-            this.panel18.Padding = new System.Windows.Forms.Padding(1);
-            this.panel18.Size = new System.Drawing.Size(238, 204);
+            this.panel18.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel18.Size = new System.Drawing.Size(129, 97);
             this.panel18.TabIndex = 8;
             // 
             // label7
             // 
-            this.label7.Location = new System.Drawing.Point(4, 14);
+            this.label7.Location = new System.Drawing.Point(2, 7);
+            this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(241, 84);
+            this.label7.Size = new System.Drawing.Size(130, 39);
             this.label7.TabIndex = 13;
             this.label7.Text = "Number of wanted employees for shift";
             // 
             // numericTuesdayMorning
             // 
-            this.numericTuesdayMorning.Location = new System.Drawing.Point(33, 101);
+            this.numericTuesdayMorning.Location = new System.Drawing.Point(18, 47);
+            this.numericTuesdayMorning.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericTuesdayMorning.Name = "numericTuesdayMorning";
-            this.numericTuesdayMorning.Size = new System.Drawing.Size(163, 39);
+            this.numericTuesdayMorning.Size = new System.Drawing.Size(88, 23);
             this.numericTuesdayMorning.TabIndex = 1;
             this.numericTuesdayMorning.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -791,25 +854,28 @@
             this.panel14.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel14.Controls.Add(this.label20);
             this.panel14.Controls.Add(this.numericMondayAfternoon);
-            this.panel14.Location = new System.Drawing.Point(248, 424);
+            this.panel14.Location = new System.Drawing.Point(134, 199);
+            this.panel14.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel14.Name = "panel14";
-            this.panel14.Padding = new System.Windows.Forms.Padding(1);
-            this.panel14.Size = new System.Drawing.Size(238, 204);
+            this.panel14.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel14.Size = new System.Drawing.Size(129, 97);
             this.panel14.TabIndex = 7;
             // 
             // label20
             // 
-            this.label20.Location = new System.Drawing.Point(4, 12);
+            this.label20.Location = new System.Drawing.Point(2, 6);
+            this.label20.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(241, 84);
+            this.label20.Size = new System.Drawing.Size(130, 39);
             this.label20.TabIndex = 19;
             this.label20.Text = "Number of wanted employees for shift";
             // 
             // numericMondayAfternoon
             // 
-            this.numericMondayAfternoon.Location = new System.Drawing.Point(30, 99);
+            this.numericMondayAfternoon.Location = new System.Drawing.Point(16, 46);
+            this.numericMondayAfternoon.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericMondayAfternoon.Name = "numericMondayAfternoon";
-            this.numericMondayAfternoon.Size = new System.Drawing.Size(163, 39);
+            this.numericMondayAfternoon.Size = new System.Drawing.Size(88, 23);
             this.numericMondayAfternoon.TabIndex = 10;
             this.numericMondayAfternoon.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -817,19 +883,21 @@
             // 
             this.panel11.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel11.Controls.Add(this.label3);
-            this.panel11.Location = new System.Drawing.Point(4, 424);
+            this.panel11.Location = new System.Drawing.Point(2, 199);
+            this.panel11.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel11.Name = "panel11";
-            this.panel11.Padding = new System.Windows.Forms.Padding(1);
-            this.panel11.Size = new System.Drawing.Size(238, 204);
+            this.panel11.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel11.Size = new System.Drawing.Size(129, 97);
             this.panel11.TabIndex = 4;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Segoe UI Black", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label3.Location = new System.Drawing.Point(25, 91);
+            this.label3.Location = new System.Drawing.Point(13, 43);
+            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(183, 45);
+            this.label3.Size = new System.Drawing.Size(92, 21);
             this.label3.TabIndex = 10;
             this.label3.Text = "Afternoon";
             // 
@@ -838,25 +906,28 @@
             this.panel15.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel15.Controls.Add(this.label13);
             this.panel15.Controls.Add(this.numericMondayMorning);
-            this.panel15.Location = new System.Drawing.Point(248, 214);
+            this.panel15.Location = new System.Drawing.Point(134, 100);
+            this.panel15.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel15.Name = "panel15";
-            this.panel15.Padding = new System.Windows.Forms.Padding(1);
-            this.panel15.Size = new System.Drawing.Size(238, 204);
+            this.panel15.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel15.Size = new System.Drawing.Size(129, 97);
             this.panel15.TabIndex = 8;
             // 
             // label13
             // 
-            this.label13.Location = new System.Drawing.Point(4, 14);
+            this.label13.Location = new System.Drawing.Point(2, 7);
+            this.label13.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(241, 84);
+            this.label13.Size = new System.Drawing.Size(130, 39);
             this.label13.TabIndex = 12;
             this.label13.Text = "Number of wanted employees for shift";
             // 
             // numericMondayMorning
             // 
-            this.numericMondayMorning.Location = new System.Drawing.Point(30, 101);
+            this.numericMondayMorning.Location = new System.Drawing.Point(16, 47);
+            this.numericMondayMorning.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericMondayMorning.Name = "numericMondayMorning";
-            this.numericMondayMorning.Size = new System.Drawing.Size(163, 39);
+            this.numericMondayMorning.Size = new System.Drawing.Size(88, 23);
             this.numericMondayMorning.TabIndex = 0;
             this.numericMondayMorning.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.numericMondayMorning.ValueChanged += new System.EventHandler(this.numericNumberOfEmployees_ValueChanged);
@@ -865,19 +936,21 @@
             // 
             this.panel10.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel10.Controls.Add(this.label10);
-            this.panel10.Location = new System.Drawing.Point(4, 214);
+            this.panel10.Location = new System.Drawing.Point(2, 100);
+            this.panel10.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel10.Name = "panel10";
-            this.panel10.Padding = new System.Windows.Forms.Padding(1);
-            this.panel10.Size = new System.Drawing.Size(238, 204);
+            this.panel10.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel10.Size = new System.Drawing.Size(129, 97);
             this.panel10.TabIndex = 5;
             // 
             // label10
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Segoe UI Black", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label10.Location = new System.Drawing.Point(44, 93);
+            this.label10.Location = new System.Drawing.Point(24, 44);
+            this.label10.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(157, 45);
+            this.label10.Size = new System.Drawing.Size(78, 21);
             this.label10.TabIndex = 9;
             this.label10.Text = "Morning";
             // 
@@ -885,19 +958,21 @@
             // 
             this.panel9.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel9.Controls.Add(this.label16);
-            this.panel9.Location = new System.Drawing.Point(1712, 4);
+            this.panel9.Location = new System.Drawing.Point(922, 2);
+            this.panel9.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel9.Name = "panel9";
-            this.panel9.Padding = new System.Windows.Forms.Padding(1);
-            this.panel9.Size = new System.Drawing.Size(238, 204);
+            this.panel9.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel9.Size = new System.Drawing.Size(129, 97);
             this.panel9.TabIndex = 4;
             // 
             // label16
             // 
             this.label16.AutoSize = true;
             this.label16.Font = new System.Drawing.Font("Segoe UI Black", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label16.Location = new System.Drawing.Point(55, 87);
+            this.label16.Location = new System.Drawing.Point(30, 41);
+            this.label16.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(135, 45);
+            this.label16.Size = new System.Drawing.Size(67, 21);
             this.label16.TabIndex = 6;
             this.label16.Text = "Sunday";
             // 
@@ -905,19 +980,21 @@
             // 
             this.panel8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel8.Controls.Add(this.label15);
-            this.panel8.Location = new System.Drawing.Point(1468, 4);
+            this.panel8.Location = new System.Drawing.Point(790, 2);
+            this.panel8.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel8.Name = "panel8";
-            this.panel8.Padding = new System.Windows.Forms.Padding(1);
-            this.panel8.Size = new System.Drawing.Size(238, 204);
+            this.panel8.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel8.Size = new System.Drawing.Size(129, 97);
             this.panel8.TabIndex = 4;
             // 
             // label15
             // 
             this.label15.AutoSize = true;
             this.label15.Font = new System.Drawing.Font("Segoe UI Black", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label15.Location = new System.Drawing.Point(37, 87);
+            this.label15.Location = new System.Drawing.Point(20, 41);
+            this.label15.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(160, 45);
+            this.label15.Size = new System.Drawing.Size(80, 21);
             this.label15.TabIndex = 5;
             this.label15.Text = "Saturday";
             // 
@@ -925,19 +1002,21 @@
             // 
             this.panel7.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel7.Controls.Add(this.label14);
-            this.panel7.Location = new System.Drawing.Point(1224, 4);
+            this.panel7.Location = new System.Drawing.Point(659, 2);
+            this.panel7.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel7.Name = "panel7";
-            this.panel7.Padding = new System.Windows.Forms.Padding(1);
-            this.panel7.Size = new System.Drawing.Size(238, 204);
+            this.panel7.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel7.Size = new System.Drawing.Size(129, 97);
             this.panel7.TabIndex = 4;
             // 
             // label14
             // 
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("Segoe UI Black", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label14.Location = new System.Drawing.Point(59, 87);
+            this.label14.Location = new System.Drawing.Point(32, 41);
+            this.label14.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(118, 45);
+            this.label14.Size = new System.Drawing.Size(59, 21);
             this.label14.TabIndex = 4;
             this.label14.Text = "Friday";
             // 
@@ -945,19 +1024,21 @@
             // 
             this.panel6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel6.Controls.Add(this.label6);
-            this.panel6.Location = new System.Drawing.Point(980, 4);
+            this.panel6.Location = new System.Drawing.Point(528, 2);
+            this.panel6.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel6.Name = "panel6";
-            this.panel6.Padding = new System.Windows.Forms.Padding(1);
-            this.panel6.Size = new System.Drawing.Size(238, 204);
+            this.panel6.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel6.Size = new System.Drawing.Size(129, 97);
             this.panel6.TabIndex = 4;
             // 
             // label6
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Segoe UI Black", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label6.Location = new System.Drawing.Point(33, 87);
+            this.label6.Location = new System.Drawing.Point(18, 41);
+            this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(166, 45);
+            this.label6.Size = new System.Drawing.Size(83, 21);
             this.label6.TabIndex = 3;
             this.label6.Text = "Thursday";
             // 
@@ -965,19 +1046,21 @@
             // 
             this.panel5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel5.Controls.Add(this.label4);
-            this.panel5.Location = new System.Drawing.Point(736, 4);
+            this.panel5.Location = new System.Drawing.Point(396, 2);
+            this.panel5.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel5.Name = "panel5";
-            this.panel5.Padding = new System.Windows.Forms.Padding(1);
-            this.panel5.Size = new System.Drawing.Size(238, 204);
+            this.panel5.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel5.Size = new System.Drawing.Size(129, 97);
             this.panel5.TabIndex = 4;
             // 
             // label4
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Segoe UI Black", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label4.Location = new System.Drawing.Point(14, 87);
+            this.label4.Location = new System.Drawing.Point(8, 41);
+            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(203, 45);
+            this.label4.Size = new System.Drawing.Size(101, 21);
             this.label4.TabIndex = 2;
             this.label4.Text = "Wednesday";
             // 
@@ -985,40 +1068,44 @@
             // 
             this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel4.Controls.Add(this.label2);
-            this.panel4.Location = new System.Drawing.Point(492, 4);
+            this.panel4.Location = new System.Drawing.Point(265, 2);
+            this.panel4.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel4.Name = "panel4";
-            this.panel4.Padding = new System.Windows.Forms.Padding(1);
-            this.panel4.Size = new System.Drawing.Size(238, 204);
+            this.panel4.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel4.Size = new System.Drawing.Size(129, 97);
             this.panel4.TabIndex = 4;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI Black", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label2.Location = new System.Drawing.Point(33, 87);
+            this.label2.Location = new System.Drawing.Point(18, 41);
+            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(150, 45);
+            this.label2.Size = new System.Drawing.Size(75, 21);
             this.label2.TabIndex = 1;
             this.label2.Text = "Tuesday";
             // 
             // panel3
             // 
-            this.panel3.BackColor = System.Drawing.Color.White;
+            this.panel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel3.Controls.Add(this.label1);
-            this.panel3.Location = new System.Drawing.Point(248, 4);
+            this.panel3.Location = new System.Drawing.Point(134, 2);
+            this.panel3.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel3.Name = "panel3";
-            this.panel3.Padding = new System.Windows.Forms.Padding(1);
-            this.panel3.Size = new System.Drawing.Size(238, 204);
+            this.panel3.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel3.Size = new System.Drawing.Size(129, 97);
             this.panel3.TabIndex = 4;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI Black", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label1.Location = new System.Drawing.Point(44, 87);
+            this.label1.Location = new System.Drawing.Point(24, 41);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(149, 45);
+            this.label1.Size = new System.Drawing.Size(74, 21);
             this.label1.TabIndex = 0;
             this.label1.Text = "Monday";
             // 
@@ -1027,17 +1114,19 @@
             this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel2.Controls.Add(this.label9);
             this.panel2.Controls.Add(this.label8);
-            this.panel2.Location = new System.Drawing.Point(4, 4);
+            this.panel2.Location = new System.Drawing.Point(2, 2);
+            this.panel2.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel2.Name = "panel2";
-            this.panel2.Padding = new System.Windows.Forms.Padding(1);
-            this.panel2.Size = new System.Drawing.Size(238, 204);
+            this.panel2.Padding = new System.Windows.Forms.Padding(1, 0, 1, 0);
+            this.panel2.Size = new System.Drawing.Size(129, 97);
             this.panel2.TabIndex = 3;
             // 
             // label9
             // 
-            this.label9.Location = new System.Drawing.Point(4, 87);
+            this.label9.Location = new System.Drawing.Point(2, 41);
+            this.label9.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(233, 96);
+            this.label9.Size = new System.Drawing.Size(125, 45);
             this.label9.TabIndex = 8;
             this.label9.Text = "Choose the number of employees wanted";
             // 
@@ -1045,9 +1134,10 @@
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Segoe UI Black", 10.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label8.Location = new System.Drawing.Point(51, 31);
+            this.label8.Location = new System.Drawing.Point(27, 15);
+            this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(139, 40);
+            this.label8.Size = new System.Drawing.Size(71, 20);
             this.label8.TabIndex = 7;
             this.label8.Text = "Example";
             // 
@@ -1055,29 +1145,32 @@
             // 
             this.label34.AutoSize = true;
             this.label34.Font = new System.Drawing.Font("Segoe UI Black", 13.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label34.Location = new System.Drawing.Point(149, 961);
+            this.label34.Location = new System.Drawing.Point(80, 450);
+            this.label34.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label34.Name = "label34";
-            this.label34.Size = new System.Drawing.Size(306, 50);
+            this.label34.Size = new System.Drawing.Size(158, 25);
             this.label34.TabIndex = 3;
             this.label34.Text = "Schedule from :";
             // 
             // DTscheduleFrom
             // 
-            this.DTscheduleFrom.Location = new System.Drawing.Point(474, 972);
+            this.DTscheduleFrom.Location = new System.Drawing.Point(255, 456);
+            this.DTscheduleFrom.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.DTscheduleFrom.Name = "DTscheduleFrom";
-            this.DTscheduleFrom.Size = new System.Drawing.Size(470, 39);
+            this.DTscheduleFrom.Size = new System.Drawing.Size(255, 23);
             this.DTscheduleFrom.TabIndex = 4;
             // 
             // numericWeeks
             // 
-            this.numericWeeks.Location = new System.Drawing.Point(1061, 973);
+            this.numericWeeks.Location = new System.Drawing.Point(571, 456);
+            this.numericWeeks.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.numericWeeks.Minimum = new decimal(new int[] {
             1,
             0,
             0,
             0});
             this.numericWeeks.Name = "numericWeeks";
-            this.numericWeeks.Size = new System.Drawing.Size(240, 39);
+            this.numericWeeks.Size = new System.Drawing.Size(129, 23);
             this.numericWeeks.TabIndex = 5;
             this.numericWeeks.Value = new decimal(new int[] {
             1,
@@ -1089,9 +1182,10 @@
             // 
             this.label35.AutoSize = true;
             this.label35.Font = new System.Drawing.Font("Segoe UI Black", 13.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label35.Location = new System.Drawing.Point(972, 963);
+            this.label35.Location = new System.Drawing.Point(523, 451);
+            this.label35.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label35.Name = "label35";
-            this.label35.Size = new System.Drawing.Size(60, 50);
+            this.label35.Size = new System.Drawing.Size(32, 25);
             this.label35.TabIndex = 6;
             this.label35.Text = "to";
             // 
@@ -1099,28 +1193,30 @@
             // 
             this.label36.AutoSize = true;
             this.label36.Font = new System.Drawing.Font("Segoe UI Black", 13.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label36.Location = new System.Drawing.Point(1335, 963);
+            this.label36.Location = new System.Drawing.Point(719, 451);
+            this.label36.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label36.Name = "label36";
-            this.label36.Size = new System.Drawing.Size(135, 50);
+            this.label36.Size = new System.Drawing.Size(70, 25);
             this.label36.TabIndex = 7;
             this.label36.Text = "weeks";
             // 
             // button1
             // 
             this.button1.Font = new System.Drawing.Font("Segoe UI Black", 13.875F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.button1.Location = new System.Drawing.Point(1575, 912);
+            this.button1.Location = new System.Drawing.Point(848, 433);
+            this.button1.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(327, 155);
+            this.button1.Size = new System.Drawing.Size(197, 69);
             this.button1.TabIndex = 8;
-            this.button1.Text = "Start Automatic Schedule";
+            this.button1.Text = "Start Automation";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // UC_AutomaticSchedule
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(13F, 32F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.White;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(202)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.Controls.Add(this.button1);
             this.Controls.Add(this.label36);
             this.Controls.Add(this.label35);
@@ -1128,8 +1224,9 @@
             this.Controls.Add(this.DTscheduleFrom);
             this.Controls.Add(this.label34);
             this.Controls.Add(this.panel1);
+            this.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.Name = "UC_AutomaticSchedule";
-            this.Size = new System.Drawing.Size(2035, 1082);
+            this.Size = new System.Drawing.Size(1096, 516);
             this.Load += new System.EventHandler(this.UC_AutomaticSchedule_Load);
             this.panel1.ResumeLayout(false);
             this.panel34.ResumeLayout(false);

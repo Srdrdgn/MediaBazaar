@@ -34,10 +34,10 @@
             this.btnSSbackToForm = new System.Windows.Forms.Button();
             this.btnAssignedEmployees = new System.Windows.Forms.Button();
             this.btnAssign = new System.Windows.Forms.Button();
+            this.btnAssignAutomatic = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.panelDesktopSS = new System.Windows.Forms.Panel();
-            this.btnAssignAutomatic = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
@@ -55,7 +55,7 @@
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(138, 355);
+            this.panel1.Size = new System.Drawing.Size(138, 611);
             this.panel1.TabIndex = 0;
             // 
             // btnStatisticsSick
@@ -137,38 +137,6 @@
             this.btnAssign.UseVisualStyleBackColor = true;
             this.btnAssign.Click += new System.EventHandler(this.btnAssign_Click);
             // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.SystemColors.Highlight;
-            this.panel2.Controls.Add(this.label1);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel2.Location = new System.Drawing.Point(138, 0);
-            this.panel2.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(543, 31);
-            this.panel2.TabIndex = 1;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Franklin Gothic Demi", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(205, 5);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(172, 28);
-            this.label1.TabIndex = 2;
-            this.label1.Text = "Shift Scheduling";
-            // 
-            // panelDesktopSS
-            // 
-            this.panelDesktopSS.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelDesktopSS.Location = new System.Drawing.Point(138, 31);
-            this.panelDesktopSS.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
-            this.panelDesktopSS.Name = "panelDesktopSS";
-            this.panelDesktopSS.Size = new System.Drawing.Size(543, 324);
-            this.panelDesktopSS.TabIndex = 2;
-            // 
             // btnAssignAutomatic
             // 
             this.btnAssignAutomatic.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -185,11 +153,44 @@
             this.btnAssignAutomatic.UseVisualStyleBackColor = true;
             this.btnAssignAutomatic.Click += new System.EventHandler(this.btnAssignAutomatic_Click);
             // 
+            // panel2
+            // 
+            this.panel2.BackColor = System.Drawing.SystemColors.Highlight;
+            this.panel2.Controls.Add(this.label1);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel2.Location = new System.Drawing.Point(138, 0);
+            this.panel2.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(1146, 31);
+            this.panel2.TabIndex = 1;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Franklin Gothic Demi", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(454, 0);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(172, 28);
+            this.label1.TabIndex = 2;
+            this.label1.Text = "Shift Scheduling";
+            // 
+            // panelDesktopSS
+            // 
+            this.panelDesktopSS.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelDesktopSS.Location = new System.Drawing.Point(138, 31);
+            this.panelDesktopSS.Margin = new System.Windows.Forms.Padding(2, 1, 2, 1);
+            this.panelDesktopSS.Name = "panelDesktopSS";
+            this.panelDesktopSS.Size = new System.Drawing.Size(1146, 580);
+            this.panelDesktopSS.TabIndex = 2;
+            // 
             // ShiftScheduling
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(681, 355);
+            this.AutoSize = true;
+            this.ClientSize = new System.Drawing.Size(1284, 611);
             this.Controls.Add(this.panelDesktopSS);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
