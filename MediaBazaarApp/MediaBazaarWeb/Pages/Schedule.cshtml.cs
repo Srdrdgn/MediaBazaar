@@ -67,7 +67,14 @@ namespace MediaBazaarWeb.Pages
                     Events.Add(_event);
                 }
 
-                ViewData["Events"] = JsonConvert.SerializeObject(Events);
+                if (Events.Count > 0)
+                {
+                    ViewData["Events"] = JsonConvert.SerializeObject(Events);
+                }
+                else
+                {
+                    ViewData["Events"] = "[]";
+                }
             }
         }
 

@@ -54,7 +54,8 @@
                         }
                     }
                 },
-                events: [@Html.Raw(ViewData["Events"])]
+
+                events: @Html.Raw(ViewData["Events"])
             });
 
             calendar.render();
